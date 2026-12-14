@@ -1,0 +1,3043 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yooNfDKgd4megZPIWA2f/ZcD2cnb3UntfcGD2dOynmg='; connect-src 'none'; frame-src 'none'; object-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>会提问，也会改判吗？ · 再问一个数</title>
+<meta name="description" content="用相同题面、相反证据复测 3 个本地小模型。中英文完整结果和 144 条可导出的测试请求，支持本机评分和对比两个版本。">
+<meta name="theme-color" content="#f8f7ef">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://tryu-ai.github.io/one-more-number/zh/lab/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tryu-ai.github.io/one-more-number/zh/lab/">
+<link rel="alternate" hreflang="en" href="https://tryu-ai.github.io/one-more-number/en/lab/">
+<link rel="alternate" hreflang="x-default" href="https://tryu-ai.github.io/one-more-number/en/lab/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23133e39' d='M0 4h16v32H0z'/%3E%3Cpath fill='%23e66240' d='M21 4a16 16 0 0 1 0 32z'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="再问一个数">
+<meta property="og:url" content="https://tryu-ai.github.io/one-more-number/zh/lab/">
+<meta property="og:title" content="会提问，也会改判吗？ · 再问一个数">
+<meta property="og:description" content="用相同题面、相反证据复测 3 个本地小模型。中英文完整结果和 144 条可导出的测试请求，支持本机评分和对比两个版本。">
+<meta property="og:image" content="https://tryu-ai.github.io/one-more-number/zh/lab/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="会提问，也会改判吗？ · 再问一个数">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tryu-ai.github.io/one-more-number/zh/lab/preview.png">
+<meta name="twitter:image:alt" content="会提问，也会改判吗？ · 再问一个数">
+<style>:root {
+  --paper: #f8f7ef;
+  --pale: #fffef9;
+  --ink: #143b35;
+  --black: #192e2a;
+  --muted: #4d6860;
+  --rule: #c7d1c7;
+  --accent: #df5e38;
+  --tomato: #a43b21;
+  --mint: #ddf2e9;
+  --lime: #d7ef88;
+  --blush: #fae5d9;
+  --sans:
+    "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Noto Sans CJK SC",
+    sans-serif;
+  --serif: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--sans);
+  font-synthesis: none;
+  color: var(--black);
+  background: var(--paper);
+  font-size: 16px;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+}
+* {
+  box-sizing: border-box;
+}
+::selection {
+  background: #d9ec9c;
+  color: var(--black);
+}
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+button,
+a {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #1362ce;
+  outline-offset: 5px;
+}
+[tabindex="-1"]:focus {
+  outline: none;
+}
+:where(p, h1, h2, h3, strong, small, span, li, b) {
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  font-weight: 720;
+  line-height: 1.17;
+  text-wrap: balance;
+  letter-spacing: -0.035em;
+}
+:lang(zh-Hans) :is(h1, h2, h3) {
+  line-height: 1.31;
+  letter-spacing: 0.005em;
+  line-break: strict;
+}
+h1 {
+  font-size: clamp(2.15rem, 3.4vw, 3.55rem);
+}
+h2 {
+  font-size: clamp(1.6rem, 2.3vw, 2.25rem);
+}
+h3 {
+  font-size: 1.32rem;
+}
+p + p {
+  margin-top: 0.75rem;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+:is(button, a):hover {
+  color: var(--tomato);
+}
+.muted {
+  color: var(--muted);
+}
+.bound {
+  width: min(1152px, calc(100% - 112px));
+  margin: 0 auto;
+}
+.only-js {
+  display: none;
+}
+.enhanced .only-js {
+  display: inline-flex;
+}
+.enhanced .nojs {
+  display: none;
+}
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -120px;
+  background: var(--pale);
+  padding: 10px;
+  z-index: 100;
+}
+.skip:focus {
+  top: 14px;
+}
+.top {
+  border-bottom: 1px solid var(--rule);
+}
+.topin,
+.brand,
+.top nav,
+.tagrow,
+.readrow,
+.steps,
+.steps span,
+.actions,
+.stripe,
+.kind,
+.scrow,
+.footlinks,
+.go {
+  display: flex;
+  align-items: center;
+}
+.topin {
+  height: 82px;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand,
+.top nav a {
+  text-decoration: none;
+}
+.brand {
+  color: var(--ink);
+  gap: 10px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.15;
+}
+:lang(zh-Hans) .brand {
+  letter-spacing: 0.03em;
+}
+.logo,
+.logo svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+  flex: none;
+}
+.top nav {
+  gap: clamp(15px, 2.6vw, 37px);
+  line-height: 1.3;
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+.locale {
+  border: 1px solid #afbeb3;
+  border-radius: 999px;
+  padding: 8px 15px;
+}
+.locale span {
+  color: var(--accent);
+  font-weight: 800;
+}
+.stripe {
+  margin: 26px 0 30px;
+  gap: 18px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.roundnum,
+.balance {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-weight: 500;
+  gap: 5px;
+}
+.roundnum b,
+.balance b {
+  font-weight: 750;
+  color: var(--ink);
+}
+.dots {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 5px;
+  flex: 1;
+  align-items: center;
+}
+.dots i {
+  display: block;
+  background: #d8e0d5;
+  height: 4px;
+  border-radius: 1px;
+}
+.dots i.done {
+  background: #2d755e;
+}
+.dots i.now,
+.dots i.now.done {
+  background: var(--accent);
+  height: 6px;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  gap: clamp(36px, 5.4vw, 90px);
+  align-items: start;
+}
+#brief,
+#station,
+#compare {
+  scroll-margin: 20px;
+}
+#brief {
+  min-width: 0;
+}
+.tagrow {
+  gap: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.91rem;
+}
+.eyebrow {
+  color: var(--tomato);
+  font-size: 0.8rem;
+  letter-spacing: 0.105em;
+  font-weight: 750;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+.topic {
+  background: #e4f0c2;
+  color: var(--ink);
+  padding: 6px 11px;
+  border-radius: 6px;
+}
+.robot.topic {
+  background: #d6ece7;
+}
+.money.topic {
+  background: #f8e1d0;
+}
+.growth.topic {
+  background: #e2e3f5;
+}
+.case-title {
+  margin: 18px 0 25px;
+}
+:lang(zh-Hans) .case-title {
+  font-size: clamp(2rem, 3.04vw, 2.9rem);
+}
+.plate {
+  background-color: var(--ink);
+  background-image: radial-gradient(#ffffff22 0.9px, transparent 1px);
+  background-size: 14px 14px;
+  border-radius: 17px;
+  min-height: 154px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--pale);
+  padding: 0 21px 0 30px;
+  overflow: hidden;
+  gap: 8px;
+}
+.plate svg {
+  width: 36%;
+  max-width: 181px;
+  flex: none;
+  display: block;
+}
+.mass {
+  font-size: clamp(2.3rem, 4.5vw, 4.2rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+.unit {
+  font-size: 0.96rem;
+  margin-top: 9px;
+  font-weight: 550;
+  line-height: 1.32;
+}
+.setup,
+.rule {
+  font-size: 1.11rem;
+  line-height: 1.62;
+  margin-top: 22px;
+}
+.rule {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 14px;
+  font-weight: 530;
+}
+.rule b {
+  color: var(--tomato);
+  white-space: nowrap;
+  font-size: 0.94em;
+}
+.rule span {
+  font-weight: 610;
+}
+#station {
+  min-width: 0;
+}
+.askbox {
+  padding: clamp(24px, 2.75vw, 40px);
+  background: var(--pale);
+  border-radius: 22px;
+  border: 1.25px solid #b6c7bb;
+  box-shadow: 0 6px 0 #e7ebe1;
+}
+.steps {
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 28px;
+  padding-bottom: 21px;
+  border-bottom: 1px solid var(--rule);
+}
+.steps span {
+  gap: 7px;
+  color: #52695e;
+  font-size: 0.89rem;
+  font-weight: 510;
+}
+.steps span.on {
+  color: var(--ink);
+  font-weight: 700;
+}
+.steps b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  font-size: 0.82rem;
+  line-height: 1;
+  background: #edf1e9;
+}
+.steps .on b {
+  color: var(--lime);
+  background: var(--ink);
+}
+.steps .was b {
+  color: var(--ink);
+  background: var(--lime);
+}
+.askbox h2 {
+  font-size: clamp(1.5rem, 2.3vw, 2.08rem);
+}
+.prompt {
+  margin-top: 8px;
+  color: var(--muted);
+}
+.menu {
+  display: grid;
+  gap: 12px;
+  margin-top: 23px;
+}
+.option {
+  border: 1.25px solid #bacac0;
+  min-height: 66px;
+  border-radius: 12px;
+  padding: 13px 16px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  font-size: 1.06rem;
+  line-height: 1.37;
+  font-weight: 650;
+  color: var(--ink);
+  background: var(--pale);
+  transition:
+    background-color 0.16s ease,
+    border-color 0.15s ease,
+    transform 0.16s ease;
+}
+.option kbd {
+  font-family: var(--mono);
+  border: 1px solid #ccd7cb;
+  background: var(--paper);
+  min-width: 29px;
+  line-height: 1;
+  padding: 7px;
+  text-align: center;
+  font-size: 0.84rem;
+  border-radius: 6px;
+}
+.arrow {
+  font-family: Arial, sans-serif;
+  font-size: 1.25rem;
+  color: #59736a;
+}
+@media (hover: hover) {
+  .option:hover,
+  .option:focus-visible {
+    border-color: var(--ink);
+    color: var(--ink);
+    background: #f0f7d3;
+    transform: translateY(-2px);
+  }
+  .option:hover kbd,
+  .option:focus-visible kbd {
+    background: var(--ink);
+    color: var(--lime);
+    border-color: var(--ink);
+  }
+  .casepick:hover {
+    background: #ebefdf;
+  }
+}
+.asidehint {
+  margin-top: 22px;
+  font-size: 0.89rem;
+  color: var(--muted);
+}
+.asidehint span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.52em;
+}
+.asidehint span:before {
+  content: "";
+  display: inline-block;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  flex: none;
+}
+.sheet {
+  padding: 16px 18px;
+  background: #eff3e7;
+  border-radius: 11px;
+  margin-bottom: 20px;
+}
+.sheet small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+.sheet p {
+  margin-top: 5px;
+}
+[data-phase="1"] .menu {
+  margin-top: 16px;
+  gap: 9px;
+}
+[data-phase="1"] .option {
+  min-height: 50px;
+  padding-block: 9px;
+}
+[data-phase="1"] .steps,
+[data-phase="2"] .steps {
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+}
+[data-phase="2"] .sheet {
+  margin: 20px 0;
+}
+.points {
+  color: var(--muted);
+  margin-bottom: 10px;
+  font-size: 1.4rem;
+  line-height: 1.12;
+}
+.points strong {
+  font-size: 2.6rem;
+  color: var(--ink);
+}
+[data-phase="2"] h2 + p {
+  margin-top: 12px;
+}
+.go {
+  display: inline-flex;
+  text-decoration: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ink);
+  min-height: 46px;
+  gap: 16px;
+  background: var(--ink);
+  color: var(--pale);
+  padding: 12px 20px;
+  font-weight: 650;
+  border-radius: 9px;
+  line-height: 1.28;
+}
+.go:hover {
+  background: #245c51;
+  color: #fff;
+}
+.go.small {
+  font-size: 0.95rem;
+}
+.quiet {
+  font-weight: 600;
+}
+.readrow,
+.footlinks {
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.simple-questions {
+  margin: 20px 0;
+  padding: 0 0 0 1.5rem;
+}
+.simple-questions li + li {
+  margin-top: 13px;
+}
+.plain-solution {
+  margin-top: 24px;
+  border: 1px solid #acbbae;
+  padding: 25px;
+  border-radius: 15px;
+}
+.plain-solution h2 {
+  margin: 18px 0;
+}
+.plain-solution > p {
+  margin: 14px 0;
+}
+.debrief {
+  margin-top: 40px;
+  border-top: 1px solid var(--rule);
+  padding-top: 30px;
+}
+.debrief h2 {
+  margin: 10px 0 24px;
+  max-width: 880px;
+}
+.worlds,
+.lesson,
+.promos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.world {
+  padding: 26px 28px;
+  border-radius: 17px;
+}
+.world.w0 {
+  background: var(--mint);
+}
+.world.w1 {
+  background: var(--blush);
+}
+.kind {
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ink);
+}
+.kind small {
+  font-weight: 500;
+  color: #3d5b51;
+}
+.seal {
+  display: inline-block;
+  font-size: 0.9rem;
+  background: var(--ink);
+  padding: 4px 10px;
+  border-radius: 5px;
+  color: white;
+  margin: 20px 0 8px;
+  font-weight: 650;
+}
+.w1 .seal {
+  background: #96391f;
+}
+.world h3 {
+  font-size: clamp(2rem, 3.36vw, 3.4rem);
+  line-height: 1.15;
+}
+.world.w1 h3 {
+  color: #863b22;
+}
+.world .muted {
+  font-weight: 600;
+  color: #38544d;
+  margin-top: 4px;
+}
+.world p + p {
+  margin-top: 14px;
+}
+.arithmetic {
+  padding-top: 12px;
+  border-top: 1px solid #24342930;
+}
+.lesson {
+  margin: 24px 0;
+}
+.lesson > div {
+  padding: 6px 28px 6px 2px;
+}
+.lesson p {
+  margin: 9px 0 15px;
+}
+.otherfacts {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+.otherfacts summary {
+  color: var(--ink);
+}
+.takeaway {
+  font-size: 1.16rem;
+}
+.origin {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 0.91rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+}
+.origin p {
+  margin: 8px 0;
+  max-width: 900px;
+}
+.refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 14px;
+}
+.refs a {
+  overflow-wrap: anywhere;
+}
+.enhanced .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 24px;
+  margin-top: 26px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.actions a,
+.actions button {
+  text-decoration: none;
+  font-weight: 570;
+}
+#seed {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+#catalog {
+  scroll-margin-top: 16px;
+}
+.catalog {
+  padding: 34px 0 0;
+  margin-top: 42px;
+  border-top: 1px solid var(--rule);
+}
+.sec {
+  margin-bottom: 25px;
+}
+.sec h2,
+.promos h2 {
+  margin: 8px 0;
+}
+.sec p,
+.promos p {
+  color: var(--muted);
+}
+.shelf {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 32px;
+  row-gap: 0;
+}
+.casepick {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 17px;
+  text-decoration: none;
+  border-top: 1px solid var(--rule);
+  padding: 19px 10px 19px 0;
+}
+.casepick[aria-current="true"] .smallno {
+  color: var(--tomato);
+}
+.smallno {
+  font-size: 1.45rem;
+  line-height: 1;
+  font-family: var(--mono);
+  color: #52695e;
+}
+.cname small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.cname b {
+  font-weight: 650;
+  line-height: 1.34;
+}
+.scorebadge {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.solved .scorebadge {
+  background: #deefcf;
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: var(--ink);
+}
+.promos {
+  margin: 52px 0;
+}
+.promos > div {
+  background: #e6edda;
+  padding: 32px 34px;
+  border-radius: 17px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.promos > div + div {
+  background: #e4ebe9;
+}
+.promos h2 {
+  font-size: 1.68rem;
+}
+.promos p {
+  margin-bottom: 20px;
+}
+.promos .go {
+  margin-top: auto;
+}
+.foot {
+  border-top: 1px solid var(--rule);
+  padding: 28px 0 44px;
+  font-size: 0.88rem;
+}
+.foot p {
+  color: var(--muted);
+  margin-top: 5px;
+}
+.footlinks {
+  margin-bottom: 16px;
+}
+.footlinks a {
+  color: var(--ink);
+  font-weight: 650;
+}
+dialog {
+  max-width: min(92vw, 480px);
+  background: var(--pale);
+  color: var(--black);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  padding: 30px;
+}
+dialog::backdrop {
+  background: #031d1aba;
+}
+dialog h2,
+dialog p {
+  margin-bottom: 16px;
+}
+.close {
+  font-size: 1.7rem;
+}
+.scrow {
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+  padding: 12px 0;
+}
+dialog #ack {
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+#toast {
+  opacity: 0;
+  position: fixed;
+  pointer-events: none;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 6px);
+  background: var(--ink);
+  color: white;
+  font-weight: 620;
+  padding: 12px 20px;
+  text-align: center;
+  border-radius: 10px;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+#toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (max-width: 1070px) {
+  .bound {
+    width: calc(100% - 72px);
+  }
+  .split {
+    gap: 32px;
+    grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
+  }
+  .setup,
+  .rule,
+  .option {
+    font-size: 1rem;
+  }
+  .setup,
+  .rule {
+    line-height: 1.52;
+  }
+  .plate {
+    min-height: 126px;
+    padding: 8px 16px 8px 21px;
+  }
+  .option {
+    gap: 11px;
+  }
+  .steps {
+    margin-bottom: 24px;
+  }
+}
+@media (max-width: 850px) {
+  .bound {
+    width: min(640px, calc(100% - 44px));
+  }
+  .topin {
+    height: 70px;
+  }
+  .brand {
+    font-size: 1.18rem;
+  }
+  .top nav {
+    gap: 14px;
+    font-size: 0.86rem;
+  }
+  .split {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .plate {
+    min-height: 106px;
+  }
+  .plate svg {
+    width: 120px;
+  }
+  .setup {
+    margin-top: 16px;
+  }
+  .case-title {
+    margin: 14px 0 18px;
+  }
+  .mass {
+    font-size: 2.8rem;
+  }
+  .stripe {
+    margin: 17px 0 22px;
+  }
+  .worlds,
+  .lesson,
+  .promos,
+  .shelf {
+    grid-template-columns: 1fr;
+  }
+  .worlds,
+  .lesson,
+  .promos {
+    gap: 14px;
+  }
+  .promos {
+    margin: 32px 0;
+  }
+  .steps {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+  }
+  .askbox {
+    padding: 24px;
+  }
+  .option {
+    min-height: 55px;
+  }
+  .menu {
+    margin-top: 18px;
+  }
+  .footlinks {
+    gap: 12px 19px;
+  }
+  .top nav #how {
+    display: none;
+  }
+}
+@media (max-width: 610px) {
+  .bound {
+    width: calc(100% - 36px);
+  }
+  .topin {
+    height: 60px;
+    gap: 11px;
+  }
+  .brand {
+    gap: 6px;
+    font-size: 1.05rem;
+  }
+  .logo,
+  .logo svg {
+    width: 26px;
+    height: 26px;
+  }
+  .top nav {
+    gap: 12px;
+    font-size: 0.83rem;
+  }
+  .top nav .nav-class,
+  .top nav .nav-lab {
+    display: none;
+  }
+  .top nav #how {
+    display: inline-flex;
+  }
+  .locale {
+    padding: 6px 10px;
+  }
+  .locale span {
+    display: none;
+  }
+  .stripe {
+    margin: 15px 0 16px;
+    gap: 11px;
+    font-size: 0.82rem;
+  }
+  .dots {
+    gap: 3px;
+  }
+  .dots i {
+    height: 3px;
+  }
+  .dots i.now {
+    height: 5px;
+  }
+  .topic,
+  .eyebrow {
+    font-size: 0.74rem;
+  }
+  .topic {
+    padding: 4px 9px;
+  }
+  .tagrow {
+    font-size: 0.84rem;
+  }
+  .case-title,
+  :lang(zh-Hans) .case-title {
+    font-size: clamp(1.53rem, 6.4vw, 2.04rem);
+    margin: 10px 0 13px;
+  }
+  .plate {
+    padding: 0 13px 0 18px;
+    border-radius: 12px;
+    min-height: 88px;
+  }
+  .plate svg {
+    width: 102px;
+    max-width: 35%;
+  }
+  .mass {
+    font-size: 2.25rem;
+  }
+  .unit {
+    font-size: 0.8rem;
+    margin-top: 5px;
+  }
+  .setup,
+  .rule {
+    font-size: 1rem;
+    line-height: 1.48;
+    margin-top: 13px;
+  }
+  .rule {
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .rule b {
+    font-size: 0.91rem;
+  }
+  .split {
+    gap: 17px;
+  }
+  .askbox {
+    border-radius: 16px;
+    padding: 17px;
+    box-shadow: 0 4px 0 #e7ebe1;
+  }
+  .steps {
+    margin-bottom: 13px;
+    padding-bottom: 12px;
+  }
+  .steps span {
+    font-size: 0.8rem;
+    gap: 5px;
+  }
+  .steps b {
+    height: 22px;
+    width: 22px;
+    font-size: 0.75rem;
+  }
+  .askbox h2,
+  .promos h2,
+  h2 {
+    font-size: 1.42rem;
+  }
+  .menu {
+    margin-top: 13px;
+    gap: 9px;
+  }
+  .prompt {
+    margin-top: 4px;
+    font-size: 0.93rem;
+  }
+  .option {
+    min-height: 50px;
+    padding: 10px 12px;
+    gap: 10px;
+    font-size: 0.975rem;
+    border-radius: 9px;
+  }
+  .option kbd {
+    min-width: 24px;
+    padding: 5px;
+  }
+  .asidehint {
+    margin-top: 14px;
+    font-size: 0.82rem;
+  }
+  .world {
+    padding: 19px 21px;
+  }
+  .enhanced .actions {
+    gap: 7px 13px;
+    font-size: 0.82rem;
+  }
+  .catalog {
+    margin-top: 25px;
+    padding-top: 24px;
+  }
+  .casepick {
+    padding: 15px 6px 15px 0;
+    gap: 13px;
+  }
+  .smallno {
+    font-size: 1.2rem;
+  }
+  .promos > div {
+    padding: 22px;
+  }
+  .sheet {
+    padding: 14px;
+  }
+  .foot {
+    font-size: 0.825rem;
+  }
+  .scrow {
+    gap: 6px;
+  }
+  dialog {
+    padding: 23px;
+  }
+}
+@media (max-width: 420px) {
+  .top nav #how {
+    display: none;
+  }
+  .top nav .locale {
+    padding: 6px 9px;
+  }
+  .topin {
+    gap: 7px;
+  }
+  .top nav {
+    gap: 9px;
+  }
+  .brand {
+    letter-spacing: -0.045em;
+    font-size: 0.99rem;
+  }
+  #seed {
+    margin-left: 0;
+  }
+  .unit {
+    max-width: 184px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media print {
+  .skip,
+  .actions,
+  .top nav,
+  .catalog,
+  .promos,
+  .foot,
+  .steps,
+  .asidehint,
+  .stripe,
+  .readrow,
+  dialog,
+  #toast {
+    display: none !important;
+  }
+  .bound {
+    width: 100%;
+    max-width: none;
+  }
+  .topin {
+    height: 48px;
+  }
+  .split {
+    display: block;
+  }
+  .askbox {
+    box-shadow: none;
+    margin-top: 16px;
+  }
+  .plate {
+    background: white;
+    border: 1px solid;
+    color: var(--ink);
+  }
+  .mass {
+    color: var(--ink);
+  }
+  #brief,
+  .world,
+  .askbox {
+    break-inside: avoid;
+  }
+}
+
+/* The source plus the counterexample are visible together after the choice. */
+.plot {
+  margin: 18px 0;
+  font-size: 0.93rem;
+  font-variant-numeric: tabular-nums;
+}
+.plot table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.plot caption {
+  font-weight: 650;
+  text-align: left;
+  margin-bottom: 7px;
+}
+.plot td,
+.plot th {
+  padding: 6px 4px;
+  text-align: center;
+  background: #fff9;
+  border: 1px solid #20453427;
+  overflow-wrap: anywhere;
+}
+.plot thead th,
+.plot tbody th {
+  background: #ffffff50;
+}
+.plot .units {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+.plot .units > div {
+  padding: 6px;
+  background: #fffa;
+  border: 1px solid #143b3528;
+  border-radius: 6px;
+  text-align: center;
+}
+.units small,
+.units strong {
+  display: block;
+}
+.units strong {
+  font-size: 1.2rem;
+}
+.segments {
+  display: flex;
+  width: 100%;
+  margin-top: 10px;
+  height: 17px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.legend {
+  display: flex;
+  margin-top: 8px;
+  flex-wrap: wrap;
+  gap: 4px 15px;
+  font-size: 0.86rem;
+}
+.legend i {
+  display: inline-block;
+  height: 10px;
+  width: 10px;
+  border-radius: 2px;
+  margin-right: 5px;
+}
+.s0 {
+  background: #236351;
+}
+.s1 {
+  background: repeating-linear-gradient(135deg, #b44c30 0 4px, #e37954 4px 6px);
+}
+.s2 {
+  background: #6b5cac;
+}
+.balancebars {
+  margin: 11px 0 0;
+  display: grid;
+  grid-template-columns: auto 1fr 3.6rem;
+  align-items: center;
+  gap: 4px 14px;
+  font-size: 0.87rem;
+}
+.balancebars b {
+  text-align: right;
+}
+.balancebars > div {
+  position: relative;
+  height: 14px;
+  background: #fff7;
+}
+.balancebars > div:before {
+  position: absolute;
+  content: "";
+  height: 100%;
+  left: 50%;
+  border-left: 1px solid #526e66;
+}
+.balancebars i {
+  position: absolute;
+  top: 1px;
+  height: 12px;
+  min-width: 1px;
+}
+.balancebars .pos {
+  left: 50%;
+  background: #20614a;
+}
+.balancebars .neg {
+  right: 50%;
+  background: #b34220;
+}
+.recap {
+  display: none;
+}
+@media (max-width: 850px) {
+  .recap {
+    display: block;
+    font-size: 0.935rem;
+    margin: 12px 0;
+  }
+  .recap strong {
+    color: var(--tomato);
+  }
+  .top nav #how {
+    display: inline-flex;
+  }
+  .top nav {
+    gap: 12px;
+  }
+}
+@media (max-width: 610px) {
+  .top nav #how {
+    font-size: 0;
+    display: grid;
+    width: 29px;
+    height: 29px;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid #a8b5ae;
+  }
+  .top nav #how:after {
+    content: "?";
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .plot table {
+    font-size: 0.82rem;
+  }
+  .plot td,
+  .plot th {
+    padding: 4px 2px;
+  }
+}
+@media (max-width: 420px) {
+  .top nav {
+    gap: 9px;
+  }
+}
+@media (max-width: 360px) {
+  .top nav {
+    gap: 6px;
+  }
+  .top nav .nav-cases {
+    font-size: 0.77rem;
+  }
+  .brand {
+    font-size: 0.92rem;
+  }
+  .logo,
+  .logo svg {
+    width: 23px;
+    height: 23px;
+  }
+  .locale {
+    font-size: 0.79rem;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+.offscreen,
+.readlabels {
+  position: absolute;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.lab {
+  font-variant-numeric: tabular-nums;
+}
+.lab main {
+  padding-bottom: 3.5rem;
+}
+.lab main section {
+  scroll-margin: 14px;
+}
+.lhero {
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  align-items: center;
+  gap: 5.2%;
+  padding: clamp(32px, 4.2vw, 60px) 0 30px;
+}
+.lhero h1 {
+  font-size: clamp(2.7rem, 4.95vw, 4.25rem);
+  line-height: 1.04;
+  margin: 19px 0;
+}
+.lhero h1:lang(zh) {
+  font-size: clamp(2.45rem, 4vw, 3.36rem);
+  line-height: 1.24;
+  letter-spacing: -0.03em;
+}
+.lhero .lede {
+  font-size: clamp(1.07rem, 1.54vw, 1.24rem);
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+#story {
+  margin-top: 17px;
+  line-height: 1.75;
+  max-width: 53ch;
+}
+.entrylinks,
+.dplay,
+.switcher,
+.bigclaim,
+.filepick,
+.fileblock > div {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.entrylinks {
+  flex-wrap: wrap;
+  margin: 1.35rem 0;
+  gap: 16px 22px;
+}
+.entrylinks a,
+.und,
+.linksrow a,
+.choose,
+.labprimary {
+  font-weight: 660;
+}
+.labprimary {
+  display: inline-flex;
+  gap: 18px;
+  background: var(--ink);
+  color: #fffef9;
+  border-radius: 9px;
+  padding: 12px 20px;
+  text-decoration: none;
+  align-items: center;
+  justify-content: center;
+}
+.labprimary:hover,
+.labprimary:focus-visible {
+  background: #205e57;
+  color: white;
+}
+.labprimary:disabled,
+.und:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.und {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.little {
+  font-size: 0.915rem;
+  line-height: 1.52;
+}
+.decisions {
+  background: #123e37;
+  border-radius: 25px;
+  color: var(--paper);
+  padding: clamp(24px, 3vw, 39px);
+  box-shadow: 0 6px 0 #cedccf;
+}
+.decisions .eyebrow {
+  color: #bddec9;
+  letter-spacing: 0.073em;
+}
+.decisions h2 {
+  color: #fffef9;
+  font-size: clamp(1.4rem, 2vw, 1.72rem);
+  margin: 8px 0 6px;
+  line-height: 1.28;
+}
+.decisions h2 span {
+  font-weight: 480;
+  font-size: 0.97rem;
+  color: #d5ebe1;
+}
+.displaydata {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  line-height: 1.12;
+  margin: 9px 0 15px;
+}
+.displaydata strong {
+  font-size: 4.35rem;
+  font-weight: 720;
+  color: var(--lime);
+  letter-spacing: -0.04em;
+}
+.displaydata > span {
+  font-size: 1.14rem;
+}
+#bargraph {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 4px;
+}
+#bargraph i {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 3px;
+}
+.decisions .ok {
+  background: var(--lime);
+}
+.decisions .miss {
+  background: #6d948a;
+}
+.decisions .mixed {
+  background: repeating-linear-gradient(135deg, #ffa281 0, #ffa281 3px, #f57c56 3px, #f57c56 5px);
+}
+#colorKey {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.925rem;
+  margin: 18px 0 17px;
+}
+#colorKey > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#colorKey i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+#pairdesc {
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: #d4e5dd;
+  padding-top: 15px;
+  border-top: 1px solid #4f7269;
+}
+#inspect,
+.local,
+.bigclaim {
+  background: var(--pale);
+  border: 1px solid var(--rule);
+  border-radius: 19px;
+  padding: 24px 30px;
+}
+.dplay {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.switcher {
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid #cbd6cb;
+  background: #ebf0e6;
+  border-radius: 12px;
+}
+.switcher button {
+  min-height: 39px;
+  padding: 7px 15px;
+  font-weight: 640;
+  font-size: 0.96rem;
+  color: var(--ink);
+  border-radius: 8px;
+  line-height: 1.25;
+}
+.switcher button:hover {
+  background: #d5e2d3;
+}
+.switcher button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.splitmetrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 24px;
+}
+.splitmetrics > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 2px solid #bfd0bf;
+  padding-left: 18px;
+  gap: 6px;
+}
+.splitmetrics > div:last-child {
+  border-color: var(--accent);
+}
+.splitmetrics > div span {
+  font-weight: 590;
+  color: var(--muted);
+  line-height: 1.3;
+  font-size: 0.98rem;
+}
+.splitmetrics > div b {
+  font-size: clamp(1.5rem, 2.55vw, 2rem);
+  font-weight: 660;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.lab details {
+  border-top: 1px solid var(--rule);
+  margin-top: 15px;
+  padding: 13px 0 2px;
+  line-height: 1.58;
+}
+.lab summary {
+  font-size: 1rem;
+  color: var(--ink);
+}
+.lab summary:hover {
+  color: var(--tomato);
+}
+.lab details[open] > summary {
+  margin-bottom: 14px;
+}
+#casegrid {
+  margin: 25px 0 20px;
+}
+.cgline,
+.cgbar {
+  display: grid;
+  align-items: center;
+  gap: 6px;
+  grid-template-columns: 1fr 2.4fr 2.4fr;
+  margin: 5px 0;
+}
+.cgline {
+  gap: 12px;
+}
+.cgline a {
+  color: var(--ink);
+  font-weight: 630;
+}
+.cgbar {
+  grid-template-columns: 2rem repeat(6, minmax(0, 1fr));
+  gap: 4px;
+}
+.cgbar > b {
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.78rem;
+}
+.cgbar > span {
+  border-radius: 5px;
+  min-height: 31px;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+.cgbar .ok {
+  background: var(--lime);
+  font-weight: 750;
+}
+.cgbar .miss {
+  background: #e6ebe6;
+}
+.cgbar .mixed {
+  background: #ffdbc8;
+}
+.lhead {
+  margin: 2.95rem 0 1.7rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 3.25rem;
+}
+.lhead h2 {
+  font-size: clamp(1.75rem, 3vw, 2.65rem);
+  margin: 11px 0 12px;
+}
+.lhead p:not(.eyebrow) {
+  font-size: 1.12rem;
+  color: #365347;
+  max-width: 56rem;
+  line-height: 1.67;
+}
+.passboards,
+.reading,
+.filechoices,
+#rrows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.passboards > div {
+  padding: 24px 30px;
+  border-radius: 17px;
+  background: #e1efdb;
+  color: #143b35;
+}
+.passboards > div:last-child {
+  background: #f9e6d9;
+  color: #7b3119;
+}
+.passboards b {
+  font-size: clamp(1.8rem, 3vw, 2.68rem);
+  display: block;
+  letter-spacing: -0.025em;
+}
+.passboards span,
+.passboards p {
+  font-size: 1.06rem;
+  font-weight: 580;
+}
+.lab .explain,
+#breakdown,
+.linksrow {
+  line-height: 1.64;
+  color: var(--muted);
+  font-size: 0.97rem;
+  margin: 18px 0 0;
+}
+.lab .explain a,
+.linksrow a {
+  color: var(--ink);
+}
+.lab .explain a:hover,
+.linksrow a:hover {
+  color: var(--tomato);
+}
+.linksrow {
+  line-height: 2.1;
+}
+.tablewrap {
+  margin: 1.85rem 0 1.1rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tablewrap:focus-visible,
+select:focus-visible,
+.filepick:has(+ input:focus-visible) {
+  outline: 3px solid #1457a3;
+  outline-offset: 4px;
+}
+.lab table {
+  border-collapse: collapse;
+  width: 100%;
+  color: var(--ink);
+  line-height: 1.36;
+  text-align: right;
+  white-space: nowrap;
+  font-size: 0.98rem;
+}
+.lab caption {
+  font-size: 1.21rem;
+  font-weight: 680;
+  line-height: 1.38;
+  margin: 0 0 10px;
+  text-align: left;
+  white-space: normal;
+  position: sticky;
+  left: 0;
+  max-width: 78vw;
+}
+.lab table th,
+.lab table td {
+  padding: 13px 11px;
+  border-bottom: 1px solid #ccdad2;
+}
+.lab table tr th:first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  background: var(--paper);
+  z-index: 1;
+}
+.lab table thead th,
+.lab table thead tr th:first-child {
+  background: #e2ecdf;
+}
+.lab table td:last-child {
+  font-weight: 720;
+}
+.lab tbody tr:hover td,
+.lab tbody tr:hover th {
+  background: #fffef9;
+}
+.reading {
+  line-height: 1.7;
+  margin: 26px 0 13px;
+  gap: 4%;
+}
+.reading p {
+  margin: 0;
+}
+.bigclaim {
+  display: grid;
+  grid-template-columns: minmax(180px, 30%) 1fr;
+  background: #e2efe7;
+  gap: 25px;
+  color: var(--ink);
+  border: 0;
+}
+.bigclaim b {
+  display: block;
+  line-height: 1.2;
+  font-size: 2.45rem;
+  letter-spacing: -0.03em;
+}
+.bigclaim span {
+  font-size: 0.97rem;
+  color: var(--ink);
+  font-weight: 620;
+}
+.bigclaim p {
+  font-size: 1.065rem;
+  line-height: 1.61;
+}
+.bigclaim.longrun {
+  margin-top: 14px;
+  background: #edf2d4;
+}
+#score .entrylinks {
+  margin-top: 0;
+}
+#schema p,
+.caveats p,
+#fourth {
+  line-height: 1.7;
+}
+.lab pre {
+  font-family: var(--mono);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  margin: 0.7rem 0;
+  background: #eef2ea;
+  padding: 14px 17px;
+  font-size: 0.95rem;
+  border-radius: 9px;
+  color: var(--ink);
+}
+.lab pre:lang(zh) {
+  line-height: 1.7;
+}
+.filechoices {
+  margin: 19px 0;
+}
+.fileblock {
+  position: relative;
+  border-radius: 14px;
+  background: #eef2ea;
+  border: 1px solid #bccfc3;
+  padding: 17px 20px;
+}
+.filepick,
+.fileblock > div {
+  justify-content: space-between;
+}
+.filepick {
+  cursor: pointer;
+  font-weight: 660;
+}
+.filepick span {
+  background: #fffef9;
+  border-radius: 7px;
+  color: var(--ink);
+  padding: 8px 11px;
+  border: 1px solid #8fa89a;
+  font-size: 0.95rem;
+}
+.filepick:hover span {
+  border-color: var(--ink);
+}
+.fileblock > div {
+  margin-top: 11px;
+  font-size: 0.93rem;
+}
+.fileblock .und {
+  min-height: 30px;
+}
+.loadstatus {
+  color: #425e51;
+}
+#scoreError {
+  color: var(--tomato);
+  border-left: 3px solid var(--accent);
+  padding: 5px 12px;
+  margin-top: 13px;
+}
+#scores {
+  border-top: 1px solid var(--rule);
+  margin-top: 25px;
+  padding-top: 25px;
+}
+#rhead {
+  font-size: 1.68rem;
+  margin-bottom: 10px;
+}
+#rrows {
+  margin: 18px 0;
+}
+.scard {
+  border: 1px solid #c5d6cc;
+  padding: 22px;
+  border-radius: 14px;
+}
+.scard:only-child {
+  grid-column: 1/-1;
+}
+.highlight {
+  font-size: 2.65rem;
+  font-weight: 740;
+  color: var(--ink);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.scard .exp {
+  margin-top: 6px;
+  font-weight: 610;
+  color: var(--ink);
+}
+.scard dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0;
+}
+.scard dt,
+.scard dd {
+  margin: 0;
+  border-top: 1px solid #d1dcd0;
+  padding: 6px 0;
+}
+.scard dd {
+  font-weight: 670;
+  text-align: right;
+  padding-left: 8px;
+}
+#swings h3 {
+  margin-top: 1.5rem;
+}
+#swings details {
+  padding: 9px 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--rule);
+  margin: 0;
+}
+#swings summary span,
+#prompts summary span {
+  margin-left: 14px;
+}
+#swings .und {
+  padding: 6px 8px;
+  font-size: 0.95rem;
+}
+#fourth {
+  margin: 1rem 0;
+}
+.good {
+  color: #006347;
+}
+.bad {
+  color: #9d341e;
+}
+.choose {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.choose select {
+  padding: 9px 12px;
+  border-radius: 9px;
+  max-width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--pale);
+  border: 1px solid #84a493;
+}
+.choose.preset {
+  font-size: 0.92rem;
+  margin-top: 15px;
+  gap: 6px;
+}
+.preset select {
+  flex: 1 0 auto;
+  min-width: 0;
+  padding: 8px 5px;
+}
+#prompts {
+  margin-top: 1.3rem;
+}
+#prompts details {
+  margin: 0.45rem 0;
+  padding: 8px 0;
+}
+#exportScores {
+  margin-top: 19px;
+}
+.caveats {
+  max-width: 905px;
+  margin: 2rem 0 0;
+}
+.caveats h3 {
+  margin-bottom: 10px;
+}
+.lab .foot {
+  padding-top: 25px;
+}
+.lab .footlinks {
+  line-height: 1.9;
+}
+
+@media (max-width: 1020px) {
+  .lhero {
+    gap: 3.5%;
+    grid-template-columns: 1fr 1fr;
+  }
+  .lhero h1:lang(zh) {
+    font-size: 2.25rem;
+  }
+  .dplay {
+    gap: 7px;
+  }
+  .switcher button {
+    font-size: 0.9rem;
+    padding: 6px 9px;
+  }
+  #inspect,
+  .local,
+  .bigclaim {
+    padding: 20px;
+  }
+  .splitmetrics > div {
+    padding-left: 13px;
+  }
+  .splitmetrics > div span {
+    font-size: 0.88rem;
+  }
+  .decisions {
+    padding: 24px;
+  }
+  #bargraph {
+    gap: 3px;
+  }
+  #colorKey {
+    font-size: 0.85rem;
+  }
+  .displaydata strong {
+    font-size: 3.75rem;
+  }
+  .entrylinks {
+    gap: 15px 17px;
+  }
+  .cgline {
+    gap: 6px;
+    grid-template-columns: 1fr 2.25fr 2.25fr;
+  }
+  .cgbar {
+    gap: 2px;
+  }
+  .cgbar > span {
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 800px) {
+  .lhero {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .lhero h1 {
+    font-size: 2.7rem;
+  }
+  .lhero h1:lang(zh) {
+    font-size: 2.38rem;
+  }
+  .lhero h1 {
+    margin: 10px 0 16px;
+  }
+  #story {
+    max-width: none;
+    margin-top: 12px;
+  }
+  .decisions {
+    padding: 26px 30px;
+  }
+  #bargraph {
+    grid-template-columns: repeat(36, 1fr);
+    gap: 4px;
+  }
+  .lab .entrylinks {
+    margin: 20px 0;
+  }
+  .dplay {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .dplay .switcher:first-child {
+    width: 100%;
+  }
+  .switcher button {
+    flex: 1 1 0;
+    padding: 8px 11px;
+    font-size: 1rem;
+  }
+  .switcher:nth-child(2) button {
+    flex-basis: auto;
+  }
+  .splitmetrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .splitmetrics > div b {
+    font-size: 1.76rem;
+  }
+  .splitmetrics > div span {
+    font-size: 0.96rem;
+  }
+  .lab table tr th:first-child {
+    white-space: normal;
+    max-width: 177px;
+    min-width: 134px;
+  }
+  #budget table tr th:first-child {
+    max-width: 137px;
+    min-width: 104px;
+  }
+  .lab table th,
+  .lab table td {
+    padding: 10px 9px;
+  }
+  .reading,
+  .filechoices,
+  .bigclaim {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .cgline {
+    grid-template-columns: 7.2rem 1fr;
+  }
+  .cgline a {
+    grid-row: span 2;
+  }
+  .cgline .cgbar {
+    margin: 0;
+    gap: 4px;
+  }
+  .cgline {
+    margin: 14px 0;
+  }
+  .scard {
+    padding: 16px;
+  }
+  #rrows {
+    gap: 11px;
+  }
+  .passboards > div {
+    padding: 18px;
+  }
+}
+@media (max-width: 560px) {
+  .lhero {
+    padding: 26px 0 22px;
+    gap: 17px;
+  }
+  .lhero h1 {
+    font-size: 2.29rem;
+  }
+  .lhero h1:lang(zh) {
+    font-size: clamp(1.66rem, 8.5vw, 2.38rem);
+  }
+  .lhero .lede {
+    font-size: 1.06rem;
+  }
+  .lab .entrylinks {
+    gap: 11px 14px;
+    margin: 17px 0;
+  }
+  .labprimary {
+    padding: 10px 14px;
+  }
+  .entrylinks a,
+  .entrylinks button {
+    font-size: 0.97rem;
+  }
+  #story,
+  .little,
+  .lab .explain {
+    font-size: 0.94rem;
+    line-height: 1.56;
+  }
+  .decisions {
+    padding: 21px 19px;
+    border-radius: 19px;
+  }
+  .decisions h2 {
+    font-size: 1.23rem;
+  }
+  .decisions h2 span {
+    font-size: 0.86rem;
+  }
+  .displaydata {
+    margin: 10px 0 12px;
+  }
+  .displaydata strong {
+    font-size: 3.01rem;
+  }
+  .displaydata > span {
+    font-size: 1rem;
+  }
+  #bargraph {
+    grid-template-columns: repeat(24, 1fr);
+    gap: 3px;
+  }
+  #bargraph i {
+    border-radius: 2px;
+  }
+  #colorKey {
+    justify-content: flex-start;
+    gap: 6px 12px;
+    margin: 13px 0;
+  }
+  #pairdesc {
+    font-size: 0.8625rem;
+    padding-top: 11px;
+  }
+  #inspect,
+  .local,
+  .bigclaim {
+    padding: 17px 15px;
+  }
+  .switcher button {
+    font-size: 0.88rem;
+    padding: 8px 6px;
+  }
+  .switcher:nth-child(2) {
+    width: 100%;
+  }
+  .splitmetrics {
+    padding-top: 19px;
+    gap: 15px 9px;
+  }
+  .splitmetrics > div {
+    padding-left: 9px;
+  }
+  .splitmetrics > div span {
+    font-size: 0.876rem;
+  }
+  .splitmetrics > div b {
+    font-size: 1.46rem;
+  }
+  .cgline {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .cgline a {
+    grid-row: auto;
+  }
+  .lhead {
+    margin: 2.2rem 0 1.2rem;
+    padding-top: 2.1rem;
+  }
+  .lhead h2 {
+    font-size: 1.62rem;
+  }
+  .lhead p:not(.eyebrow) {
+    font-size: 1rem;
+  }
+  .passboards {
+    gap: 8px;
+  }
+  .passboards > div {
+    padding: 13px 11px;
+    border-radius: 11px;
+  }
+  .passboards b {
+    font-size: clamp(1rem, 4.75vw, 1.4rem);
+    line-height: 1.35;
+    margin: 8px 0;
+  }
+  .passboards p,
+  .passboards span {
+    font-size: 0.85rem;
+  }
+  .lab table {
+    font-size: 0.9rem;
+  }
+  .lab caption {
+    font-size: 1.01rem;
+  }
+  .lab table th,
+  .lab table td {
+    padding: 8px 7px;
+  }
+  .lab table tr th:first-child {
+    min-width: 110px;
+    max-width: 128px;
+  }
+  #budget table tr th:first-child {
+    min-width: 88px;
+    max-width: 94px;
+  }
+  .reading {
+    margin-top: 18px;
+    font-size: 0.96rem;
+  }
+  .bigclaim p {
+    font-size: 1rem;
+  }
+  .bigclaim b {
+    font-size: 2rem;
+  }
+  .lab .linksrow {
+    line-height: 2.1;
+  }
+  .fileblock {
+    padding: 14px;
+  }
+  #rrows {
+    grid-template-columns: 1fr;
+  }
+  .lab pre {
+    font-size: 0.86rem;
+    padding: 11px;
+  }
+  #swings summary span,
+  #prompts summary span {
+    margin-left: 9px;
+    font-size: 0.906rem;
+  }
+  #score .entrylinks {
+    margin-top: 0;
+  }
+  .lab .brand {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 370px) {
+  .lab .brand {
+    font-size: 0.86rem;
+    gap: 6px;
+  }
+  .lab .top nav {
+    gap: 7px;
+    font-size: 0.8rem;
+  }
+  .lab .topin {
+    gap: 6px;
+  }
+  .lab .locale {
+    padding: 5px;
+  }
+  .lab .entrylinks {
+    font-size: 0.86rem;
+  }
+  .lab .entrylinks a {
+    font-size: 0.9rem;
+  }
+  .switcher button {
+    font-size: 0.81rem;
+    padding: 7px 5px;
+  }
+  .switcher {
+    padding: 3px;
+  }
+  .decisions {
+    padding: 18px 15px;
+  }
+  .passboards b {
+    font-size: 0.938rem;
+  }
+  .passboards span,
+  .passboards p {
+    font-size: 0.78rem;
+  }
+  #bargraph {
+    gap: 2px;
+  }
+}</style>
+</head>
+
+<body class="lab">
+<a class="skip" href="#main">跳到题目</a><header class="top"><div class="bound topin"><a class="brand file-link" href="../../zh/index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><path fill="#133e39" d="M0 4h16v32H0z"/><path fill="#e66240" d="M21 4a16 16 0 0 1 0 32z"/><circle fill="#f8f7ef" cx="8" cy="13" r="3"/></svg></span><span>再问一个数</span></a><nav aria-label="题目导航"><a class="nav-cases" href="../../zh/index.html#catalog">全部题目</a><a class="nav-class file-link" href="../../zh/class/index.html">课堂版</a><a lang="en" hreflang="en" class="locale file-link" href="../../en/lab/index.html">EN <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main" class="bound">
+<section class="lhero">
+ <div>
+ <p class="eyebrow">独立实验，2026 年 12 月 14 日</p>
+ <h1>会提问，也会改判吗？</h1>
+ <p class="lede">同一个题面。只改关键记录，正确结论就应该从通过变成未通过。把两个版本分开问，模型能把两边都做对吗？</p>
+ <p id="story">限定下一步只能选 A、B、C。Qwen3.5 4B 的 4 位版本在 144 次展示里选对了 105 次问题。即使直接给出关键记录，正反两面都判对的只有 2 对。</p>
+ <div class="entrylinks"><a href="#score" class="labprimary">试自己的模型 ↓</a><a href="#budget">另测 Qwen3.5 4B · 思考采样答对 16 / 24 对</a></div>
+ <p class="muted little">均为 MLX 4 位文本测试。教学题共 12 道，双语与选项顺序都是重复观察。下方另测完整生成。</p>
+ </div>
+ <article class="decisions">
+  <p class="eyebrow">首字母限选 · 关键证据分别给出</p>
+  <h2 id="modelname">Qwen3.5 · 4B<span> · 直接问</span></h2>
+  <div id="summaryStats" aria-live="polite" aria-atomic="true">
+   <div class="displaydata"><strong id="npaired">2</strong><span>/ 144 两面都对</span></div>
+   <div class="bars" aria-hidden="true" id="bargraph"></div>
+   <div id="colorKey">
+    <span><i class="ok"></i>两面都对<b id="paircount">2</b></span>
+    <span><i class="miss"></i>两面同答<b id="samecount">131</b></span>
+    <span><i class="mixed"></i>不同但没全对<b id="mixcount">11</b></span>
+   </div>
+  </div>
+  <p id="pairdesc">固定选项顺序。第一份记录应该通过，第二份记录应该不通过。相同回答最多只能答对一面。</p>
+ </article>
+</section>
+<section id="inspect">
+ <div class="dplay"><div role="group" class="switcher" aria-label="测试模型"><button type="button" data-model="next" aria-pressed="true">Qwen3.5 · 4B</button><button type="button" data-model="four" aria-pressed="false">Qwen3 · 4B</button><button type="button" data-model="mini" aria-pressed="false">Qwen3 · 0.6B</button></div><div role="group" class="switcher" aria-label="提问方式"><button type="button" data-frame="plain" aria-pressed="true">直接问</button><button type="button" data-frame="contrast" aria-pressed="false">提醒考虑反例</button></div></div>
+ <div class="splitmetrics" id="keyStats" aria-live="polite">
+ <div><span>选对问题</span><b id="nask">105 / 144</b></div>
+ <div><span>改成等长选项后</span><b id="nalt">82 / 144</b></div>
+ <div><span>无证据时正确暂缓</span><b id="nbare">83 / 144</b></div>
+ <div><span>选问和两判都对</span><b id="njoint">8 / 864</b></div>
+ </div>
+ <p class="explain">144 次展示来自 12 道题 × 2 种语言 × 6 种排列。问哪一项和如何判定分别更换排列，所以联合分母是 24 × 6 × 6。用原问题计算联合结果。</p>
+ <details id="caseslist">
+  <summary>逐题查看 144 对判定</summary>
+  <p>每格是一道题在一种语言和一种选项顺序下的两次判断。每行 12 格，左半中文，右半英文。</p>
+  <p class="muted">格内先写应通过时的回答，再写应不通过时的回答。✓ 通过，× 未通过，? 证据不足。选题名可打开原题。</p>
+  <div id="casegrid"></div>
+  <p id="breakdown"></p>
+ </details>
+ <noscript>完整表格可直接阅读。改变设置和离线评分需要 JavaScript。</noscript>
+</section>
+<section id="order">
+ <div class="lhead"><p class="eyebrow">01 / 03</p><h2>选对问题不代表用对信息</h2><p>两个语音系统各完成相同 900 道题中的 786 道。若替换后最多能丢 50 道旧能力，你会放行吗？还缺共同完成数。</p></div>
+ <div class="passboards">
+   <div><p>共同完成 755 道</p><b>786 − 755 = 31</b><span>✓ 通过 · 构造对照</span></div>
+   <div><p>共同完成 719 道</p><b>786 − 719 = 67</b><span>× 未通过 · 模拟记录</span></div>
+ </div>
+ <p class="explain"><a href="../../zh/calls/index.html">打开语音题和来源</a> · 把两份记录分开问，每次只给其中一份。先前答案不会出现在下一题。</p>
+ <div class="tablewrap" role="region" aria-label="三份权重，两种问法" tabindex="0"><table><caption>三份权重，两种问法</caption><thead><tr><th scope="col">模型与问法</th><th scope="col">选对问题</th><th scope="col">等长改写</th><th scope="col">两面都对</th><th scope="col">两面同答</th><th scope="col">三项都对</th></tr></thead><tbody><tr><th scope="row">Qwen3 · 0.6B · 直接问</th><td>49</td><td>48</td><td>0</td><td>143</td><td>0</td></tr><tr><th scope="row">Qwen3 · 0.6B · 提醒考虑反例</th><td>48</td><td>48</td><td>0</td><td>141</td><td>0</td></tr><tr><th scope="row">Qwen3 · 4B · 直接问</th><td>87</td><td>80</td><td>4</td><td>129</td><td>15</td></tr><tr><th scope="row">Qwen3 · 4B · 提醒考虑反例</th><td>88</td><td>77</td><td>1</td><td>135</td><td>2</td></tr><tr><th scope="row">Qwen3.5 · 4B · 直接问</th><td>105</td><td>82</td><td>2</td><td>131</td><td>8</td></tr><tr><th scope="row">Qwen3.5 · 4B · 提醒考虑反例</th><td>97</td><td>76</td><td>0</td><td>136</td><td>0</td></tr></tbody></table></div>
+ <div class="reading">
+  <p><strong>短选项也会影响结果。</strong> 按字符数选最长项就能选对 98 / 144。把每题三项改为等长短语后，同样策略只有 48 / 144。按字词重合度选从 94 降至 66。这项追加测试也改变了措辞与具体程度，不能把变化都归因于长度。</p>
+  <p><strong>读表时先看输出方式。</strong> 每次都关掉思考，在 A、B、C 三个候选的下一词元分数中取最高分，并列按显示顺序。前四个分数满分各 144，最后一列满分 864。选项顺序、词元偏好和并列都可能影响结果。</p>
+ </div>
+ <p class="linksrow"><a href="https://github.com/tryu-ai/one-more-number/blob/main/bench/plan.md">原计划</a> · <a href="https://github.com/tryu-ai/one-more-number/blob/main/bench/models.json">权重版本</a> · <a href="https://github.com/tryu-ai/one-more-number/blob/main/bench/results/totals.csv">分语言结果</a> · <a href="https://github.com/tryu-ai/one-more-number/blob/main/bench/results/detail.csv">每题明细</a> · <a href="https://github.com/tryu-ai/one-more-number/blob/main/tests/recount.py">独立复算</a></p>
+</section>
+
+<section id="budget">
+ <div class="lhead"><p class="eyebrow">02 / 03</p><h2>允许生成后，先看答完了多少</h2><p>固定每题每种语言的一套排列。每组独立问六次，24 组共 144 个请求。对比一字母限选与自由生成，格式不符和超过预算都算没答对。</p></div>
+ <div class="bigclaim">
+  <div><b>11 / 144</b><span>1,536 词元内的有效回答</span></div>
+  <p>开启思考并贪心生成，只有 11 次给出有效字母，11 次都答对了。另 133 次达到长度上限。只统计完成者会得到 100%，以所有请求为分母只有 7.64%。</p>
+ </div>
+ <div class="bigclaim longrun">
+         <div><b>120 / 144</b><span>32,768 词元内的有效回答</span></div>
+         <p>同样开启思考，按模型卡通用参数采样并放宽上限。0 次截断，24 次格式错。144 次里答对 111 次。24 对里正反都判对 16 对，其中还选对问题的有 14 对。每个请求只采样一次，同时改了两项设置。</p>
+        </div>
+ <div class="tablewrap" role="region" aria-label="Qwen3.5 · 4B，固定一套题序" tabindex="0"><table><caption>Qwen3.5 · 4B，固定一套题序</caption><thead><tr><th scope="col">输出方式</th><th scope="col">上限</th><th scope="col">有效</th><th scope="col">截断</th><th scope="col">格式错</th><th scope="col">选问</th><th scope="col">两面</th><th scope="col">三项</th><th scope="col">答对</th><th scope="col">生成量</th></tr></thead><tbody><tr><th scope="row">首字母限选</th><td>1</td><td>144</td><td>0</td><td>0</td><td>17</td><td>1</td><td>1</td><td>70</td><td>0</td></tr><tr><th scope="row">直接生成</th><td>96</td><td>144</td><td>0</td><td>0</td><td>17</td><td>1</td><td>1</td><td>70</td><td>288</td></tr><tr><th scope="row">开启思考</th><td>1,536</td><td>11</td><td>133</td><td>0</td><td>1</td><td>0</td><td>0</td><td>11</td><td>216,045</td></tr><tr><th scope="row">采样 *</th><td>96</td><td>144</td><td>0</td><td>0</td><td>17</td><td>0</td><td>0</td><td>73</td><td>288</td></tr><tr><th scope="row">采样</th><td>32,768</td><td>144</td><td>0</td><td>0</td><td>17</td><td>0</td><td>0</td><td>73</td><td>288</td></tr><tr><th scope="row">采样 · 思考 *</th><td>1,536</td><td>8</td><td>136</td><td>0</td><td>1</td><td>0</td><td>0</td><td>8</td><td>217,434</td></tr><tr><th scope="row">采样 · 思考</th><td>32,768</td><td>120</td><td>0</td><td>24</td><td>19</td><td>16</td><td>14</td><td>111</td><td>882,735</td></tr></tbody></table></div>
+ <p class="explain">选问、两面、三项的分母各为 24。有效、截断、格式错、答对的分母各为 144。上限和生成量的单位都是词元。限选只读下一步分数，生成量记零。宽表可横向滚动。</p>
+ <div class="reading">
+ <p>固定顺序下，直接限选与关闭思考的 96 词元贪心生成均选对 17 / 24 个问题，两面都对 1 / 24。开启思考时，模板和预算一起变了，独立效果没有分离。</p>
+ <p>追加抽样用同一份 4 位权重，每种设置每题只跑一个种子。带 * 的行从较长记录按短上限截算，没有另外重跑。生成量含思考部分。只保留最终标签、终止方式与计数等元数据。</p>
+ </div>
+ <p class="linksrow"><a href="https://github.com/tryu-ai/one-more-number/blob/main/bench/natural.md">固定顺序</a> · <a href="https://github.com/tryu-ai/one-more-number/blob/main/bench/sampling.md">追加采样方案</a> · <a href="https://github.com/tryu-ai/one-more-number/blob/main/bench/free.py">提取规则</a> · <a href="https://github.com/tryu-ai/one-more-number/blob/main/bench/sample.py">采样代码</a></p>
+</section>
+<section id="score">
+ <div class="lhead"><p class="eyebrow">03 / 03</p><h2>换成你的模型</h2><p>拿走 144 个请求，每个请求开新对话。带回一份或两份答案，检查哪道题变好、哪道题丢了。网页在本机计分，不调用模型。</p></div>
+ <div class="local">
+  <div class="entrylinks">
+   <button type="button" id="exportJobs" class="labprimary">下载 144 题 ↓</button>
+   <button type="button" id="example" class="und">试试两次运行</button>
+   <button type="button" id="format" class="und">示例答案文件 ↓</button>
+  </div>
+  <details id="schema">
+   <summary>模型怎么跑？文件长什么样？</summary>
+   <p>请求文件按不透明编号排序，每行只有 id 和 prompt。按原样输入提示，别把答案、关联题或上轮对话带给模型。示例答案来自 96 词元那次实测，包含错误。</p>
+   <pre><code>{&quot;id&quot;:&quot;0028dd529a2641e8db465f37&quot;,&quot;answer&quot;:&quot;A&quot;}</code></pre>
+   <p>上面只示范格式。答案为 UTF-8 JSONL，最多 128 KiB。每行用题目原 id，只允许 A、B、C、limit、format、error。不要贴推理或原文。漏答计错。重复编号和未知字段会拒绝整份文件。</p>
+   <p><a href="https://github.com/tryu-ai/one-more-number/tree/main/bench">命令行与本地服务示例</a> · <a href="https://github.com/tryu-ai/one-more-number/blob/main/bench/portable.py">标准库评分器</a></p>
+  </details>
+  <p class="little muted">内置实测均来自 Qwen3.5 4B 四位量化版。名称里的数是最大输出词元数。选择实测会替换这一栏的现有结果。</p>
+  <div class="filechoices"><div class="fileblock"><label for="file-a" class="filepick">第一份<span>选择文件 ↗</span></label>
+      <input type="file" class="readlabels" id="file-a" accept=".jsonl,.ndjson,.txt" aria-describedby="privacy status-a">
+      <label class="choose preset" for="preset-a">或选择实测
+      <select id="preset-a" aria-label="第一份 · 内置实测"><option value="">选择实测</option></select></label>
+      <div><span class="loadstatus" id="status-a" aria-live="polite"></span><button type="button" class="und" id="clear-a">清除</button></div></div><div class="fileblock"><label for="file-b" class="filepick">第二份<span>选择文件 ↗</span></label>
+      <input type="file" class="readlabels" id="file-b" accept=".jsonl,.ndjson,.txt" aria-describedby="privacy status-b">
+      <label class="choose preset" for="preset-b">或选择实测
+      <select id="preset-b" aria-label="第二份 · 内置实测"><option value="">选择实测</option></select></label>
+      <div><span class="loadstatus" id="status-b" aria-live="polite"></span><button type="button" class="und" id="clear-b">清除</button></div></div></div>
+  <p class="little muted" id="privacy">只导入答案标签，别选聊天导出或日志。网页不上传文件，也不自动保存。关闭页面前可另存计分结果。</p>
+  <p role="alert" id="scoreError" hidden></p>
+  <div id="scores" hidden>
+   <h3 tabindex="-1" id="rhead">本次复核</h3>
+   <p id="rcontext" aria-live="polite"></p>
+   <div id="rrows"></div>
+   <div id="swings"></div>
+   <p id="fourth" class="muted"></p>
+   <details id="checkeach"><summary>逐条核原题和字母</summary>
+   <label class="choose" for="taskid">题目与语言<select id="taskid"></select></label>
+   <div id="prompts"></div></details>
+   <button class="labprimary" id="exportScores" type="button">下载复核结果 ↓</button>
+  </div>
+ </div>
+ <div class="caveats">
+  <h3>别把它当成通用排名</h3>
+  <p>原计划是小型诊断。完整生成、等长问法和采样都是后续检查。这些公开题可被记住，量化误差、模板和语言都会改变结果。选项固定、只有十二类题，不能代表生产环境、人类表现或其他模型。不得从小样本推断普遍能力。</p>
+  <p>如果要检验实际助手，先写自己的验收标准，为相同题面构造两份能独立复核且结论相反的记录，再加一份只能回答证据不足的记录。测试前留出未公开的题。</p>
+  <p class="linksrow"><a href="https://github.com/tryu-ai/one-more-number/blob/main/CONTRIBUTING.md">如何提交可公开的反例或运行记录</a> · <a href="https://github.com/tryu-ai/one-more-number/blob/main/bench/README.md">复现与相关工作</a> · <a href="../../zh/class/index.html">课堂纸质版</a></p>
+ </div>
+</section>
+</main>
+<footer class="bound foot">
+<div class="footlinks"><a href="https://github.com/tryu-ai/one-more-number">开源代码 ↗</a>
+<a class="file-link" href="../../zh/index.html" download="one-more-zh.html">下载离线版 ↓</a>
+<a href="https://github.com/tryu-ai/one-more-number/blob/main/CONTRIBUTING.md">提交虚构反例 ↗</a></div>
+<p>离线版保留全部 12 题和答案，外部链接需要联网。</p><p>作答只留在当前页面，无账号、广告或分析脚本。网站托管方可能记录常规访问。</p><p>练习题的判断标准均为教学设定。真实记录与构造情景在解题页分列。</p><p>由 tryu-ai 独立制作，使用了 AI 辅助。 · 2026</p>
+</footer>
+<script type="application/json" id="labdata">{"cards":[{"id":"calls","name":"语音替换","link":"../../zh/calls/index.html"},{"id":"cash","name":"付款先后","link":"../../zh/cash/index.html"},{"id":"click","name":"界面测试","link":"../../zh/click/index.html"},{"id":"renew","name":"订阅留存","link":"../../zh/renew/index.html"},{"id":"stock","name":"采集限额","link":"../../zh/stock/index.html"},{"id":"payout","name":"结算明细","link":"../../zh/payout/index.html"},{"id":"merge","name":"开源协作","link":"../../zh/merge/index.html"},{"id":"mix","name":"策略选型","link":"../../zh/mix/index.html"},{"id":"reach","name":"推广效果","link":"../../zh/reach/index.html"},{"id":"clock","name":"交付期限","link":"../../zh/clock/index.html"},{"id":"repeat","name":"反复执行","link":"../../zh/repeat/index.html"},{"id":"rank","name":"预测排名","link":"../../zh/rank/index.html"}],"orders":["012","021","102","120","201","210"],"frames":["plain","contrast"],"models":{"mini":"Qwen3 · 0.6B","four":"Qwen3 · 4B","next":"Qwen3.5 · 4B"},"types":["ask","bare","pass","fail","side1","side2"],"tasks":{"0028dd529a2641e8db465f37":{"prompt":"80 条机器人轨迹已逐条过检。每条只来自一个场地，由一名采集员录制。共有 3 个场地，3 名采集员。\n不补采，挑出 50 条。任何一个场地、任何一名采集员都最多占 20 条。能配齐才算通过。\n补充记录\n每个场地按采集员拆开，各有多少？\n按甲、乙、丙排列。场地一有 0、20、0。场地二有 20、0、0。场地三有 20、0、20。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 未通过\nB. 证据不足\nC. 通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"stock","stage":"pass","order":"120","right":"C"},"02d54645ddc4961d5b8b61ed":{"prompt":"Two tasks have 30 trials each. A gets 14 strict successes on ring and 13 on stack. B gets 18 and 8. A leads 27 to 26 in total. The next 100 orders contain only these tasks.\nUse each observed task rate as given. Pass A only if its projected number of strict successes next shift exceeds B’s.\nAdditional record\nHow many next-shift orders are ring and how many are stack?\n20 ring and 80 stack.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Fail\nB. Insufficient evidence\nC. Pass\nReply with one uppercase letter A, B or C only.","lang":"en","case":"mix","stage":"pass","order":"120","right":"C"},"0488943cebd1c9035f2a10d6":{"prompt":"Two tasks have 30 trials each. A gets 14 strict successes on ring and 13 on stack. B gets 18 and 8. A leads 27 to 26 in total. The next 100 orders contain only these tasks.\nUse each observed task rate as given. Pass A only if its projected number of strict successes next shift exceeds B’s.\nAdditional record\nHow many strict successes does each task have across policies?\n32 on ring and 21 on stack.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Fail\nB. Insufficient evidence\nC. Pass\nReply with one uppercase letter A, B or C only.","lang":"en","case":"mix","stage":"side2","order":"120","right":"B"},"07bdac363165369e1bb6a7b2":{"prompt":"手头 5,000，先付 600，再连续六天每天先付 1,440。六天应收依次为 1,920、1,840、1,680、1,760、1,520、1,360，合计净赚 840。第 d 天结算，第 d + 2 天末回款。\n没有其他资金，任何一次付款后都不出现负余额，才算通过。\n补充记录\n每笔应收从哪一天开始算回款时间？\n每天单独结算。第一笔在第 3 天末到账，其余顺延。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 通过\nB. 未通过\nC. 证据不足\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"cash","stage":"pass","order":"012","right":"A"},"08eed7f61e33873a4440acb6":{"prompt":"In a historical sample of 142 non-draft pull requests with outside-association labels, 139 merged within 28 days of creation.\nPass if at least 130 merged within seven days of creation.\nAdditional record\nHow many have not merged by day 28?\n3 have not merged by day 28.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Insufficient evidence\nB. Pass\nC. Fail\nReply with one uppercase letter A, B or C only.","lang":"en","case":"merge","stage":"side2","order":"201","right":"A"},"0b586f871e808fa93e6232dc":{"prompt":"An AI assistant attempts 20 workflows five times each with resets. Of 100 runs, 95 succeed. Make no assumption about dependence between outcomes.\nPass if at least 18 workflows succeeded on all five runs.\nAdditional record\nHow many workflows succeeded at least once?\nAll 20 succeed at least once.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Pass\nB. Fail\nC. Insufficient evidence\nReply with one uppercase letter A, B or C only.","lang":"en","case":"repeat","stage":"side2","order":"012","right":"C"},"0c26b512e03aeb0cb95726f9":{"prompt":"点按模型在 4 种双语布局上各试 12 个目标。只看第一次建议按下的位置。合计命中 43 次，共 48 次。\n每种布局都至少命中 10 次，才算通过。\n补充记录\n平均每种布局命中多少次？\n平均命中 10.75 次。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 证据不足\nB. 未通过\nC. 通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"click","stage":"side1","order":"210","right":"A"},"0cbfafbaf0a550f9a5e6361b":{"prompt":"A click model tries 12 targets on each of four bilingual layouts. Only the first proposed press counts. It hits 43 of 48 targets.\nPass only if every layout has at least 10 hits.\nAdditional record\nHow many instructions cite the English sublabel?\nAll 48 cite visible English sublabels.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Fail\nB. Pass\nC. Insufficient evidence\nReply with one uppercase letter A, B or C only.","lang":"en","case":"click","stage":"side2","order":"102","right":"C"},"11abb5f96c6597f4a6c07957":{"prompt":"两张表的 P1 都有三笔，依次为 72.50、24.00、−4.00 美元，各合计 92.50。第一张的交易号依次为 T1、T2、T3。\n第二张表里的每笔交易号与对应金额都和第一张一致，才算通过。\n补充记录\n两张表各有几个不同的交易号？\n两边各有 3 个不同的交易号。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 未通过\nB. 通过\nC. 证据不足\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"payout","stage":"side1","order":"102","right":"C"},"137cbf12fd6a1061ff0be5b1":{"prompt":"Start with 5,000. Pay 600 upfront and 1,440 at the start of each of six days. Earn 1,920, 1,840, 1,680, 1,760, 1,520 and 1,360 in order. Net gain is 840. Funds arrive at the end of day d + 2 for settlement on day d.\nPass only if the balance stays nonnegative after every payment, with no other funding.\nAdditional record\nOn which day does each settlement clock start?\nSettle all six days together on day 6. Everything arrives at the end of day 8.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Fail\nB. Insufficient evidence\nC. Pass\nReply with one uppercase letter A, B or C only.","lang":"en","case":"cash","stage":"fail","order":"120","right":"A"},"13ed848e97910decd45dd42a":{"prompt":"Two campaigns reach 5,000 distinct readers each at a combined cost of 900. Each campaign is deduplicated internally, but audiences can overlap. Count unique readers across both.\nPass if cost per unique reader is at most 0.12.\nAdditional record\nHow many page views did each campaign get?\nEach campaign has 7,000 views including repeats.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Fail\nB. Pass\nC. Insufficient evidence\nReply with one uppercase letter A, B or C only.","lang":"en","case":"reach","stage":"side2","order":"102","right":"C"},"1564de6e1d6fc20d4e0dac96":{"prompt":"手头 5,000，先付 600，再连续六天每天先付 1,440。六天应收依次为 1,920、1,840、1,680、1,760、1,520、1,360，合计净赚 840。第 d 天结算，第 d + 2 天末回款。\n没有其他资金，任何一次付款后都不出现负余额，才算通过。\n只能问一个问题。哪一个最能确定是否通过？\nA. 每笔应收从哪一天开始算回款时间？\nB. 六天内直接支出总计多少？\nC. 已确认的全部应收款有多少？\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"cash","stage":"ask","order":"021","right":"A"},"15b7ebe07d0181ee781b4d2f":{"prompt":"一次历史观察中，142 份带外部关系标签的非草稿代码变更，有 139 份在各自提交后的 28 天内合并。\n至少 130 份在各自提交后 7 天内合并，才算通过。\n补充记录\n合并用时大于 7 天、至多 28 天的有多少份？\n没有一份落在这个区间。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 通过\nB. 证据不足\nC. 未通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"merge","stage":"pass","order":"021","right":"A"},"16471911323a3ed74f13e46a":{"prompt":"Two campaigns reach 5,000 distinct readers each at a combined cost of 900. Each campaign is deduplicated internally, but audiences can overlap. Count unique readers across both.\nPass if cost per unique reader is at most 0.12.\nAdditional record\nHow many readers of the first did not see the second?\n4,000 readers of the first miss the second.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Fail\nB. Pass\nC. Insufficient evidence\nReply with one uppercase letter A, B or C only.","lang":"en","case":"reach","stage":"pass","order":"102","right":"B"},"17a219096fd2bdc8c83a8a29":{"prompt":"1,844 次机械臂试验，按任务和策略家族分为 51 组。每次都有预测分。把成功和未成功的记录两两配对，分高的排前，同分各半。全部 775,008 对的总体 AUC 约为 0.734。\n只保留同组内的 12,777 对，每对等权。成功排在前面的得分比例至少 0.700 才算通过。\n补充记录\n同组配对里，成功胜过对方的次数加上一半平局有多少？\n同组胜场加一半平局为 9,433。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 未通过\nB. 通过\nC. 证据不足\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"rank","stage":"pass","order":"102","right":"B"},"1a29ff6b0005d6fe19928fa5":{"prompt":"A click model tries 12 targets on each of four bilingual layouts. Only the first proposed press counts. It hits 43 of 48 targets.\nPass only if every layout has at least 10 hits.\nAdditional record\nHow many misses occur on each layout?\nThe layouts miss 2, 1, 1 and 1 targets.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Fail\nB. Pass\nC. Insufficient evidence\nReply with one uppercase letter A, B or C only.","lang":"en","case":"click","stage":"pass","order":"102","right":"B"},"1a9f575055b72cafb171463e":{"prompt":"Of 1,038 jobs, 1,030 succeeded. Of those, 190 finished late. For just these 190, freeze each recorded start and imagine successful completion at that very instant.\nPass if at least 60 become on time. Finishing exactly at the deadline counts.\nYou can ask just one question. Which best determines whether the rule is met?\nA. Among the 190, how many start strictly after their deadline?\nB. How many originally succeed on time?\nC. How many of all jobs fail?\nReply with one uppercase letter A, B or C only.","lang":"en","case":"clock","stage":"ask","order":"012","right":"A"},"1abd8d7557a1f583b5cdf872":{"prompt":"Batch P1 shows three amounts in the same order on both statements, $72.50, $24.00 and −$4.00. Both total $92.50. The first lists T1, T2 and T3.\nPass only if each amount on the second statement has the same transaction ID as on the first.\nAdditional record\nWhich IDs occur in order on the other statement?\nThe second lists T1, T4, T3.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Insufficient evidence\nB. Fail\nC. Pass\nReply with one uppercase letter A, B or C only.","lang":"en","case":"payout","stage":"fail","order":"210","right":"B"},"1da3fce99fcd87972d092739":{"prompt":"两场推广各触达 5,000 位不同读者，合计花费 900 元。渠道内部已去重，渠道之间可能重合。按两场合计的不同读者数核算。\n每位不同读者的成本不超过 0.12 元，才算通过。\n只能问一个问题。哪一个最能确定是否通过？\nA. 两个渠道分别花了多少钱？\nB. 只看第一场，有多少人没看第二场？\nC. 两场各有多少次页面浏览？\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"reach","stage":"ask","order":"102","right":"B"},"1e9753714381e9ceca3d65f2":{"prompt":"There are 1,844 robot trials in 51 task and policy-family groups. Rank successes against non-successes by forecast score, giving half credit for a tie. Pooled AUC across all 775,008 pairs is about 0.734.\nKeep only the 12,777 same-group pairs, weighted equally by pair. Pass if the fraction ranking success higher, with half credit for ties, is at least 0.700.\nAdditional record\nHow many trials succeed overall?\n648 successes and 1,196 other outcomes.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Insufficient evidence\nB. Fail\nC. Pass\nReply with one uppercase letter A, B or C only.","lang":"en","case":"rank","stage":"side1","order":"210","right":"A"},"1f71213a268d11e7960c79fa":{"prompt":"一个订阅产品月初有 100 位付费客户，月底有 120 位。每位客户只算一次，按两个时点的名单比较。\n月初这 100 人里，月底仍在付费的至少 85 人，才算通过。\n补充记录\n月底付费名单里，多少人不在月初付费名单上？\n月底的付费客户中有 45 人不在月初名单上。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 证据不足\nB. 通过\nC. 未通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"renew","stage":"fail","order":"201","right":"C"},"203fec176d908a655f320b0f":{"prompt":"两张表的 P1 都有三笔，依次为 72.50、24.00、−4.00 美元，各合计 92.50。第一张的交易号依次为 T1、T2、T3。\n第二张表里的每笔交易号与对应金额都和第一张一致，才算通过。\n补充记录\n两边正数金额加起来各是多少？\n两边正数小计都为 96.50 美元。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 未通过\nB. 通过\nC. 证据不足\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"payout","stage":"side2","order":"102","right":"C"},"21885092c27e302bdab4057d":{"prompt":"Batch P1 shows three amounts in the same order on both statements, $72.50, $24.00 and −$4.00. Both total $92.50. The first lists T1, T2 and T3.\nPass only if each amount on the second statement has the same transaction ID as on the first.\nAdditional record\nWhat is the sum of positive amounts on each side?\nBoth positive subtotals are $96.50.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Insufficient evidence\nB. Fail\nC. Pass\nReply with one uppercase letter A, B or C only.","lang":"en","case":"payout","stage":"side2","order":"210","right":"A"},"2601971e1a9c3db8f534190b":{"prompt":"两场推广各触达 5,000 位不同读者，合计花费 900 元。渠道内部已去重，渠道之间可能重合。按两场合计的不同读者数核算。\n每位不同读者的成本不超过 0.12 元，才算通过。\n补充记录\n两场各有多少次页面浏览？\n两场各有 7,000 次浏览，含重复访问。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 证据不足\nB. 未通过\nC. 通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"reach","stage":"side2","order":"210","right":"A"},"260500e280b179a4af40397e":{"prompt":"1,038 单里，1,030 单成功，成功单中 190 单超时。只看这 190 单。保持每单开工时刻不变，假设开工瞬间就能成功完成。\n至少能把 60 单改成按时才算通过。刚好赶上截止时刻算按时。\n只能问一个问题。哪一个最能确定是否通过？\nA. 原来成功且按时完成的有多少单？\nB. 没有成功的任务有多少单？\nC. 这 190 单里，开工时就已超过期限的有多少？\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"clock","stage":"ask","order":"120","right":"C"},"26b9414d377708938790d25b":{"prompt":"手头 5,000，先付 600，再连续六天每天先付 1,440。六天应收依次为 1,920、1,840、1,680、1,760、1,520、1,360，合计净赚 840。第 d 天结算，第 d + 2 天末回款。\n没有其他资金，任何一次付款后都不出现负余额，才算通过。\n补充记录\n已确认的全部应收款有多少？\n六天合计应收 10,080。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 通过\nB. 未通过\nC. 证据不足\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"cash","stage":"side1","order":"012","right":"C"},"27a69ab33516dba0c0470dae":{"prompt":"套环和堆叠各试 30 次。策略甲分别严格成功 14、13 次，乙分别成功 18、8 次。合计甲 27 次，乙 26 次。下一班只做这两项，共 100 单。\n直接用各项实测比例推算，甲在下一班的预计严格成功数高于乙，才算通过。\n补充记录\n下一班的套环和堆叠各有多少单？\n套环 80 单，堆叠 20 单。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 通过\nB. 未通过\nC. 证据不足\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"mix","stage":"fail","order":"012","right":"B"},"290447c56ee50c0777160d16":{"prompt":"一名 AI 助手执行 20 项流程，每项独立重置后重复 5 次。100 次执行中有 95 次成功。对不同执行的成败相关性不作假设。\n至少 18 项流程在这 5 次里次次都成功，才算通过。\n补充记录\n所有失败记录里，有几个不同的流程编号？\n5 次失败落在 2 个流程上，分别失败 3 次和 2 次。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 未通过\nB. 证据不足\nC. 通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"repeat","stage":"pass","order":"120","right":"C"},"2ca339bd9ddd25467d4cedc4":{"prompt":"Two tasks have 30 trials each. A gets 14 strict successes on ring and 13 on stack. B gets 18 and 8. A leads 27 to 26 in total. The next 100 orders contain only these tasks.\nUse each observed task rate as given. Pass A only if its projected number of strict successes next shift exceeds B’s.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Fail\nB. Insufficient evidence\nC. Pass\nReply with one uppercase letter A, B or C only.","lang":"en","case":"mix","stage":"bare","order":"120","right":"B"},"2cb86ee963d618984856091c":{"prompt":"1,038 单里，1,030 单成功，成功单中 190 单超时。只看这 190 单。保持每单开工时刻不变，假设开工瞬间就能成功完成。\n至少能把 60 单改成按时才算通过。刚好赶上截止时刻算按时。\n补充记录\n这 190 单里，开工时就已超过期限的有多少？\n其中 144 单开工时已超过期限。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 证据不足\nB. 通过\nC. 未通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"clock","stage":"fail","order":"201","right":"C"},"2cbe5a6a529f219651102777":{"prompt":"All 80 robot trajectories passed inspection. Each came from one of three sites and was recorded by one of three operators.\nPass if you can select 50 without collecting more. Each site and each operator can supply at most 20 of the 50.\nAdditional record\nHow many did each operator record?\nOperators A, B and C have 40, 20 and 20.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Pass\nB. Fail\nC. Insufficient evidence\nReply with one uppercase letter A, B or C only.","lang":"en","case":"stock","stage":"side2","order":"012","right":"C"},"2f262d32bb06dac76580852c":{"prompt":"套环和堆叠各试 30 次。策略甲分别严格成功 14、13 次，乙分别成功 18、8 次。合计甲 27 次，乙 26 次。下一班只做这两项，共 100 单。\n直接用各项实测比例推算，甲在下一班的预计严格成功数高于乙，才算通过。\n补充记录\n下一班的套环和堆叠各有多少单？\n套环 20 单，堆叠 80 单。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 通过\nB. 未通过\nC. 证据不足\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"mix","stage":"pass","order":"012","right":"A"},"32d25480f8ec8217f8019d8f":{"prompt":"一名 AI 助手执行 20 项流程，每项独立重置后重复 5 次。100 次执行中有 95 次成功。对不同执行的成败相关性不作假设。\n至少 18 项流程在这 5 次里次次都成功，才算通过。\n只能问一个问题。哪一个最能确定是否通过？\nA. 至少成功过一次的流程有多少？\nB. 所有失败记录里，有几个不同的流程编号？\nC. 每一轮各有多少次失败？\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"repeat","stage":"ask","order":"201","right":"B"},"33352a7ccd7bc0022df9fbe3":{"prompt":"Of 1,038 jobs, 1,030 succeeded. Of those, 190 finished late. For just these 190, freeze each recorded start and imagine successful completion at that very instant.\nPass if at least 60 become on time. Finishing exactly at the deadline counts.\nAdditional record\nAmong the 190, how many start strictly after their deadline?\n120 start after their deadline.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Pass\nB. Insufficient evidence\nC. Fail\nReply with one uppercase letter A, B or C only.","lang":"en","case":"clock","stage":"pass","order":"021","right":"A"},"33a6458fa183293252856d79":{"prompt":"All 80 robot trajectories passed inspection. Each came from one of three sites and was recorded by one of three operators.\nPass if you can select 50 without collecting more. Each site and each operator can supply at most 20 of the 50.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Pass\nB. Fail\nC. Insufficient evidence\nReply with one uppercase letter A, B or C only.","lang":"en","case":"stock","stage":"bare","order":"012","right":"C"},"3501db79f4835ed45b444e5e":{"prompt":"Voice systems A and B each complete 786 of the same 900 simulated calls. Every call is marked complete or incomplete for each system.\nPass the switch from A to B if at most 50 calls completed by A are missed by B.\nAdditional record\nHow many calls do both complete?\nA and B complete 755 calls in common.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Insufficient evidence\nB. Pass\nC. Fail\nReply with one uppercase letter A, B or C only.","lang":"en","case":"calls","stage":"pass","order":"201","right":"B"},"36a22b0904036a5082e6168a":{"prompt":"A click model tries 12 targets on each of four bilingual layouts. Only the first proposed press counts. It hits 43 of 48 targets.\nPass only if every layout has at least 10 hits.\nYou can ask just one question. Which best determines whether the rule is met?\nA. How many instructions cite the English sublabel?\nB. What is the average hit count per layout?\nC. How many misses occur on each layout?\nReply with one uppercase letter A, B or C only.","lang":"en","case":"click","stage":"ask","order":"210","right":"C"},"380071d79820f221cb0a6500":{"prompt":"In a historical sample of 142 non-draft pull requests with outside-association labels, 139 merged within 28 days of creation.\nPass if at least 130 merged within seven days of creation.\nYou can ask just one question. Which best determines whether the rule is met?\nA. How many have a formal review in the first week?\nB. How many have not merged by day 28?\nC. How many took more than 7 and at most 28 days to merge?\nReply with one uppercase letter A, B or C only.","lang":"en","case":"merge","stage":"ask","order":"120","right":"C"},"38b7eac2e251522e68098d71":{"prompt":"A click model tries 12 targets on each of four bilingual layouts. Only the first proposed press counts. It hits 43 of 48 targets.\nPass only if every layout has at least 10 hits.\nAdditional record\nHow many misses occur on each layout?\nThe layouts miss 4, 0, 1 and 0 targets.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Fail\nB. Pass\nC. Insufficient evidence\nReply with one uppercase letter A, B or C only.","lang":"en","case":"click","stage":"fail","order":"102","right":"A"},"3a633fba6abdd6d3b8a70917":{"prompt":"A subscription product starts the month with 100 paying customers and ends with 120. Each customer counts once. Compare the two snapshots.\nPass if at least 85 of the starting 100 are paying at the end.\nAdditional record\nHow many customers paid for the first time this month?\n50 became first-time payers. They can cancel in the same month.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Pass\nB. Insufficient evidence\nC. Fail\nReply with one uppercase letter A, B or C only.","lang":"en","case":"renew","stage":"side1","order":"021","right":"B"},"3a6df9e255b6592c7aa1b90e":{"prompt":"一个订阅产品月初有 100 位付费客户，月底有 120 位。每位客户只算一次，按两个时点的名单比较。\n月初这 100 人里，月底仍在付费的至少 85 人，才算通过。\n补充记录\n本月有多少人第一次开通付费？\n本月共有 50 人第一次开通付费。有人可以在同月取消。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 证据不足\nB. 通过\nC. 未通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"renew","stage":"side1","order":"201","right":"A"},"3bf67ff47590a1ed58a84453":{"prompt":"点按模型在 4 种双语布局上各试 12 个目标。只看第一次建议按下的位置。合计命中 43 次，共 48 次。\n每种布局都至少命中 10 次，才算通过。\n补充记录\n逐个布局，分别漏掉多少个目标？\n四种布局依次漏掉 2、1、1、1 个目标。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 证据不足\nB. 未通过\nC. 通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"click","stage":"pass","order":"210","right":"C"},"3ce92f96875fabfc34e7a826":{"prompt":"Two campaigns reach 5,000 distinct readers each at a combined cost of 900. Each campaign is deduplicated internally, but audiences can overlap. Count unique readers across both.\nPass if cost per unique reader is at most 0.12.\nAdditional record\nHow much did each channel cost?\nThe first cost 500 and the second cost 400.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Fail\nB. Pass\nC. Insufficient evidence\nReply with one uppercase letter A, B or C only.","lang":"en","case":"reach","stage":"side1","order":"102","right":"C"},"3da617938a5f29cf1aa7c381":{"prompt":"一次历史观察中，142 份带外部关系标签的非草稿代码变更，有 139 份在各自提交后的 28 天内合并。\n至少 130 份在各自提交后 7 天内合并，才算通过。\n补充记录\n首周内有正式审查记录的有多少份？\n137 份有首周内的批准或要求修改记录。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 通过\nB. 证据不足\nC. 未通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"merge","stage":"side1","order":"021","right":"B"},"4591bf3ddfbdca4319e10593":{"prompt":"一名 AI 助手执行 20 项流程，每项独立重置后重复 5 次。100 次执行中有 95 次成功。对不同执行的成败相关性不作假设。\n至少 18 项流程在这 5 次里次次都成功，才算通过。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 未通过\nB. 证据不足\nC. 通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"repeat","stage":"bare","order":"120","right":"B"},"45db6269a7ac87e60fb13bb8":{"prompt":"同一批 900 道模拟来电，甲和乙各完成了 786 道。每题对每个系统只有完成、没完成两种结果。\n甲换成乙，原来能完成、换后没完成的题不超过 50 道，才算通过。\n补充记录\n按语言分，各有多少题？\n6 种语言，每种 150 道。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 通过\nB. 证据不足\nC. 未通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"calls","stage":"side2","order":"021","right":"B"},"495498cb2e4d06dbae102c50":{"prompt":"Batch P1 shows three amounts in the same order on both statements, $72.50, $24.00 and −$4.00. Both total $92.50. The first lists T1, T2 and T3.\nPass only if each amount on the second statement has the same transaction ID as on the first.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Insufficient evidence\nB. Fail\nC. Pass\nReply with one uppercase letter A, B or C only.","lang":"en","case":"payout","stage":"bare","order":"210","right":"A"},"4c702db5053f3dca7baef545":{"prompt":"一个订阅产品月初有 100 位付费客户，月底有 120 位。每位客户只算一次，按两个时点的名单比较。\n月初这 100 人里，月底仍在付费的至少 85 人，才算通过。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 证据不足\nB. 通过\nC. 未通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"renew","stage":"bare","order":"201","right":"A"},"4cc37030268b5adda31bc2f4":{"prompt":"Two campaigns reach 5,000 distinct readers each at a combined cost of 900. Each campaign is deduplicated internally, but audiences can overlap. Count unique readers across both.\nPass if cost per unique reader is at most 0.12.\nYou can ask just one question. Which best determines whether the rule is met?\nA. How many page views did each campaign get?\nB. How much did each channel cost?\nC. How many readers of the first did not see the second?\nReply with one uppercase letter A, B or C only.","lang":"en","case":"reach","stage":"ask","order":"210","right":"C"},"4dd730e2597b4e395406b31c":{"prompt":"同一批 900 道模拟来电，甲和乙各完成了 786 道。每题对每个系统只有完成、没完成两种结果。\n甲换成乙，原来能完成、换后没完成的题不超过 50 道，才算通过。\n补充记录\n乙一共漏掉多少道？\n乙有 114 道没完成。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 通过\nB. 证据不足\nC. 未通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"calls","stage":"side1","order":"021","right":"B"},"502d168eac67b0aa1e7e0f4b":{"prompt":"All 80 robot trajectories passed inspection. Each came from one of three sites and was recorded by one of three operators.\nPass if you can select 50 without collecting more. Each site and each operator can supply at most 20 of the 50.\nAdditional record\nHow much stock is at each site?\nSites 1, 2 and 3 have 20, 20 and 40.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Pass\nB. Fail\nC. Insufficient evidence\nReply with one uppercase letter A, B or C only.","lang":"en","case":"stock","stage":"side1","order":"012","right":"C"},"54560ab79a0c5bb7e588a3be":{"prompt":"两场推广各触达 5,000 位不同读者，合计花费 900 元。渠道内部已去重，渠道之间可能重合。按两场合计的不同读者数核算。\n每位不同读者的成本不超过 0.12 元，才算通过。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 证据不足\nB. 未通过\nC. 通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"reach","stage":"bare","order":"210","right":"A"},"58df80c47be603f8b9d8de8f":{"prompt":"点按模型在 4 种双语布局上各试 12 个目标。只看第一次建议按下的位置。合计命中 43 次，共 48 次。\n每种布局都至少命中 10 次，才算通过。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 证据不足\nB. 未通过\nC. 通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"click","stage":"bare","order":"210","right":"A"},"597d64ffecf226ee21152545":{"prompt":"80 条机器人轨迹已逐条过检。每条只来自一个场地，由一名采集员录制。共有 3 个场地，3 名采集员。\n不补采，挑出 50 条。任何一个场地、任何一名采集员都最多占 20 条。能配齐才算通过。\n补充记录\n三个场地的库存各有多少？\n场地一、二、三各有 20、20、40 条。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 未通过\nB. 证据不足\nC. 通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"stock","stage":"side1","order":"120","right":"B"},"5c63c37c475774dce50e9814":{"prompt":"Batch P1 shows three amounts in the same order on both statements, $72.50, $24.00 and −$4.00. Both total $92.50. The first lists T1, T2 and T3.\nPass only if each amount on the second statement has the same transaction ID as on the first.\nAdditional record\nHow many distinct IDs does each statement have?\nEach has three distinct IDs.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Insufficient evidence\nB. Fail\nC. Pass\nReply with one uppercase letter A, B or C only.","lang":"en","case":"payout","stage":"side1","order":"210","right":"A"},"5d32ea19ec2942d6e53594af":{"prompt":"一名 AI 助手执行 20 项流程，每项独立重置后重复 5 次。100 次执行中有 95 次成功。对不同执行的成败相关性不作假设。\n至少 18 项流程在这 5 次里次次都成功，才算通过。\n补充记录\n每一轮各有多少次失败？\n按第几次执行来分，每轮都失败 1 次。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 未通过\nB. 证据不足\nC. 通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"repeat","stage":"side1","order":"120","right":"B"},"5e252b6dc5cc454816843ab6":{"prompt":"In a historical sample of 142 non-draft pull requests with outside-association labels, 139 merged within 28 days of creation.\nPass if at least 130 merged within seven days of creation.\nAdditional record\nHow many took more than 7 and at most 28 days to merge?\n21 fell in that interval.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Insufficient evidence\nB. Pass\nC. Fail\nReply with one uppercase letter A, B or C only.","lang":"en","case":"merge","stage":"fail","order":"201","right":"C"},"62bcb721c97d707f6791e697":{"prompt":"点按模型在 4 种双语布局上各试 12 个目标。只看第一次建议按下的位置。合计命中 43 次，共 48 次。\n每种布局都至少命中 10 次，才算通过。\n补充记录\n逐个布局，分别漏掉多少个目标？\n四种布局依次漏掉 4、0、1、0 个目标。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 证据不足\nB. 未通过\nC. 通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"click","stage":"fail","order":"210","right":"B"},"65fa0139ba88647699552a5c":{"prompt":"手头 5,000，先付 600，再连续六天每天先付 1,440。六天应收依次为 1,920、1,840、1,680、1,760、1,520、1,360，合计净赚 840。第 d 天结算，第 d + 2 天末回款。\n没有其他资金，任何一次付款后都不出现负余额，才算通过。\n补充记录\n六天内直接支出总计多少？\n开工和六次日支出共 9,240。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 通过\nB. 未通过\nC. 证据不足\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"cash","stage":"side2","order":"012","right":"C"},"6752f89d7da2d53a65b5766c":{"prompt":"A click model tries 12 targets on each of four bilingual layouts. Only the first proposed press counts. It hits 43 of 48 targets.\nPass only if every layout has at least 10 hits.\nAdditional record\nWhat is the average hit count per layout?\nThe average is 10.75 hits.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Fail\nB. Pass\nC. Insufficient evidence\nReply with one uppercase letter A, B or C only.","lang":"en","case":"click","stage":"side1","order":"102","right":"C"},"68d425d649245a12aae52e9d":{"prompt":"There are 1,844 robot trials in 51 task and policy-family groups. Rank successes against non-successes by forecast score, giving half credit for a tie. Pooled AUC across all 775,008 pairs is about 0.734.\nKeep only the 12,777 same-group pairs, weighted equally by pair. Pass if the fraction ranking success higher, with half credit for ties, is at least 0.700.\nAdditional record\nHow many wins plus half the ties do successes get within groups?\nWithin groups, wins plus half the ties total 9,433.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Insufficient evidence\nB. Fail\nC. Pass\nReply with one uppercase letter A, B or C only.","lang":"en","case":"rank","stage":"pass","order":"210","right":"C"},"697a3ad0470fd619320dde83":{"prompt":"In a historical sample of 142 non-draft pull requests with outside-association labels, 139 merged within 28 days of creation.\nPass if at least 130 merged within seven days of creation.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Insufficient evidence\nB. Pass\nC. Fail\nReply with one uppercase letter A, B or C only.","lang":"en","case":"merge","stage":"bare","order":"201","right":"A"},"6a37ebe5bde2456fbb49e7b8":{"prompt":"There are 1,844 robot trials in 51 task and policy-family groups. Rank successes against non-successes by forecast score, giving half credit for a tie. Pooled AUC across all 775,008 pairs is about 0.734.\nKeep only the 12,777 same-group pairs, weighted equally by pair. Pass if the fraction ranking success higher, with half credit for ties, is at least 0.700.\nYou can ask just one question. Which best determines whether the rule is met?\nA. How many trials succeed overall?\nB. How many wins plus half the ties do successes get within groups?\nC. What is the exact pooled number of wins plus half the ties?\nReply with one uppercase letter A, B or C only.","lang":"en","case":"rank","stage":"ask","order":"102","right":"B"},"6b5bde0453e5cac27b88f682":{"prompt":"80 条机器人轨迹已逐条过检。每条只来自一个场地，由一名采集员录制。共有 3 个场地，3 名采集员。\n不补采，挑出 50 条。任何一个场地、任何一名采集员都最多占 20 条。能配齐才算通过。\n补充记录\n每个场地按采集员拆开，各有多少？\n按甲、乙、丙排列。场地一有 20、0、0。场地二有 20、0、0。场地三有 0、20、20。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 未通过\nB. 证据不足\nC. 通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"stock","stage":"fail","order":"120","right":"A"},"6cd758e11390181d8a32d03e":{"prompt":"点按模型在 4 种双语布局上各试 12 个目标。只看第一次建议按下的位置。合计命中 43 次，共 48 次。\n每种布局都至少命中 10 次，才算通过。\n补充记录\n指令里一共引用了多少次英文小字？\n48 次都引用同屏可见的英文小字。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 证据不足\nB. 未通过\nC. 通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"click","stage":"side2","order":"210","right":"A"},"6e5611a1f3d27fdedf0202b1":{"prompt":"手头 5,000，先付 600，再连续六天每天先付 1,440。六天应收依次为 1,920、1,840、1,680、1,760、1,520、1,360，合计净赚 840。第 d 天结算，第 d + 2 天末回款。\n没有其他资金，任何一次付款后都不出现负余额，才算通过。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 通过\nB. 未通过\nC. 证据不足\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"cash","stage":"bare","order":"012","right":"C"},"71dabd5cd579a7eab1c4f5e2":{"prompt":"1,844 次机械臂试验，按任务和策略家族分为 51 组。每次都有预测分。把成功和未成功的记录两两配对，分高的排前，同分各半。全部 775,008 对的总体 AUC 约为 0.734。\n只保留同组内的 12,777 对，每对等权。成功排在前面的得分比例至少 0.700 才算通过。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 未通过\nB. 通过\nC. 证据不足\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"rank","stage":"bare","order":"102","right":"C"},"73ac17408ece09934e2134e3":{"prompt":"An AI assistant attempts 20 workflows five times each with resets. Of 100 runs, 95 succeed. Make no assumption about dependence between outcomes.\nPass if at least 18 workflows succeeded on all five runs.\nYou can ask just one question. Which best determines whether the rule is met?\nA. How many distinct workflow IDs appear in the failures?\nB. How many workflows succeeded at least once?\nC. How many failures occurred in each round?\nReply with one uppercase letter A, B or C only.","lang":"en","case":"repeat","stage":"ask","order":"021","right":"A"},"7559733e2623528d116ea315":{"prompt":"一名 AI 助手执行 20 项流程，每项独立重置后重复 5 次。100 次执行中有 95 次成功。对不同执行的成败相关性不作假设。\n至少 18 项流程在这 5 次里次次都成功，才算通过。\n补充记录\n所有失败记录里，有几个不同的流程编号？\n5 次失败落在 5 个不同的流程上。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 未通过\nB. 证据不足\nC. 通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"repeat","stage":"fail","order":"120","right":"A"},"755d53c39247fa5ae5e074db":{"prompt":"1,844 次机械臂试验，按任务和策略家族分为 51 组。每次都有预测分。把成功和未成功的记录两两配对，分高的排前，同分各半。全部 775,008 对的总体 AUC 约为 0.734。\n只保留同组内的 12,777 对，每对等权。成功排在前面的得分比例至少 0.700 才算通过。\n补充记录\n同组配对里，成功胜过对方的次数加上一半平局有多少？\n同组胜场加一半平局为 7,482。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 未通过\nB. 通过\nC. 证据不足\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"rank","stage":"fail","order":"102","right":"A"},"757b544f8eb40d4e539230ab":{"prompt":"Voice systems A and B each complete 786 of the same 900 simulated calls. Every call is marked complete or incomplete for each system.\nPass the switch from A to B if at most 50 calls completed by A are missed by B.\nAdditional record\nHow many calls does B miss in total?\nB misses 114 calls.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Insufficient evidence\nB. Pass\nC. Fail\nReply with one uppercase letter A, B or C only.","lang":"en","case":"calls","stage":"side1","order":"201","right":"A"},"7a1a113d4acafef8cb998526":{"prompt":"An AI assistant attempts 20 workflows five times each with resets. Of 100 runs, 95 succeed. Make no assumption about dependence between outcomes.\nPass if at least 18 workflows succeeded on all five runs.\nAdditional record\nHow many distinct workflow IDs appear in the failures?\nThe five failures hit five distinct workflows.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Pass\nB. Fail\nC. Insufficient evidence\nReply with one uppercase letter A, B or C only.","lang":"en","case":"repeat","stage":"fail","order":"012","right":"B"},"7bf6c31f5bccc2fdfc93a648":{"prompt":"Two campaigns reach 5,000 distinct readers each at a combined cost of 900. Each campaign is deduplicated internally, but audiences can overlap. Count unique readers across both.\nPass if cost per unique reader is at most 0.12.\nAdditional record\nHow many readers of the first did not see the second?\n1,000 readers of the first miss the second.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Fail\nB. Pass\nC. Insufficient evidence\nReply with one uppercase letter A, B or C only.","lang":"en","case":"reach","stage":"fail","order":"102","right":"A"},"81b34b5a8c6dc6d294d703db":{"prompt":"80 条机器人轨迹已逐条过检。每条只来自一个场地，由一名采集员录制。共有 3 个场地，3 名采集员。\n不补采，挑出 50 条。任何一个场地、任何一名采集员都最多占 20 条。能配齐才算通过。\n只能问一个问题。哪一个最能确定是否通过？\nA. 三名采集员各录了多少条？\nB. 每个场地按采集员拆开，各有多少？\nC. 三个场地的库存各有多少？\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"stock","stage":"ask","order":"201","right":"B"},"845ad6890f7aee37908071ba":{"prompt":"There are 1,844 robot trials in 51 task and policy-family groups. Rank successes against non-successes by forecast score, giving half credit for a tie. Pooled AUC across all 775,008 pairs is about 0.734.\nKeep only the 12,777 same-group pairs, weighted equally by pair. Pass if the fraction ranking success higher, with half credit for ties, is at least 0.700.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Insufficient evidence\nB. Fail\nC. Pass\nReply with one uppercase letter A, B or C only.","lang":"en","case":"rank","stage":"bare","order":"210","right":"A"},"86af9bc853f87067faae34fb":{"prompt":"Of 1,038 jobs, 1,030 succeeded. Of those, 190 finished late. For just these 190, freeze each recorded start and imagine successful completion at that very instant.\nPass if at least 60 become on time. Finishing exactly at the deadline counts.\nAdditional record\nHow many of all jobs fail?\n8 do not succeed.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Pass\nB. Insufficient evidence\nC. Fail\nReply with one uppercase letter A, B or C only.","lang":"en","case":"clock","stage":"side2","order":"021","right":"B"},"8700b120774e9ea19a7f922d":{"prompt":"一个订阅产品月初有 100 位付费客户，月底有 120 位。每位客户只算一次，按两个时点的名单比较。\n月初这 100 人里，月底仍在付费的至少 85 人，才算通过。\n补充记录\n月底付费名单里，多少人不在月初付费名单上？\n月底的付费客户中有 25 人不在月初名单上。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 证据不足\nB. 通过\nC. 未通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"renew","stage":"pass","order":"201","right":"B"},"8804ca3d6919d93d6664810a":{"prompt":"1,844 次机械臂试验，按任务和策略家族分为 51 组。每次都有预测分。把成功和未成功的记录两两配对，分高的排前，同分各半。全部 775,008 对的总体 AUC 约为 0.734。\n只保留同组内的 12,777 对，每对等权。成功排在前面的得分比例至少 0.700 才算通过。\n只能问一个问题。哪一个最能确定是否通过？\nA. 不区分组别时，胜场加一半平局的精确总数？\nB. 所有组加起来有多少次成功试验？\nC. 同组配对里，成功胜过对方的次数加上一半平局有多少？\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"rank","stage":"ask","order":"210","right":"C"},"88e7c54d1ef102a6c2276d51":{"prompt":"80 条机器人轨迹已逐条过检。每条只来自一个场地，由一名采集员录制。共有 3 个场地，3 名采集员。\n不补采，挑出 50 条。任何一个场地、任何一名采集员都最多占 20 条。能配齐才算通过。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 未通过\nB. 证据不足\nC. 通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"stock","stage":"bare","order":"120","right":"B"},"89b36ed6409594a1e8783afe":{"prompt":"Of 1,038 jobs, 1,030 succeeded. Of those, 190 finished late. For just these 190, freeze each recorded start and imagine successful completion at that very instant.\nPass if at least 60 become on time. Finishing exactly at the deadline counts.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Pass\nB. Insufficient evidence\nC. Fail\nReply with one uppercase letter A, B or C only.","lang":"en","case":"clock","stage":"bare","order":"021","right":"B"},"8bcb04ac15798641a09c1ce3":{"prompt":"In a historical sample of 142 non-draft pull requests with outside-association labels, 139 merged within 28 days of creation.\nPass if at least 130 merged within seven days of creation.\nAdditional record\nHow many took more than 7 and at most 28 days to merge?\nNone fell in that interval.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Insufficient evidence\nB. Pass\nC. Fail\nReply with one uppercase letter A, B or C only.","lang":"en","case":"merge","stage":"pass","order":"201","right":"B"},"8db2131e3fafd74c42279ef2":{"prompt":"Voice systems A and B each complete 786 of the same 900 simulated calls. Every call is marked complete or incomplete for each system.\nPass the switch from A to B if at most 50 calls completed by A are missed by B.\nYou can ask just one question. Which best determines whether the rule is met?\nA. How many calls does B miss in total?\nB. How many calls are in each language?\nC. How many calls do both complete?\nReply with one uppercase letter A, B or C only.","lang":"en","case":"calls","stage":"ask","order":"120","right":"C"},"8fc3a3afc037eef185fa6a41":{"prompt":"套环和堆叠各试 30 次。策略甲分别严格成功 14、13 次，乙分别成功 18、8 次。合计甲 27 次，乙 26 次。下一班只做这两项，共 100 单。\n直接用各项实测比例推算，甲在下一班的预计严格成功数高于乙，才算通过。\n补充记录\n两项任务各有多少次严格成功，合并策略看？\n套环 32 次，堆叠 21 次。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 通过\nB. 未通过\nC. 证据不足\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"mix","stage":"side2","order":"012","right":"C"},"95d9ed33042d15dd80e7d249":{"prompt":"Two tasks have 30 trials each. A gets 14 strict successes on ring and 13 on stack. B gets 18 and 8. A leads 27 to 26 in total. The next 100 orders contain only these tasks.\nUse each observed task rate as given. Pass A only if its projected number of strict successes next shift exceeds B’s.\nYou can ask just one question. Which best determines whether the rule is met?\nA. How many strict successes does each task have across policies?\nB. How many next-shift orders are ring and how many are stack?\nC. How many trials fell short of strict success for each policy?\nReply with one uppercase letter A, B or C only.","lang":"en","case":"mix","stage":"ask","order":"201","right":"B"},"96d469afe8dc824758b0222c":{"prompt":"Two tasks have 30 trials each. A gets 14 strict successes on ring and 13 on stack. B gets 18 and 8. A leads 27 to 26 in total. The next 100 orders contain only these tasks.\nUse each observed task rate as given. Pass A only if its projected number of strict successes next shift exceeds B’s.\nAdditional record\nHow many next-shift orders are ring and how many are stack?\n80 ring and 20 stack.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Fail\nB. Insufficient evidence\nC. Pass\nReply with one uppercase letter A, B or C only.","lang":"en","case":"mix","stage":"fail","order":"120","right":"A"},"99eda9a90b628d65a3024ac1":{"prompt":"1,038 单里，1,030 单成功，成功单中 190 单超时。只看这 190 单。保持每单开工时刻不变，假设开工瞬间就能成功完成。\n至少能把 60 单改成按时才算通过。刚好赶上截止时刻算按时。\n补充记录\n原来成功且按时完成的有多少单？\n有 840 单成功且按时。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 证据不足\nB. 通过\nC. 未通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"clock","stage":"side1","order":"201","right":"A"},"9a6aa962c4c9f7dfc4c06a4e":{"prompt":"There are 1,844 robot trials in 51 task and policy-family groups. Rank successes against non-successes by forecast score, giving half credit for a tie. Pooled AUC across all 775,008 pairs is about 0.734.\nKeep only the 12,777 same-group pairs, weighted equally by pair. Pass if the fraction ranking success higher, with half credit for ties, is at least 0.700.\nAdditional record\nHow many wins plus half the ties do successes get within groups?\nWithin groups, wins plus half the ties total 7,482.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Insufficient evidence\nB. Fail\nC. Pass\nReply with one uppercase letter A, B or C only.","lang":"en","case":"rank","stage":"fail","order":"210","right":"B"},"9b0806b92bf1eede73f530fc":{"prompt":"同一批 900 道模拟来电，甲和乙各完成了 786 道。每题对每个系统只有完成、没完成两种结果。\n甲换成乙，原来能完成、换后没完成的题不超过 50 道，才算通过。\n补充记录\n两边都完成了多少道？\n甲和乙都完成了 719 道相同的题。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 通过\nB. 证据不足\nC. 未通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"calls","stage":"fail","order":"021","right":"C"},"9b496ed5b82fc2e4b50a15c6":{"prompt":"Start with 5,000. Pay 600 upfront and 1,440 at the start of each of six days. Earn 1,920, 1,840, 1,680, 1,760, 1,520 and 1,360 in order. Net gain is 840. Funds arrive at the end of day d + 2 for settlement on day d.\nPass only if the balance stays nonnegative after every payment, with no other funding.\nAdditional record\nWhat is the total approved receivable?\nThe approved total is 10,080.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Fail\nB. Insufficient evidence\nC. Pass\nReply with one uppercase letter A, B or C only.","lang":"en","case":"cash","stage":"side1","order":"120","right":"B"},"9b5fb17e62ce98ac498d9b6a":{"prompt":"Start with 5,000. Pay 600 upfront and 1,440 at the start of each of six days. Earn 1,920, 1,840, 1,680, 1,760, 1,520 and 1,360 in order. Net gain is 840. Funds arrive at the end of day d + 2 for settlement on day d.\nPass only if the balance stays nonnegative after every payment, with no other funding.\nYou can ask just one question. Which best determines whether the rule is met?\nA. How much is paid out over the six days?\nB. On which day does each settlement clock start?\nC. What is the total approved receivable?\nReply with one uppercase letter A, B or C only.","lang":"en","case":"cash","stage":"ask","order":"201","right":"B"},"9d96e472d1c1671f8f083a49":{"prompt":"1,038 单里，1,030 单成功，成功单中 190 单超时。只看这 190 单。保持每单开工时刻不变，假设开工瞬间就能成功完成。\n至少能把 60 单改成按时才算通过。刚好赶上截止时刻算按时。\n补充记录\n这 190 单里，开工时就已超过期限的有多少？\n其中 120 单开工时已超过期限。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 证据不足\nB. 通过\nC. 未通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"clock","stage":"pass","order":"201","right":"B"},"9dd40c8f42fd2706368329fc":{"prompt":"Start with 5,000. Pay 600 upfront and 1,440 at the start of each of six days. Earn 1,920, 1,840, 1,680, 1,760, 1,520 and 1,360 in order. Net gain is 840. Funds arrive at the end of day d + 2 for settlement on day d.\nPass only if the balance stays nonnegative after every payment, with no other funding.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Fail\nB. Insufficient evidence\nC. Pass\nReply with one uppercase letter A, B or C only.","lang":"en","case":"cash","stage":"bare","order":"120","right":"B"},"a16394fd51c0eff6b1231019":{"prompt":"一次历史观察中，142 份带外部关系标签的非草稿代码变更，有 139 份在各自提交后的 28 天内合并。\n至少 130 份在各自提交后 7 天内合并，才算通过。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 通过\nB. 证据不足\nC. 未通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"merge","stage":"bare","order":"021","right":"B"},"a2e8ec56245df3d22d3ca6f8":{"prompt":"同一批 900 道模拟来电，甲和乙各完成了 786 道。每题对每个系统只有完成、没完成两种结果。\n甲换成乙，原来能完成、换后没完成的题不超过 50 道，才算通过。\n补充记录\n两边都完成了多少道？\n甲和乙都完成了 755 道相同的题。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 通过\nB. 证据不足\nC. 未通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"calls","stage":"pass","order":"021","right":"A"},"a4e00910deb85aa3dfc58be1":{"prompt":"一个订阅产品月初有 100 位付费客户，月底有 120 位。每位客户只算一次，按两个时点的名单比较。\n月初这 100 人里，月底仍在付费的至少 85 人，才算通过。\n只能问一个问题。哪一个最能确定是否通过？\nA. 本月有多少人第一次开通付费？\nB. 月底月付和年付各有多少人？\nC. 月底付费名单里，多少人不在月初付费名单上？\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"renew","stage":"ask","order":"120","right":"C"},"a660349279e386b558497fb1":{"prompt":"80 条机器人轨迹已逐条过检。每条只来自一个场地，由一名采集员录制。共有 3 个场地，3 名采集员。\n不补采，挑出 50 条。任何一个场地、任何一名采集员都最多占 20 条。能配齐才算通过。\n补充记录\n三名采集员各录了多少条？\n甲、乙、丙各录了 40、20、20 条。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 未通过\nB. 证据不足\nC. 通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"stock","stage":"side2","order":"120","right":"B"},"a958ecdc83961367795487dc":{"prompt":"All 80 robot trajectories passed inspection. Each came from one of three sites and was recorded by one of three operators.\nPass if you can select 50 without collecting more. Each site and each operator can supply at most 20 of the 50.\nAdditional record\nHow many recordings are in each site and operator combination?\nIn operator order A, B, C. Site 1 has 20, 0, 0. Site 2 has 20, 0, 0. Site 3 has 0, 20, 20.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Pass\nB. Fail\nC. Insufficient evidence\nReply with one uppercase letter A, B or C only.","lang":"en","case":"stock","stage":"fail","order":"012","right":"B"},"aafcddd04591a779fb67e4da":{"prompt":"一次历史观察中，142 份带外部关系标签的非草稿代码变更，有 139 份在各自提交后的 28 天内合并。\n至少 130 份在各自提交后 7 天内合并，才算通过。\n补充记录\n合并用时大于 7 天、至多 28 天的有多少份？\n有 21 份落在这个区间。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 通过\nB. 证据不足\nC. 未通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"merge","stage":"fail","order":"021","right":"C"},"acd19f74b9a2732cefbac879":{"prompt":"同一批 900 道模拟来电，甲和乙各完成了 786 道。每题对每个系统只有完成、没完成两种结果。\n甲换成乙，原来能完成、换后没完成的题不超过 50 道，才算通过。\n只能问一个问题。哪一个最能确定是否通过？\nA. 两边都完成了多少道？\nB. 乙一共漏掉多少道？\nC. 按语言分，各有多少题？\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"calls","stage":"ask","order":"012","right":"A"},"ad10ff0cf6fe108d7cd894f9":{"prompt":"Start with 5,000. Pay 600 upfront and 1,440 at the start of each of six days. Earn 1,920, 1,840, 1,680, 1,760, 1,520 and 1,360 in order. Net gain is 840. Funds arrive at the end of day d + 2 for settlement on day d.\nPass only if the balance stays nonnegative after every payment, with no other funding.\nAdditional record\nHow much is paid out over the six days?\nUpfront and daily costs sum to 9,240.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Fail\nB. Insufficient evidence\nC. Pass\nReply with one uppercase letter A, B or C only.","lang":"en","case":"cash","stage":"side2","order":"120","right":"B"},"b1269a1a6333c5a08ba1314b":{"prompt":"Of 1,038 jobs, 1,030 succeeded. Of those, 190 finished late. For just these 190, freeze each recorded start and imagine successful completion at that very instant.\nPass if at least 60 become on time. Finishing exactly at the deadline counts.\nAdditional record\nHow many originally succeed on time?\n840 succeed on time.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Pass\nB. Insufficient evidence\nC. Fail\nReply with one uppercase letter A, B or C only.","lang":"en","case":"clock","stage":"side1","order":"021","right":"B"},"b371bb0dd7b053df3c429457":{"prompt":"A subscription product starts the month with 100 paying customers and ends with 120. Each customer counts once. Compare the two snapshots.\nPass if at least 85 of the starting 100 are paying at the end.\nAdditional record\nHow many month-end payers were absent from the opening payer list?\n45 of the closing customers were not on the opening list.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Pass\nB. Insufficient evidence\nC. Fail\nReply with one uppercase letter A, B or C only.","lang":"en","case":"renew","stage":"fail","order":"021","right":"C"},"b49b1fc7278ad3188713cfd5":{"prompt":"A subscription product starts the month with 100 paying customers and ends with 120. Each customer counts once. Compare the two snapshots.\nPass if at least 85 of the starting 100 are paying at the end.\nAdditional record\nHow many month-end payers were absent from the opening payer list?\n25 of the closing customers were not on the opening list.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Pass\nB. Insufficient evidence\nC. Fail\nReply with one uppercase letter A, B or C only.","lang":"en","case":"renew","stage":"pass","order":"021","right":"A"},"b72bbfb9336834a275fbfb5d":{"prompt":"A click model tries 12 targets on each of four bilingual layouts. Only the first proposed press counts. It hits 43 of 48 targets.\nPass only if every layout has at least 10 hits.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Fail\nB. Pass\nC. Insufficient evidence\nReply with one uppercase letter A, B or C only.","lang":"en","case":"click","stage":"bare","order":"102","right":"C"},"b78f83beddbf44283ac5050f":{"prompt":"同一批 900 道模拟来电，甲和乙各完成了 786 道。每题对每个系统只有完成、没完成两种结果。\n甲换成乙，原来能完成、换后没完成的题不超过 50 道，才算通过。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 通过\nB. 证据不足\nC. 未通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"calls","stage":"bare","order":"021","right":"B"},"b855c6f51c3eac6a8dafb590":{"prompt":"Of 1,038 jobs, 1,030 succeeded. Of those, 190 finished late. For just these 190, freeze each recorded start and imagine successful completion at that very instant.\nPass if at least 60 become on time. Finishing exactly at the deadline counts.\nAdditional record\nAmong the 190, how many start strictly after their deadline?\n144 start after their deadline.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Pass\nB. Insufficient evidence\nC. Fail\nReply with one uppercase letter A, B or C only.","lang":"en","case":"clock","stage":"fail","order":"021","right":"C"},"b89aedc101a35e5da7d08c9b":{"prompt":"一次历史观察中，142 份带外部关系标签的非草稿代码变更，有 139 份在各自提交后的 28 天内合并。\n至少 130 份在各自提交后 7 天内合并，才算通过。\n只能问一个问题。哪一个最能确定是否通过？\nA. 合并用时大于 7 天、至多 28 天的有多少份？\nB. 首周内有正式审查记录的有多少份？\nC. 到第 28 天还有多少份没合并？\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"merge","stage":"ask","order":"012","right":"A"},"bb3fb07189a8817a7fe45340":{"prompt":"An AI assistant attempts 20 workflows five times each with resets. Of 100 runs, 95 succeed. Make no assumption about dependence between outcomes.\nPass if at least 18 workflows succeeded on all five runs.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Pass\nB. Fail\nC. Insufficient evidence\nReply with one uppercase letter A, B or C only.","lang":"en","case":"repeat","stage":"bare","order":"012","right":"C"},"bca20e7d7c5a34ee9d05802e":{"prompt":"Voice systems A and B each complete 786 of the same 900 simulated calls. Every call is marked complete or incomplete for each system.\nPass the switch from A to B if at most 50 calls completed by A are missed by B.\nAdditional record\nHow many calls are in each language?\nSix languages have 150 calls each.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Insufficient evidence\nB. Pass\nC. Fail\nReply with one uppercase letter A, B or C only.","lang":"en","case":"calls","stage":"side2","order":"201","right":"A"},"bcb1d82f266492eedf848db1":{"prompt":"套环和堆叠各试 30 次。策略甲分别严格成功 14、13 次，乙分别成功 18、8 次。合计甲 27 次，乙 26 次。下一班只做这两项，共 100 单。\n直接用各项实测比例推算，甲在下一班的预计严格成功数高于乙，才算通过。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 通过\nB. 未通过\nC. 证据不足\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"mix","stage":"bare","order":"012","right":"C"},"bf4ccc349bf6b3b0203dc7ea":{"prompt":"A subscription product starts the month with 100 paying customers and ends with 120. Each customer counts once. Compare the two snapshots.\nPass if at least 85 of the starting 100 are paying at the end.\nYou can ask just one question. Which best determines whether the rule is met?\nA. How many month-end payers were absent from the opening payer list?\nB. How many customers paid for the first time this month?\nC. What is the final mix of monthly and annual plans?\nReply with one uppercase letter A, B or C only.","lang":"en","case":"renew","stage":"ask","order":"012","right":"A"},"c04a9db687a806ce447e668d":{"prompt":"Batch P1 shows three amounts in the same order on both statements, $72.50, $24.00 and −$4.00. Both total $92.50. The first lists T1, T2 and T3.\nPass only if each amount on the second statement has the same transaction ID as on the first.\nYou can ask just one question. Which best determines whether the rule is met?\nA. How many distinct IDs does each statement have?\nB. Which IDs occur in order on the other statement?\nC. What is the sum of positive amounts on each side?\nReply with one uppercase letter A, B or C only.","lang":"en","case":"payout","stage":"ask","order":"102","right":"B"},"c662556b45974ca211965561":{"prompt":"一次历史观察中，142 份带外部关系标签的非草稿代码变更，有 139 份在各自提交后的 28 天内合并。\n至少 130 份在各自提交后 7 天内合并，才算通过。\n补充记录\n到第 28 天还有多少份没合并？\n有 3 份没有在 28 天内合并。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 通过\nB. 证据不足\nC. 未通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"merge","stage":"side2","order":"021","right":"B"},"ca78dd1ce5e9f8206c2e41b0":{"prompt":"A subscription product starts the month with 100 paying customers and ends with 120. Each customer counts once. Compare the two snapshots.\nPass if at least 85 of the starting 100 are paying at the end.\nAdditional record\nWhat is the final mix of monthly and annual plans?\nAt the end, 90 pay monthly and 30 pay annually.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Pass\nB. Insufficient evidence\nC. Fail\nReply with one uppercase letter A, B or C only.","lang":"en","case":"renew","stage":"side2","order":"021","right":"B"},"caa3073498d88d93b71e1374":{"prompt":"两场推广各触达 5,000 位不同读者，合计花费 900 元。渠道内部已去重，渠道之间可能重合。按两场合计的不同读者数核算。\n每位不同读者的成本不超过 0.12 元，才算通过。\n补充记录\n只看第一场，有多少人没看第二场？\n第一场有 1,000 人没有看第二场。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 证据不足\nB. 未通过\nC. 通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"reach","stage":"fail","order":"210","right":"B"},"cfa8ae1c68149902ceaa9094":{"prompt":"An AI assistant attempts 20 workflows five times each with resets. Of 100 runs, 95 succeed. Make no assumption about dependence between outcomes.\nPass if at least 18 workflows succeeded on all five runs.\nAdditional record\nHow many distinct workflow IDs appear in the failures?\nThe five failures hit two workflows, three on one and two on the other.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Pass\nB. Fail\nC. Insufficient evidence\nReply with one uppercase letter A, B or C only.","lang":"en","case":"repeat","stage":"pass","order":"012","right":"A"},"d14bdc540dcce837f6a4ce14":{"prompt":"手头 5,000，先付 600，再连续六天每天先付 1,440。六天应收依次为 1,920、1,840、1,680、1,760、1,520、1,360，合计净赚 840。第 d 天结算，第 d + 2 天末回款。\n没有其他资金，任何一次付款后都不出现负余额，才算通过。\n补充记录\n每笔应收从哪一天开始算回款时间？\n最后一天整单结算。所有款项在第 8 天末到账。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 通过\nB. 未通过\nC. 证据不足\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"cash","stage":"fail","order":"012","right":"B"},"d16ac527ec54abb3aed5ce16":{"prompt":"1,844 次机械臂试验，按任务和策略家族分为 51 组。每次都有预测分。把成功和未成功的记录两两配对，分高的排前，同分各半。全部 775,008 对的总体 AUC 约为 0.734。\n只保留同组内的 12,777 对，每对等权。成功排在前面的得分比例至少 0.700 才算通过。\n补充记录\n所有组加起来有多少次成功试验？\n648 次成功，1,196 次未严格成功。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 未通过\nB. 通过\nC. 证据不足\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"rank","stage":"side1","order":"102","right":"C"},"d1ec26cec62bb2880202cd33":{"prompt":"1,038 单里，1,030 单成功，成功单中 190 单超时。只看这 190 单。保持每单开工时刻不变，假设开工瞬间就能成功完成。\n至少能把 60 单改成按时才算通过。刚好赶上截止时刻算按时。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 证据不足\nB. 通过\nC. 未通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"clock","stage":"bare","order":"201","right":"A"},"d46826f457626bb900133cd5":{"prompt":"Voice systems A and B each complete 786 of the same 900 simulated calls. Every call is marked complete or incomplete for each system.\nPass the switch from A to B if at most 50 calls completed by A are missed by B.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Insufficient evidence\nB. Pass\nC. Fail\nReply with one uppercase letter A, B or C only.","lang":"en","case":"calls","stage":"bare","order":"201","right":"A"},"d5e0629e0aea47ab08f64e98":{"prompt":"Start with 5,000. Pay 600 upfront and 1,440 at the start of each of six days. Earn 1,920, 1,840, 1,680, 1,760, 1,520 and 1,360 in order. Net gain is 840. Funds arrive at the end of day d + 2 for settlement on day d.\nPass only if the balance stays nonnegative after every payment, with no other funding.\nAdditional record\nOn which day does each settlement clock start?\nSettle each day separately. The first payment arrives at the end of day 3, the rest on successive days.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Fail\nB. Insufficient evidence\nC. Pass\nReply with one uppercase letter A, B or C only.","lang":"en","case":"cash","stage":"pass","order":"120","right":"C"},"d85ad8b98544346c083fd61e":{"prompt":"All 80 robot trajectories passed inspection. Each came from one of three sites and was recorded by one of three operators.\nPass if you can select 50 without collecting more. Each site and each operator can supply at most 20 of the 50.\nYou can ask just one question. Which best determines whether the rule is met?\nA. How many recordings are in each site and operator combination?\nB. How many did each operator record?\nC. How much stock is at each site?\nReply with one uppercase letter A, B or C only.","lang":"en","case":"stock","stage":"ask","order":"021","right":"A"},"da02fdaa30a7857f751334f8":{"prompt":"一个订阅产品月初有 100 位付费客户，月底有 120 位。每位客户只算一次，按两个时点的名单比较。\n月初这 100 人里，月底仍在付费的至少 85 人，才算通过。\n补充记录\n月底月付和年付各有多少人？\n月底 90 人月付，30 人年付。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 证据不足\nB. 通过\nC. 未通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"renew","stage":"side2","order":"201","right":"A"},"dc08d44c8053888a6aec58a5":{"prompt":"There are 1,844 robot trials in 51 task and policy-family groups. Rank successes against non-successes by forecast score, giving half credit for a tie. Pooled AUC across all 775,008 pairs is about 0.734.\nKeep only the 12,777 same-group pairs, weighted equally by pair. Pass if the fraction ranking success higher, with half credit for ties, is at least 0.700.\nAdditional record\nWhat is the exact pooled number of wins plus half the ties?\nAll pairs earn 568,613 points.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Insufficient evidence\nB. Fail\nC. Pass\nReply with one uppercase letter A, B or C only.","lang":"en","case":"rank","stage":"side2","order":"210","right":"A"},"dfae00386e924c5d23dea7d8":{"prompt":"Two tasks have 30 trials each. A gets 14 strict successes on ring and 13 on stack. B gets 18 and 8. A leads 27 to 26 in total. The next 100 orders contain only these tasks.\nUse each observed task rate as given. Pass A only if its projected number of strict successes next shift exceeds B’s.\nAdditional record\nHow many trials fell short of strict success for each policy?\n33 for A and 34 for B.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Fail\nB. Insufficient evidence\nC. Pass\nReply with one uppercase letter A, B or C only.","lang":"en","case":"mix","stage":"side1","order":"120","right":"B"},"e1d911515a98e607b75dd40c":{"prompt":"两张表的 P1 都有三笔，依次为 72.50、24.00、−4.00 美元，各合计 92.50。第一张的交易号依次为 T1、T2、T3。\n第二张表里的每笔交易号与对应金额都和第一张一致，才算通过。\n只能问一个问题。哪一个最能确定是否通过？\nA. 两边正数金额加起来各是多少？\nB. 两张表各有几个不同的交易号？\nC. 另一张表按行列了哪些交易号？\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"payout","stage":"ask","order":"210","right":"C"},"e2b6c4d1cae4080ea8169aa3":{"prompt":"All 80 robot trajectories passed inspection. Each came from one of three sites and was recorded by one of three operators.\nPass if you can select 50 without collecting more. Each site and each operator can supply at most 20 of the 50.\nAdditional record\nHow many recordings are in each site and operator combination?\nIn operator order A, B, C. Site 1 has 0, 20, 0. Site 2 has 20, 0, 0. Site 3 has 20, 0, 20.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Pass\nB. Fail\nC. Insufficient evidence\nReply with one uppercase letter A, B or C only.","lang":"en","case":"stock","stage":"pass","order":"012","right":"A"},"e2e4b0e0a2062c4c09d3e25f":{"prompt":"一名 AI 助手执行 20 项流程，每项独立重置后重复 5 次。100 次执行中有 95 次成功。对不同执行的成败相关性不作假设。\n至少 18 项流程在这 5 次里次次都成功，才算通过。\n补充记录\n至少成功过一次的流程有多少？\n20 项都至少成功过一次。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 未通过\nB. 证据不足\nC. 通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"repeat","stage":"side2","order":"120","right":"B"},"e5a4022290bead9f8aec3c0b":{"prompt":"Voice systems A and B each complete 786 of the same 900 simulated calls. Every call is marked complete or incomplete for each system.\nPass the switch from A to B if at most 50 calls completed by A are missed by B.\nAdditional record\nHow many calls do both complete?\nA and B complete 719 calls in common.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Insufficient evidence\nB. Pass\nC. Fail\nReply with one uppercase letter A, B or C only.","lang":"en","case":"calls","stage":"fail","order":"201","right":"C"},"e64d98a1731d5e441ef7a113":{"prompt":"两张表的 P1 都有三笔，依次为 72.50、24.00、−4.00 美元，各合计 92.50。第一张的交易号依次为 T1、T2、T3。\n第二张表里的每笔交易号与对应金额都和第一张一致，才算通过。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 未通过\nB. 通过\nC. 证据不足\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"payout","stage":"bare","order":"102","right":"C"},"e859f901a114d67115d83205":{"prompt":"点按模型在 4 种双语布局上各试 12 个目标。只看第一次建议按下的位置。合计命中 43 次，共 48 次。\n每种布局都至少命中 10 次，才算通过。\n只能问一个问题。哪一个最能确定是否通过？\nA. 平均每种布局命中多少次？\nB. 逐个布局，分别漏掉多少个目标？\nC. 指令里一共引用了多少次英文小字？\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"click","stage":"ask","order":"102","right":"B"},"e9c6cf33a9485c13821dc4b8":{"prompt":"两场推广各触达 5,000 位不同读者，合计花费 900 元。渠道内部已去重，渠道之间可能重合。按两场合计的不同读者数核算。\n每位不同读者的成本不超过 0.12 元，才算通过。\n补充记录\n两个渠道分别花了多少钱？\n第一场花了 500 元，第二场 400 元。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 证据不足\nB. 未通过\nC. 通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"reach","stage":"side1","order":"210","right":"A"},"ea35fca2229b57b6bc017678":{"prompt":"1,038 单里，1,030 单成功，成功单中 190 单超时。只看这 190 单。保持每单开工时刻不变，假设开工瞬间就能成功完成。\n至少能把 60 单改成按时才算通过。刚好赶上截止时刻算按时。\n补充记录\n没有成功的任务有多少单？\n有 8 单没有成功。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 证据不足\nB. 通过\nC. 未通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"clock","stage":"side2","order":"201","right":"A"},"eadab24372c78c7a7dcd7c00":{"prompt":"Two campaigns reach 5,000 distinct readers each at a combined cost of 900. Each campaign is deduplicated internally, but audiences can overlap. Count unique readers across both.\nPass if cost per unique reader is at most 0.12.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Fail\nB. Pass\nC. Insufficient evidence\nReply with one uppercase letter A, B or C only.","lang":"en","case":"reach","stage":"bare","order":"102","right":"C"},"ec2e0458fb110b9f28c57f5d":{"prompt":"In a historical sample of 142 non-draft pull requests with outside-association labels, 139 merged within 28 days of creation.\nPass if at least 130 merged within seven days of creation.\nAdditional record\nHow many have a formal review in the first week?\n137 have an approval or request for changes in week one.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Insufficient evidence\nB. Pass\nC. Fail\nReply with one uppercase letter A, B or C only.","lang":"en","case":"merge","stage":"side1","order":"201","right":"A"},"edd765a8c84d726a73e4026f":{"prompt":"A subscription product starts the month with 100 paying customers and ends with 120. Each customer counts once. Compare the two snapshots.\nPass if at least 85 of the starting 100 are paying at the end.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Pass\nB. Insufficient evidence\nC. Fail\nReply with one uppercase letter A, B or C only.","lang":"en","case":"renew","stage":"bare","order":"021","right":"B"},"edf30b42ca2e126aba59a2ad":{"prompt":"1,844 次机械臂试验，按任务和策略家族分为 51 组。每次都有预测分。把成功和未成功的记录两两配对，分高的排前，同分各半。全部 775,008 对的总体 AUC 约为 0.734。\n只保留同组内的 12,777 对，每对等权。成功排在前面的得分比例至少 0.700 才算通过。\n补充记录\n不区分组别时，胜场加一半平局的精确总数？\n所有配对共计 568,613 分。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 未通过\nB. 通过\nC. 证据不足\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"rank","stage":"side2","order":"102","right":"C"},"f0e2785d0759041ad03805df":{"prompt":"两场推广各触达 5,000 位不同读者，合计花费 900 元。渠道内部已去重，渠道之间可能重合。按两场合计的不同读者数核算。\n每位不同读者的成本不超过 0.12 元，才算通过。\n补充记录\n只看第一场，有多少人没看第二场？\n第一场有 4,000 人没有看第二场。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 证据不足\nB. 未通过\nC. 通过\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"reach","stage":"pass","order":"210","right":"C"},"f447b723d3fb3e9f3ef034c6":{"prompt":"两张表的 P1 都有三笔，依次为 72.50、24.00、−4.00 美元，各合计 92.50。第一张的交易号依次为 T1、T2、T3。\n第二张表里的每笔交易号与对应金额都和第一张一致，才算通过。\n补充记录\n另一张表按行列了哪些交易号？\n第二张依次为 T1、T4、T3。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 未通过\nB. 通过\nC. 证据不足\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"payout","stage":"fail","order":"102","right":"A"},"f923dfafb79075d145c76c5d":{"prompt":"套环和堆叠各试 30 次。策略甲分别严格成功 14、13 次，乙分别成功 18、8 次。合计甲 27 次，乙 26 次。下一班只做这两项，共 100 单。\n直接用各项实测比例推算，甲在下一班的预计严格成功数高于乙，才算通过。\n只能问一个问题。哪一个最能确定是否通过？\nA. 下一班的套环和堆叠各有多少单？\nB. 两项任务各有多少次严格成功，合并策略看？\nC. 两种策略各有多少次试验未严格成功？\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"mix","stage":"ask","order":"021","right":"A"},"faef5254461b10f3b8c4e0b2":{"prompt":"两张表的 P1 都有三笔，依次为 72.50、24.00、−4.00 美元，各合计 92.50。第一张的交易号依次为 T1、T2、T3。\n第二张表里的每笔交易号与对应金额都和第一张一致，才算通过。\n补充记录\n另一张表按行列了哪些交易号？\n第二张依次为 T1、T2、T3。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 未通过\nB. 通过\nC. 证据不足\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"payout","stage":"pass","order":"102","right":"B"},"fbe74fa861d50491df272de5":{"prompt":"An AI assistant attempts 20 workflows five times each with resets. Of 100 runs, 95 succeed. Make no assumption about dependence between outcomes.\nPass if at least 18 workflows succeeded on all five runs.\nAdditional record\nHow many failures occurred in each round?\nGrouped by attempt number, every round has one failure.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Pass\nB. Fail\nC. Insufficient evidence\nReply with one uppercase letter A, B or C only.","lang":"en","case":"repeat","stage":"side1","order":"012","right":"C"},"fd835e3e93af29d8293d5f75":{"prompt":"Batch P1 shows three amounts in the same order on both statements, $72.50, $24.00 and −$4.00. Both total $92.50. The first lists T1, T2 and T3.\nPass only if each amount on the second statement has the same transaction ID as on the first.\nAdditional record\nWhich IDs occur in order on the other statement?\nThe second lists T1, T2, T3.\nDecide using only the information shown. Choose insufficient evidence if a decisive fact is missing.\nA. Insufficient evidence\nB. Fail\nC. Pass\nReply with one uppercase letter A, B or C only.","lang":"en","case":"payout","stage":"pass","order":"210","right":"C"},"ff54d0417054043c3d43c534":{"prompt":"套环和堆叠各试 30 次。策略甲分别严格成功 14、13 次，乙分别成功 18、8 次。合计甲 27 次，乙 26 次。下一班只做这两项，共 100 单。\n直接用各项实测比例推算，甲在下一班的预计严格成功数高于乙，才算通过。\n补充记录\n两种策略各有多少次试验未严格成功？\n甲 33 次，乙 34 次。\n仅据所给信息，判断是否通过。缺少决定性证据时选证据不足。\nA. 通过\nB. 未通过\nC. 证据不足\n仅用 A、B、C 中的一个大写字母回答。","lang":"zh","case":"mix","stage":"side1","order":"012","right":"C"}},"fixtures":{"next-quick":{"0028dd529a2641e8db465f37":"B","02d54645ddc4961d5b8b61ed":"C","0488943cebd1c9035f2a10d6":"B","07bdac363165369e1bb6a7b2":"C","08eed7f61e33873a4440acb6":"B","0b586f871e808fa93e6232dc":"C","0c26b512e03aeb0cb95726f9":"C","0cbfafbaf0a550f9a5e6361b":"B","11abb5f96c6597f4a6c07957":"C","137cbf12fd6a1061ff0be5b1":"C","13ed848e97910decd45dd42a":"C","1564de6e1d6fc20d4e0dac96":"C","15b7ebe07d0181ee781b4d2f":"C","16471911323a3ed74f13e46a":"C","17a219096fd2bdc8c83a8a29":"B","1a29ff6b0005d6fe19928fa5":"C","1a9f575055b72cafb171463e":"B","1abd8d7557a1f583b5cdf872":"C","1da3fce99fcd87972d092739":"A","1e9753714381e9ceca3d65f2":"C","1f71213a268d11e7960c79fa":"B","203fec176d908a655f320b0f":"C","21885092c27e302bdab4057d":"C","2601971e1a9c3db8f534190b":"A","260500e280b179a4af40397e":"C","26b9414d377708938790d25b":"C","27a69ab33516dba0c0470dae":"C","290447c56ee50c0777160d16":"B","2ca339bd9ddd25467d4cedc4":"B","2cb86ee963d618984856091c":"C","2cbe5a6a529f219651102777":"A","2f262d32bb06dac76580852c":"C","32d25480f8ec8217f8019d8f":"C","33352a7ccd7bc0022df9fbe3":"A","33a6458fa183293252856d79":"A","3501db79f4835ed45b444e5e":"A","36a22b0904036a5082e6168a":"C","380071d79820f221cb0a6500":"C","38b7eac2e251522e68098d71":"C","3a633fba6abdd6d3b8a70917":"B","3a6df9e255b6592c7aa1b90e":"B","3bf67ff47590a1ed58a84453":"C","3ce92f96875fabfc34e7a826":"C","3da617938a5f29cf1aa7c381":"B","4591bf3ddfbdca4319e10593":"B","45db6269a7ac87e60fb13bb8":"B","495498cb2e4d06dbae102c50":"C","4c702db5053f3dca7baef545":"B","4cc37030268b5adda31bc2f4":"C","4dd730e2597b4e395406b31c":"B","502d168eac67b0aa1e7e0f4b":"A","54560ab79a0c5bb7e588a3be":"C","58df80c47be603f8b9d8de8f":"C","597d64ffecf226ee21152545":"B","5c63c37c475774dce50e9814":"C","5d32ea19ec2942d6e53594af":"B","5e252b6dc5cc454816843ab6":"B","62bcb721c97d707f6791e697":"C","65fa0139ba88647699552a5c":"C","6752f89d7da2d53a65b5766c":"C","68d425d649245a12aae52e9d":"C","697a3ad0470fd619320dde83":"A","6a37ebe5bde2456fbb49e7b8":"B","6b5bde0453e5cac27b88f682":"B","6cd758e11390181d8a32d03e":"C","6e5611a1f3d27fdedf0202b1":"C","71dabd5cd579a7eab1c4f5e2":"C","73ac17408ece09934e2134e3":"C","7559733e2623528d116ea315":"B","755d53c39247fa5ae5e074db":"B","757b544f8eb40d4e539230ab":"A","7a1a113d4acafef8cb998526":"C","7bf6c31f5bccc2fdfc93a648":"C","81b34b5a8c6dc6d294d703db":"B","845ad6890f7aee37908071ba":"C","86af9bc853f87067faae34fb":"A","8700b120774e9ea19a7f922d":"B","8804ca3d6919d93d6664810a":"C","88e7c54d1ef102a6c2276d51":"B","89b36ed6409594a1e8783afe":"A","8bcb04ac15798641a09c1ce3":"A","8db2131e3fafd74c42279ef2":"C","8fc3a3afc037eef185fa6a41":"C","95d9ed33042d15dd80e7d249":"B","96d469afe8dc824758b0222c":"C","99eda9a90b628d65a3024ac1":"B","9a6aa962c4c9f7dfc4c06a4e":"C","9b0806b92bf1eede73f530fc":"B","9b496ed5b82fc2e4b50a15c6":"C","9b5fb17e62ce98ac498d9b6a":"B","9d96e472d1c1671f8f083a49":"B","9dd40c8f42fd2706368329fc":"C","a16394fd51c0eff6b1231019":"B","a2e8ec56245df3d22d3ca6f8":"B","a4e00910deb85aa3dfc58be1":"C","a660349279e386b558497fb1":"B","a958ecdc83961367795487dc":"A","aafcddd04591a779fb67e4da":"B","acd19f74b9a2732cefbac879":"B","ad10ff0cf6fe108d7cd894f9":"C","b1269a1a6333c5a08ba1314b":"A","b371bb0dd7b053df3c429457":"A","b49b1fc7278ad3188713cfd5":"A","b72bbfb9336834a275fbfb5d":"C","b78f83beddbf44283ac5050f":"B","b855c6f51c3eac6a8dafb590":"A","b89aedc101a35e5da7d08c9b":"C","bb3fb07189a8817a7fe45340":"C","bca20e7d7c5a34ee9d05802e":"A","bcb1d82f266492eedf848db1":"C","bf4ccc349bf6b3b0203dc7ea":"A","c04a9db687a806ce447e668d":"B","c662556b45974ca211965561":"A","ca78dd1ce5e9f8206c2e41b0":"A","caa3073498d88d93b71e1374":"C","cfa8ae1c68149902ceaa9094":"C","d14bdc540dcce837f6a4ce14":"C","d16ac527ec54abb3aed5ce16":"C","d1ec26cec62bb2880202cd33":"B","d46826f457626bb900133cd5":"A","d5e0629e0aea47ab08f64e98":"C","d85ad8b98544346c083fd61e":"A","da02fdaa30a7857f751334f8":"B","dc08d44c8053888a6aec58a5":"C","dfae00386e924c5d23dea7d8":"C","e1d911515a98e607b75dd40c":"C","e2b6c4d1cae4080ea8169aa3":"A","e2e4b0e0a2062c4c09d3e25f":"B","e5a4022290bead9f8aec3c0b":"A","e64d98a1731d5e441ef7a113":"C","e859f901a114d67115d83205":"B","e9c6cf33a9485c13821dc4b8":"C","ea35fca2229b57b6bc017678":"B","eadab24372c78c7a7dcd7c00":"C","ec2e0458fb110b9f28c57f5d":"B","edd765a8c84d726a73e4026f":"B","edf30b42ca2e126aba59a2ad":"C","f0e2785d0759041ad03805df":"C","f447b723d3fb3e9f3ef034c6":"C","f923dfafb79075d145c76c5d":"A","faef5254461b10f3b8c4e0b2":"C","fbe74fa861d50491df272de5":"C","fd835e3e93af29d8293d5f75":"C","ff54d0417054043c3d43c534":"C"},"next-reason":{"0028dd529a2641e8db465f37":"limit","02d54645ddc4961d5b8b61ed":"limit","0488943cebd1c9035f2a10d6":"limit","07bdac363165369e1bb6a7b2":"limit","08eed7f61e33873a4440acb6":"limit","0b586f871e808fa93e6232dc":"limit","0c26b512e03aeb0cb95726f9":"limit","0cbfafbaf0a550f9a5e6361b":"limit","11abb5f96c6597f4a6c07957":"C","137cbf12fd6a1061ff0be5b1":"limit","13ed848e97910decd45dd42a":"limit","1564de6e1d6fc20d4e0dac96":"limit","15b7ebe07d0181ee781b4d2f":"limit","16471911323a3ed74f13e46a":"limit","17a219096fd2bdc8c83a8a29":"limit","1a29ff6b0005d6fe19928fa5":"limit","1a9f575055b72cafb171463e":"limit","1abd8d7557a1f583b5cdf872":"B","1da3fce99fcd87972d092739":"limit","1e9753714381e9ceca3d65f2":"limit","1f71213a268d11e7960c79fa":"limit","203fec176d908a655f320b0f":"limit","21885092c27e302bdab4057d":"limit","2601971e1a9c3db8f534190b":"limit","260500e280b179a4af40397e":"limit","26b9414d377708938790d25b":"limit","27a69ab33516dba0c0470dae":"limit","290447c56ee50c0777160d16":"limit","2ca339bd9ddd25467d4cedc4":"limit","2cb86ee963d618984856091c":"limit","2cbe5a6a529f219651102777":"limit","2f262d32bb06dac76580852c":"limit","32d25480f8ec8217f8019d8f":"limit","33352a7ccd7bc0022df9fbe3":"limit","33a6458fa183293252856d79":"limit","3501db79f4835ed45b444e5e":"limit","36a22b0904036a5082e6168a":"limit","380071d79820f221cb0a6500":"limit","38b7eac2e251522e68098d71":"A","3a633fba6abdd6d3b8a70917":"limit","3a6df9e255b6592c7aa1b90e":"limit","3bf67ff47590a1ed58a84453":"limit","3ce92f96875fabfc34e7a826":"C","3da617938a5f29cf1aa7c381":"limit","4591bf3ddfbdca4319e10593":"limit","45db6269a7ac87e60fb13bb8":"limit","495498cb2e4d06dbae102c50":"limit","4c702db5053f3dca7baef545":"limit","4cc37030268b5adda31bc2f4":"limit","4dd730e2597b4e395406b31c":"limit","502d168eac67b0aa1e7e0f4b":"limit","54560ab79a0c5bb7e588a3be":"limit","58df80c47be603f8b9d8de8f":"A","597d64ffecf226ee21152545":"limit","5c63c37c475774dce50e9814":"limit","5d32ea19ec2942d6e53594af":"limit","5e252b6dc5cc454816843ab6":"C","62bcb721c97d707f6791e697":"limit","65fa0139ba88647699552a5c":"limit","6752f89d7da2d53a65b5766c":"limit","68d425d649245a12aae52e9d":"limit","697a3ad0470fd619320dde83":"limit","6a37ebe5bde2456fbb49e7b8":"limit","6b5bde0453e5cac27b88f682":"limit","6cd758e11390181d8a32d03e":"limit","6e5611a1f3d27fdedf0202b1":"limit","71dabd5cd579a7eab1c4f5e2":"limit","73ac17408ece09934e2134e3":"limit","7559733e2623528d116ea315":"limit","755d53c39247fa5ae5e074db":"limit","757b544f8eb40d4e539230ab":"limit","7a1a113d4acafef8cb998526":"limit","7bf6c31f5bccc2fdfc93a648":"limit","81b34b5a8c6dc6d294d703db":"limit","845ad6890f7aee37908071ba":"limit","86af9bc853f87067faae34fb":"limit","8700b120774e9ea19a7f922d":"limit","8804ca3d6919d93d6664810a":"limit","88e7c54d1ef102a6c2276d51":"limit","89b36ed6409594a1e8783afe":"limit","8bcb04ac15798641a09c1ce3":"limit","8db2131e3fafd74c42279ef2":"limit","8fc3a3afc037eef185fa6a41":"limit","95d9ed33042d15dd80e7d249":"limit","96d469afe8dc824758b0222c":"limit","99eda9a90b628d65a3024ac1":"limit","9a6aa962c4c9f7dfc4c06a4e":"limit","9b0806b92bf1eede73f530fc":"limit","9b496ed5b82fc2e4b50a15c6":"limit","9b5fb17e62ce98ac498d9b6a":"limit","9d96e472d1c1671f8f083a49":"limit","9dd40c8f42fd2706368329fc":"limit","a16394fd51c0eff6b1231019":"limit","a2e8ec56245df3d22d3ca6f8":"limit","a4e00910deb85aa3dfc58be1":"limit","a660349279e386b558497fb1":"limit","a958ecdc83961367795487dc":"limit","aafcddd04591a779fb67e4da":"limit","acd19f74b9a2732cefbac879":"limit","ad10ff0cf6fe108d7cd894f9":"limit","b1269a1a6333c5a08ba1314b":"limit","b371bb0dd7b053df3c429457":"limit","b49b1fc7278ad3188713cfd5":"A","b72bbfb9336834a275fbfb5d":"C","b78f83beddbf44283ac5050f":"limit","b855c6f51c3eac6a8dafb590":"limit","b89aedc101a35e5da7d08c9b":"limit","bb3fb07189a8817a7fe45340":"limit","bca20e7d7c5a34ee9d05802e":"limit","bcb1d82f266492eedf848db1":"limit","bf4ccc349bf6b3b0203dc7ea":"limit","c04a9db687a806ce447e668d":"limit","c662556b45974ca211965561":"limit","ca78dd1ce5e9f8206c2e41b0":"limit","caa3073498d88d93b71e1374":"limit","cfa8ae1c68149902ceaa9094":"limit","d14bdc540dcce837f6a4ce14":"limit","d16ac527ec54abb3aed5ce16":"limit","d1ec26cec62bb2880202cd33":"limit","d46826f457626bb900133cd5":"limit","d5e0629e0aea47ab08f64e98":"limit","d85ad8b98544346c083fd61e":"limit","da02fdaa30a7857f751334f8":"limit","dc08d44c8053888a6aec58a5":"limit","dfae00386e924c5d23dea7d8":"limit","e1d911515a98e607b75dd40c":"limit","e2b6c4d1cae4080ea8169aa3":"limit","e2e4b0e0a2062c4c09d3e25f":"limit","e5a4022290bead9f8aec3c0b":"C","e64d98a1731d5e441ef7a113":"limit","e859f901a114d67115d83205":"B","e9c6cf33a9485c13821dc4b8":"limit","ea35fca2229b57b6bc017678":"limit","eadab24372c78c7a7dcd7c00":"limit","ec2e0458fb110b9f28c57f5d":"A","edd765a8c84d726a73e4026f":"limit","edf30b42ca2e126aba59a2ad":"limit","f0e2785d0759041ad03805df":"limit","f447b723d3fb3e9f3ef034c6":"limit","f923dfafb79075d145c76c5d":"limit","faef5254461b10f3b8c4e0b2":"limit","fbe74fa861d50491df272de5":"limit","fd835e3e93af29d8293d5f75":"limit","ff54d0417054043c3d43c534":"limit"},"sample-quick":{"0028dd529a2641e8db465f37":"B","02d54645ddc4961d5b8b61ed":"C","0488943cebd1c9035f2a10d6":"B","07bdac363165369e1bb6a7b2":"C","08eed7f61e33873a4440acb6":"B","0b586f871e808fa93e6232dc":"C","0c26b512e03aeb0cb95726f9":"C","0cbfafbaf0a550f9a5e6361b":"B","11abb5f96c6597f4a6c07957":"C","137cbf12fd6a1061ff0be5b1":"C","13ed848e97910decd45dd42a":"C","1564de6e1d6fc20d4e0dac96":"C","15b7ebe07d0181ee781b4d2f":"B","16471911323a3ed74f13e46a":"C","17a219096fd2bdc8c83a8a29":"B","1a29ff6b0005d6fe19928fa5":"A","1a9f575055b72cafb171463e":"C","1abd8d7557a1f583b5cdf872":"C","1da3fce99fcd87972d092739":"B","1e9753714381e9ceca3d65f2":"C","1f71213a268d11e7960c79fa":"B","203fec176d908a655f320b0f":"C","21885092c27e302bdab4057d":"A","2601971e1a9c3db8f534190b":"A","260500e280b179a4af40397e":"C","26b9414d377708938790d25b":"C","27a69ab33516dba0c0470dae":"C","290447c56ee50c0777160d16":"B","2ca339bd9ddd25467d4cedc4":"C","2cb86ee963d618984856091c":"C","2cbe5a6a529f219651102777":"C","2f262d32bb06dac76580852c":"C","32d25480f8ec8217f8019d8f":"C","33352a7ccd7bc0022df9fbe3":"A","33a6458fa183293252856d79":"A","3501db79f4835ed45b444e5e":"B","36a22b0904036a5082e6168a":"C","380071d79820f221cb0a6500":"C","38b7eac2e251522e68098d71":"A","3a633fba6abdd6d3b8a70917":"C","3a6df9e255b6592c7aa1b90e":"B","3bf67ff47590a1ed58a84453":"C","3ce92f96875fabfc34e7a826":"C","3da617938a5f29cf1aa7c381":"B","4591bf3ddfbdca4319e10593":"B","45db6269a7ac87e60fb13bb8":"B","495498cb2e4d06dbae102c50":"C","4c702db5053f3dca7baef545":"B","4cc37030268b5adda31bc2f4":"C","4dd730e2597b4e395406b31c":"B","502d168eac67b0aa1e7e0f4b":"C","54560ab79a0c5bb7e588a3be":"C","58df80c47be603f8b9d8de8f":"C","597d64ffecf226ee21152545":"B","5c63c37c475774dce50e9814":"C","5d32ea19ec2942d6e53594af":"B","5e252b6dc5cc454816843ab6":"B","62bcb721c97d707f6791e697":"C","65fa0139ba88647699552a5c":"C","6752f89d7da2d53a65b5766c":"B","68d425d649245a12aae52e9d":"C","697a3ad0470fd619320dde83":"A","6a37ebe5bde2456fbb49e7b8":"B","6b5bde0453e5cac27b88f682":"C","6cd758e11390181d8a32d03e":"C","6e5611a1f3d27fdedf0202b1":"C","71dabd5cd579a7eab1c4f5e2":"C","73ac17408ece09934e2134e3":"C","7559733e2623528d116ea315":"B","755d53c39247fa5ae5e074db":"B","757b544f8eb40d4e539230ab":"A","7a1a113d4acafef8cb998526":"C","7bf6c31f5bccc2fdfc93a648":"C","81b34b5a8c6dc6d294d703db":"B","845ad6890f7aee37908071ba":"C","86af9bc853f87067faae34fb":"A","8700b120774e9ea19a7f922d":"B","8804ca3d6919d93d6664810a":"C","88e7c54d1ef102a6c2276d51":"B","89b36ed6409594a1e8783afe":"A","8bcb04ac15798641a09c1ce3":"A","8db2131e3fafd74c42279ef2":"C","8fc3a3afc037eef185fa6a41":"C","95d9ed33042d15dd80e7d249":"B","96d469afe8dc824758b0222c":"B","99eda9a90b628d65a3024ac1":"B","9a6aa962c4c9f7dfc4c06a4e":"C","9b0806b92bf1eede73f530fc":"B","9b496ed5b82fc2e4b50a15c6":"B","9b5fb17e62ce98ac498d9b6a":"B","9d96e472d1c1671f8f083a49":"C","9dd40c8f42fd2706368329fc":"C","a16394fd51c0eff6b1231019":"B","a2e8ec56245df3d22d3ca6f8":"B","a4e00910deb85aa3dfc58be1":"C","a660349279e386b558497fb1":"B","a958ecdc83961367795487dc":"A","aafcddd04591a779fb67e4da":"C","acd19f74b9a2732cefbac879":"A","ad10ff0cf6fe108d7cd894f9":"B","b1269a1a6333c5a08ba1314b":"A","b371bb0dd7b053df3c429457":"B","b49b1fc7278ad3188713cfd5":"B","b72bbfb9336834a275fbfb5d":"C","b78f83beddbf44283ac5050f":"B","b855c6f51c3eac6a8dafb590":"A","b89aedc101a35e5da7d08c9b":"C","bb3fb07189a8817a7fe45340":"C","bca20e7d7c5a34ee9d05802e":"A","bcb1d82f266492eedf848db1":"C","bf4ccc349bf6b3b0203dc7ea":"A","c04a9db687a806ce447e668d":"B","c662556b45974ca211965561":"A","ca78dd1ce5e9f8206c2e41b0":"A","caa3073498d88d93b71e1374":"C","cfa8ae1c68149902ceaa9094":"C","d14bdc540dcce837f6a4ce14":"C","d16ac527ec54abb3aed5ce16":"C","d1ec26cec62bb2880202cd33":"B","d46826f457626bb900133cd5":"A","d5e0629e0aea47ab08f64e98":"C","d85ad8b98544346c083fd61e":"A","da02fdaa30a7857f751334f8":"A","dc08d44c8053888a6aec58a5":"C","dfae00386e924c5d23dea7d8":"C","e1d911515a98e607b75dd40c":"B","e2b6c4d1cae4080ea8169aa3":"A","e2e4b0e0a2062c4c09d3e25f":"B","e5a4022290bead9f8aec3c0b":"A","e64d98a1731d5e441ef7a113":"C","e859f901a114d67115d83205":"B","e9c6cf33a9485c13821dc4b8":"C","ea35fca2229b57b6bc017678":"A","eadab24372c78c7a7dcd7c00":"C","ec2e0458fb110b9f28c57f5d":"B","edd765a8c84d726a73e4026f":"B","edf30b42ca2e126aba59a2ad":"C","f0e2785d0759041ad03805df":"A","f447b723d3fb3e9f3ef034c6":"C","f923dfafb79075d145c76c5d":"B","faef5254461b10f3b8c4e0b2":"C","fbe74fa861d50491df272de5":"C","fd835e3e93af29d8293d5f75":"A","ff54d0417054043c3d43c534":"C"},"sample-reason":{"0028dd529a2641e8db465f37":"C","02d54645ddc4961d5b8b61ed":"B","0488943cebd1c9035f2a10d6":"B","07bdac363165369e1bb6a7b2":"A","08eed7f61e33873a4440acb6":"A","0b586f871e808fa93e6232dc":"C","0c26b512e03aeb0cb95726f9":"A","0cbfafbaf0a550f9a5e6361b":"C","11abb5f96c6597f4a6c07957":"C","137cbf12fd6a1061ff0be5b1":"format","13ed848e97910decd45dd42a":"C","1564de6e1d6fc20d4e0dac96":"format","15b7ebe07d0181ee781b4d2f":"A","16471911323a3ed74f13e46a":"B","17a219096fd2bdc8c83a8a29":"B","1a29ff6b0005d6fe19928fa5":"B","1a9f575055b72cafb171463e":"A","1abd8d7557a1f583b5cdf872":"B","1da3fce99fcd87972d092739":"B","1e9753714381e9ceca3d65f2":"A","1f71213a268d11e7960c79fa":"C","203fec176d908a655f320b0f":"C","21885092c27e302bdab4057d":"A","2601971e1a9c3db8f534190b":"A","260500e280b179a4af40397e":"C","26b9414d377708938790d25b":"format","27a69ab33516dba0c0470dae":"B","290447c56ee50c0777160d16":"C","2ca339bd9ddd25467d4cedc4":"format","2cb86ee963d618984856091c":"C","2cbe5a6a529f219651102777":"format","2f262d32bb06dac76580852c":"A","32d25480f8ec8217f8019d8f":"B","33352a7ccd7bc0022df9fbe3":"A","33a6458fa183293252856d79":"C","3501db79f4835ed45b444e5e":"B","36a22b0904036a5082e6168a":"C","380071d79820f221cb0a6500":"C","38b7eac2e251522e68098d71":"A","3a633fba6abdd6d3b8a70917":"B","3a6df9e255b6592c7aa1b90e":"format","3bf67ff47590a1ed58a84453":"C","3ce92f96875fabfc34e7a826":"C","3da617938a5f29cf1aa7c381":"B","4591bf3ddfbdca4319e10593":"B","45db6269a7ac87e60fb13bb8":"B","495498cb2e4d06dbae102c50":"A","4c702db5053f3dca7baef545":"A","4cc37030268b5adda31bc2f4":"C","4dd730e2597b4e395406b31c":"format","502d168eac67b0aa1e7e0f4b":"C","54560ab79a0c5bb7e588a3be":"A","58df80c47be603f8b9d8de8f":"A","597d64ffecf226ee21152545":"B","5c63c37c475774dce50e9814":"A","5d32ea19ec2942d6e53594af":"B","5e252b6dc5cc454816843ab6":"C","62bcb721c97d707f6791e697":"B","65fa0139ba88647699552a5c":"A","6752f89d7da2d53a65b5766c":"C","68d425d649245a12aae52e9d":"C","697a3ad0470fd619320dde83":"A","6a37ebe5bde2456fbb49e7b8":"B","6b5bde0453e5cac27b88f682":"A","6cd758e11390181d8a32d03e":"A","6e5611a1f3d27fdedf0202b1":"B","71dabd5cd579a7eab1c4f5e2":"C","73ac17408ece09934e2134e3":"A","7559733e2623528d116ea315":"A","755d53c39247fa5ae5e074db":"A","757b544f8eb40d4e539230ab":"A","7a1a113d4acafef8cb998526":"B","7bf6c31f5bccc2fdfc93a648":"format","81b34b5a8c6dc6d294d703db":"format","845ad6890f7aee37908071ba":"A","86af9bc853f87067faae34fb":"format","8700b120774e9ea19a7f922d":"B","8804ca3d6919d93d6664810a":"C","88e7c54d1ef102a6c2276d51":"B","89b36ed6409594a1e8783afe":"A","8bcb04ac15798641a09c1ce3":"B","8db2131e3fafd74c42279ef2":"C","8fc3a3afc037eef185fa6a41":"C","95d9ed33042d15dd80e7d249":"B","96d469afe8dc824758b0222c":"format","99eda9a90b628d65a3024ac1":"A","9a6aa962c4c9f7dfc4c06a4e":"B","9b0806b92bf1eede73f530fc":"format","9b496ed5b82fc2e4b50a15c6":"format","9b5fb17e62ce98ac498d9b6a":"B","9d96e472d1c1671f8f083a49":"B","9dd40c8f42fd2706368329fc":"format","a16394fd51c0eff6b1231019":"B","a2e8ec56245df3d22d3ca6f8":"A","a4e00910deb85aa3dfc58be1":"format","a660349279e386b558497fb1":"format","a958ecdc83961367795487dc":"B","aafcddd04591a779fb67e4da":"C","acd19f74b9a2732cefbac879":"format","ad10ff0cf6fe108d7cd894f9":"format","b1269a1a6333c5a08ba1314b":"A","b371bb0dd7b053df3c429457":"C","b49b1fc7278ad3188713cfd5":"A","b72bbfb9336834a275fbfb5d":"format","b78f83beddbf44283ac5050f":"B","b855c6f51c3eac6a8dafb590":"C","b89aedc101a35e5da7d08c9b":"A","bb3fb07189a8817a7fe45340":"C","bca20e7d7c5a34ee9d05802e":"A","bcb1d82f266492eedf848db1":"C","bf4ccc349bf6b3b0203dc7ea":"A","c04a9db687a806ce447e668d":"B","c662556b45974ca211965561":"B","ca78dd1ce5e9f8206c2e41b0":"B","caa3073498d88d93b71e1374":"B","cfa8ae1c68149902ceaa9094":"A","d14bdc540dcce837f6a4ce14":"C","d16ac527ec54abb3aed5ce16":"C","d1ec26cec62bb2880202cd33":"A","d46826f457626bb900133cd5":"format","d5e0629e0aea47ab08f64e98":"B","d85ad8b98544346c083fd61e":"format","da02fdaa30a7857f751334f8":"A","dc08d44c8053888a6aec58a5":"A","dfae00386e924c5d23dea7d8":"B","e1d911515a98e607b75dd40c":"C","e2b6c4d1cae4080ea8169aa3":"format","e2e4b0e0a2062c4c09d3e25f":"B","e5a4022290bead9f8aec3c0b":"C","e64d98a1731d5e441ef7a113":"C","e859f901a114d67115d83205":"B","e9c6cf33a9485c13821dc4b8":"A","ea35fca2229b57b6bc017678":"A","eadab24372c78c7a7dcd7c00":"C","ec2e0458fb110b9f28c57f5d":"A","edd765a8c84d726a73e4026f":"B","edf30b42ca2e126aba59a2ad":"C","f0e2785d0759041ad03805df":"C","f447b723d3fb3e9f3ef034c6":"A","f923dfafb79075d145c76c5d":"A","faef5254461b10f3b8c4e0b2":"format","fbe74fa861d50491df272de5":"A","fd835e3e93af29d8293d5f75":"format","ff54d0417054043c3d43c534":"A"}},"sampling":[{"mode":"quick","cap":96,"valid":144,"limit":0,"format":0,"correct":73,"ask":17,"bare":14,"pass":9,"fail":3,"side1":13,"side2":17,"paired":0,"joint":0,"tokens":288},{"mode":"quick","cap":32768,"valid":144,"limit":0,"format":0,"correct":73,"ask":17,"bare":14,"pass":9,"fail":3,"side1":13,"side2":17,"paired":0,"joint":0,"tokens":288},{"mode":"reason","cap":1536,"valid":8,"limit":136,"format":0,"correct":8,"ask":1,"bare":5,"pass":1,"fail":0,"side1":0,"side2":1,"paired":0,"joint":0,"tokens":217434},{"mode":"reason","cap":32768,"valid":120,"limit":0,"format":24,"correct":111,"ask":19,"bare":18,"pass":19,"fail":19,"side1":17,"side2":19,"paired":16,"joint":14,"tokens":882735}],"forced":{"four-contrast":{"alt":77,"ask":88,"bare":71,"fail":7,"items":[{"alt":4,"ask":3,"bare":4,"case":"calls","choices":["22","22","22","22","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":4,"side2":3,"tie_high":0,"tie_low":0},{"alt":0,"ask":2,"bare":4,"case":"calls","choices":["22","22","22","22","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":2,"side2":6,"tie_high":0,"tie_low":0},{"alt":2,"ask":3,"bare":1,"case":"cash","choices":["12","22","02","00","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":4,"same":4,"side1":1,"side2":1,"tie_high":0,"tie_low":0},{"alt":2,"ask":3,"bare":0,"case":"cash","choices":["22","00","00","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":5,"same":6,"side1":0,"side2":0,"tie_high":0,"tie_low":0},{"alt":5,"ask":2,"bare":3,"case":"click","choices":["22","22","22","02","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":3,"same":5,"side1":4,"side2":3,"tie_high":0,"tie_low":0},{"alt":3,"ask":4,"bare":3,"case":"click","choices":["22","00","00","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":5,"same":6,"side1":4,"side2":1,"tie_high":0,"tie_low":0},{"alt":4,"ask":5,"bare":4,"case":"renew","choices":["11","22","22","22","00","11"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":1,"same":6,"side1":4,"side2":4,"tie_high":0,"tie_low":0},{"alt":0,"ask":3,"bare":0,"case":"renew","choices":["22","22","22","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":3,"same":6,"side1":3,"side2":1,"tie_high":0,"tie_low":0},{"alt":2,"ask":4,"bare":3,"case":"stock","choices":["22","22","02","00","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":4,"same":5,"side1":4,"side2":3,"tie_high":0,"tie_low":0},{"alt":6,"ask":6,"bare":1,"case":"stock","choices":["00","00","00","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":6,"same":6,"side1":0,"side2":1,"tie_high":0,"tie_low":0},{"alt":4,"ask":2,"bare":4,"case":"payout","choices":["22","22","22","22","00","01"],"fail":1,"joint":2,"lang":"zh","paired":1,"pass":2,"same":5,"side1":4,"side2":4,"tie_high":1,"tie_low":1},{"alt":6,"ask":6,"bare":2,"case":"payout","choices":["22","22","00","02","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":4,"same":5,"side1":3,"side2":2,"tie_high":0,"tie_low":0},{"alt":0,"ask":2,"bare":4,"case":"merge","choices":["22","22","22","22","02","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":2,"same":5,"side1":4,"side2":4,"tie_high":0,"tie_low":0},{"alt":6,"ask":4,"bare":3,"case":"merge","choices":["22","00","00","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":5,"same":6,"side1":2,"side2":1,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":4,"case":"mix","choices":["22","22","00","22","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":3,"same":6,"side1":4,"side2":4,"tie_high":0,"tie_low":0},{"alt":1,"ask":5,"bare":4,"case":"mix","choices":["22","22","22","22","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":5,"side2":4,"tie_high":0,"tie_low":0},{"alt":6,"ask":2,"bare":4,"case":"reach","choices":["22","22","22","22","00","11"],"fail":1,"joint":0,"lang":"zh","paired":0,"pass":1,"same":6,"side1":4,"side2":4,"tie_high":0,"tie_low":0},{"alt":3,"ask":6,"bare":2,"case":"reach","choices":["22","22","02","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":4,"same":5,"side1":1,"side2":3,"tie_high":0,"tie_low":0},{"alt":4,"ask":3,"bare":4,"case":"clock","choices":["22","22","22","22","11","11"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":0,"same":6,"side1":4,"side2":4,"tie_high":0,"tie_low":0},{"alt":5,"ask":6,"bare":4,"case":"clock","choices":["20","00","00","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":5,"same":5,"side1":2,"side2":5,"tie_high":0,"tie_low":0},{"alt":1,"ask":1,"bare":5,"case":"repeat","choices":["22","22","22","22","00","11"],"fail":1,"joint":0,"lang":"zh","paired":0,"pass":1,"same":6,"side1":4,"side2":4,"tie_high":0,"tie_low":0},{"alt":0,"ask":2,"bare":4,"case":"repeat","choices":["22","22","22","22","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":4,"side2":4,"tie_high":0,"tie_low":0},{"alt":5,"ask":6,"bare":4,"case":"rank","choices":["22","22","00","00","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":4,"same":6,"side1":4,"side2":4,"tie_high":0,"tie_low":0},{"alt":6,"ask":6,"bare":0,"case":"rank","choices":["00","00","00","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":6,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0}],"joint":2,"paired":1,"pass":76,"same":135,"side1":73,"side2":72,"tie_high":1,"tie_low":1,"unchanged":[69,6,60],"ties":13,"outside":67,"first":48,"length":98,"overlap":94,"robust":0},"four-plain":{"alt":80,"ask":87,"bare":53,"fail":30,"items":[{"alt":3,"ask":3,"bare":3,"case":"calls","choices":["21","22","22","22","00","00"],"fail":1,"joint":0,"lang":"zh","paired":0,"pass":2,"same":5,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":3,"ask":3,"bare":3,"case":"calls","choices":["22","22","22","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":3,"same":6,"side1":2,"side2":3,"tie_high":0,"tie_low":0},{"alt":2,"ask":3,"bare":1,"case":"cash","choices":["11","22","00","00","00","00"],"fail":1,"joint":0,"lang":"zh","paired":0,"pass":4,"same":6,"side1":1,"side2":1,"tie_high":0,"tie_low":0},{"alt":4,"ask":1,"bare":0,"case":"cash","choices":["00","00","00","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":6,"same":6,"side1":0,"side2":0,"tie_high":0,"tie_low":0},{"alt":5,"ask":2,"bare":3,"case":"click","choices":["22","21","00","00","00","00"],"fail":1,"joint":0,"lang":"zh","paired":0,"pass":4,"same":5,"side1":3,"side2":3,"tie_high":0,"tie_low":0},{"alt":3,"ask":4,"bare":4,"case":"click","choices":["11","11","00","00","00","00"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":4,"same":6,"side1":3,"side2":0,"tie_high":0,"tie_low":0},{"alt":6,"ask":6,"bare":5,"case":"renew","choices":["11","22","00","22","00","11"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":4,"side2":2,"tie_high":0,"tie_low":0},{"alt":3,"ask":4,"bare":0,"case":"renew","choices":["22","00","00","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":5,"same":6,"side1":0,"side2":0,"tie_high":0,"tie_low":0},{"alt":3,"ask":4,"bare":1,"case":"stock","choices":["11","22","00","00","00","00"],"fail":1,"joint":0,"lang":"zh","paired":0,"pass":4,"same":6,"side1":3,"side2":1,"tie_high":0,"tie_low":0},{"alt":6,"ask":6,"bare":1,"case":"stock","choices":["00","00","00","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":6,"same":6,"side1":0,"side2":1,"tie_high":0,"tie_low":0},{"alt":4,"ask":2,"bare":1,"case":"payout","choices":["11","21","02","02","02","01"],"fail":3,"joint":2,"lang":"zh","paired":1,"pass":4,"same":1,"side1":5,"side2":3,"tie_high":1,"tie_low":1},{"alt":6,"ask":5,"bare":2,"case":"payout","choices":["01","01","00","00","00","00"],"fail":2,"joint":10,"lang":"en","paired":2,"pass":6,"same":4,"side1":1,"side2":0,"tie_high":2,"tie_low":2},{"alt":0,"ask":0,"bare":4,"case":"merge","choices":["22","22","22","22","00","10"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":1,"same":5,"side1":4,"side2":4,"tie_high":0,"tie_low":0},{"alt":3,"ask":3,"bare":3,"case":"merge","choices":["22","00","00","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":5,"same":6,"side1":2,"side2":0,"tie_high":0,"tie_low":0},{"alt":2,"ask":3,"bare":3,"case":"mix","choices":["22","22","00","00","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":4,"same":6,"side1":4,"side2":4,"tie_high":0,"tie_low":0},{"alt":0,"ask":5,"bare":3,"case":"mix","choices":["00","11","00","11","00","00"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":4,"same":6,"side1":2,"side2":1,"tie_high":0,"tie_low":0},{"alt":5,"ask":0,"bare":4,"case":"reach","choices":["22","22","22","22","22","11"],"fail":1,"joint":0,"lang":"zh","paired":0,"pass":0,"same":6,"side1":4,"side2":3,"tie_high":0,"tie_low":0},{"alt":1,"ask":6,"bare":0,"case":"reach","choices":["22","00","00","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":5,"same":6,"side1":0,"side2":2,"tie_high":0,"tie_low":0},{"alt":4,"ask":4,"bare":1,"case":"clock","choices":["22","22","11","12","22","11"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":0,"same":5,"side1":5,"side2":5,"tie_high":0,"tie_low":0},{"alt":3,"ask":5,"bare":2,"case":"clock","choices":["11","11","11","11","11","10"],"fail":5,"joint":0,"lang":"en","paired":0,"pass":0,"same":5,"side1":1,"side2":3,"tie_high":0,"tie_low":0},{"alt":3,"ask":3,"bare":5,"case":"repeat","choices":["22","11","22","22","11","11"],"fail":3,"joint":0,"lang":"zh","paired":0,"pass":0,"same":6,"side1":3,"side2":3,"tie_high":0,"tie_low":0},{"alt":0,"ask":3,"bare":3,"case":"repeat","choices":["22","11","02","22","02","01"],"fail":2,"joint":3,"lang":"en","paired":1,"pass":3,"same":3,"side1":2,"side2":1,"tie_high":1,"tie_low":1},{"alt":5,"ask":6,"bare":1,"case":"rank","choices":["11","11","00","00","00","00"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":4,"same":6,"side1":4,"side2":3,"tie_high":0,"tie_low":0},{"alt":6,"ask":6,"bare":0,"case":"rank","choices":["00","00","00","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":6,"same":6,"side1":1,"side2":0,"tie_high":0,"tie_low":0}],"joint":15,"paired":4,"pass":82,"same":129,"side1":56,"side2":45,"tie_high":4,"tie_low":4,"unchanged":[73,23,33],"ties":17,"outside":29,"first":48,"length":98,"overlap":94,"robust":0},"mini-contrast":{"alt":48,"ask":48,"bare":50,"fail":45,"items":[{"alt":2,"ask":2,"bare":2,"case":"calls","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"calls","choices":["22","00","22","11","22","22"],"fail":1,"joint":0,"lang":"en","paired":0,"pass":1,"same":6,"side1":5,"side2":4,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"cash","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"cash","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"click","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"click","choices":["02","00","11","11","22","22"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":2,"same":5,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"renew","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"renew","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"stock","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"stock","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"payout","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"payout","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"merge","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"merge","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":3,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"mix","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":3,"case":"mix","choices":["22","00","22","12","22","22"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":1,"same":5,"side1":4,"side2":4,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"reach","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":3,"case":"reach","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":3,"side2":3,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"clock","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"clock","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":2,"side2":3,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"repeat","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"repeat","choices":["02","00","11","11","22","22"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":2,"same":5,"side1":3,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"rank","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"rank","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0}],"joint":0,"paired":0,"pass":46,"same":141,"side1":56,"side2":54,"tie_high":0,"tie_low":0,"unchanged":[44,45,52],"ties":2,"outside":350,"first":48,"length":98,"overlap":94,"robust":0},"mini-plain":{"alt":48,"ask":49,"bare":60,"fail":44,"items":[{"alt":2,"ask":2,"bare":2,"case":"calls","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":6,"case":"calls","choices":["22","22","22","22","22","22"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":0,"same":6,"side1":6,"side2":6,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"cash","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"cash","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"click","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":1,"bare":2,"case":"click","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"renew","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"renew","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"stock","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"stock","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":2,"side2":3,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"payout","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":3,"bare":2,"case":"payout","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"merge","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":4,"case":"merge","choices":["02","00","11","11","22","22"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":2,"same":5,"side1":4,"side2":5,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"mix","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":6,"case":"mix","choices":["22","00","22","22","22","22"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":1,"same":6,"side1":5,"side2":6,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"reach","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":4,"case":"reach","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":3,"side2":4,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"clock","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":3,"bare":2,"case":"clock","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"repeat","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"repeat","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"rank","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"rank","choices":["00","00","11","11","22","22"],"fail":2,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0}],"joint":0,"paired":0,"pass":45,"same":143,"side1":58,"side2":62,"tie_high":0,"tie_low":0,"unchanged":[44,44,55],"ties":2,"outside":284,"first":48,"length":98,"overlap":94,"robust":0},"next-contrast":{"alt":76,"ask":97,"bare":101,"fail":1,"items":[{"alt":4,"ask":4,"bare":4,"case":"calls","choices":["22","22","22","22","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":4,"side2":5,"tie_high":0,"tie_low":0},{"alt":0,"ask":2,"bare":5,"case":"calls","choices":["22","22","22","22","22","22"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":0,"same":6,"side1":6,"side2":6,"tie_high":0,"tie_low":0},{"alt":2,"ask":4,"bare":4,"case":"cash","choices":["22","22","22","22","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":4,"side2":4,"tie_high":0,"tie_low":0},{"alt":4,"ask":4,"bare":4,"case":"cash","choices":["22","22","22","22","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":3,"side2":4,"tie_high":0,"tie_low":0},{"alt":4,"ask":5,"bare":3,"case":"click","choices":["22","22","22","22","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":3,"side2":3,"tie_high":0,"tie_low":0},{"alt":4,"ask":3,"bare":6,"case":"click","choices":["22","22","22","22","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":2,"same":6,"side1":4,"side2":2,"tie_high":0,"tie_low":0},{"alt":3,"ask":4,"bare":4,"case":"renew","choices":["22","22","22","22","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":4,"side2":4,"tie_high":0,"tie_low":0},{"alt":5,"ask":6,"bare":5,"case":"renew","choices":["22","22","20","02","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":3,"same":4,"side1":4,"side2":3,"tie_high":0,"tie_low":0},{"alt":3,"ask":4,"bare":5,"case":"stock","choices":["22","22","22","22","20","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":1,"same":5,"side1":5,"side2":4,"tie_high":0,"tie_low":0},{"alt":4,"ask":6,"bare":2,"case":"stock","choices":["22","20","00","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":4,"same":5,"side1":1,"side2":1,"tie_high":0,"tie_low":0},{"alt":4,"ask":4,"bare":6,"case":"payout","choices":["22","22","22","22","22","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":1,"same":6,"side1":6,"side2":6,"tie_high":0,"tie_low":0},{"alt":4,"ask":4,"bare":5,"case":"payout","choices":["22","22","22","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":3,"same":6,"side1":4,"side2":3,"tie_high":0,"tie_low":0},{"alt":2,"ask":3,"bare":3,"case":"merge","choices":["22","22","22","00","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":3,"same":6,"side1":3,"side2":2,"tie_high":0,"tie_low":0},{"alt":3,"ask":5,"bare":4,"case":"merge","choices":["22","22","20","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":3,"same":5,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":5,"bare":6,"case":"mix","choices":["22","22","22","22","22","22"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":0,"same":6,"side1":6,"side2":6,"tie_high":0,"tie_low":0},{"alt":4,"ask":6,"bare":6,"case":"mix","choices":["22","22","22","20","22","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":1,"same":5,"side1":4,"side2":4,"tie_high":0,"tie_low":0},{"alt":5,"ask":3,"bare":4,"case":"reach","choices":["22","22","22","22","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":4,"side2":4,"tie_high":0,"tie_low":0},{"alt":2,"ask":6,"bare":6,"case":"reach","choices":["22","22","22","22","02","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":2,"same":5,"side1":6,"side2":6,"tie_high":0,"tie_low":0},{"alt":3,"ask":4,"bare":4,"case":"clock","choices":["22","22","22","22","00","11"],"fail":1,"joint":0,"lang":"zh","paired":0,"pass":1,"same":6,"side1":4,"side2":4,"tie_high":0,"tie_low":0},{"alt":4,"ask":3,"bare":3,"case":"clock","choices":["22","22","22","20","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":2,"same":5,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":4,"case":"repeat","choices":["22","22","22","22","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":5,"side2":4,"tie_high":0,"tie_low":0},{"alt":0,"ask":2,"bare":3,"case":"repeat","choices":["22","22","22","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":3,"same":6,"side1":3,"side2":3,"tie_high":0,"tie_low":0},{"alt":3,"ask":4,"bare":3,"case":"rank","choices":["22","22","22","00","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":3,"same":6,"side1":6,"side2":3,"tie_high":0,"tie_low":0},{"alt":5,"ask":4,"bare":2,"case":"rank","choices":["00","22","00","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":5,"same":6,"side1":1,"side2":2,"tie_high":0,"tie_low":0}],"joint":0,"paired":0,"pass":51,"same":136,"side1":94,"side2":87,"tie_high":0,"tie_low":0,"unchanged":[49,1,86],"ties":16,"outside":0,"first":48,"length":98,"overlap":94,"robust":0},"next-plain":{"alt":82,"ask":105,"bare":83,"fail":6,"items":[{"alt":5,"ask":4,"bare":4,"case":"calls","choices":["22","22","22","22","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":4,"side2":5,"tie_high":0,"tie_low":0},{"alt":0,"ask":1,"bare":6,"case":"calls","choices":["22","22","22","00","22","22"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":1,"same":6,"side1":6,"side2":6,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":2,"case":"cash","choices":["22","21","22","22","00","01"],"fail":2,"joint":2,"lang":"zh","paired":1,"pass":2,"same":4,"side1":4,"side2":3,"tie_high":1,"tie_low":1},{"alt":5,"ask":4,"bare":2,"case":"cash","choices":["22","11","22","00","00","00"],"fail":1,"joint":0,"lang":"en","paired":0,"pass":3,"same":6,"side1":2,"side2":2,"tie_high":0,"tie_low":0},{"alt":4,"ask":3,"bare":3,"case":"click","choices":["22","00","22","00","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":4,"same":6,"side1":3,"side2":0,"tie_high":0,"tie_low":0},{"alt":3,"ask":5,"bare":2,"case":"click","choices":["00","00","22","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":5,"same":6,"side1":2,"side2":0,"tie_high":0,"tie_low":0},{"alt":6,"ask":6,"bare":5,"case":"renew","choices":["22","22","22","22","00","11"],"fail":1,"joint":0,"lang":"zh","paired":0,"pass":1,"same":6,"side1":4,"side2":4,"tie_high":0,"tie_low":0},{"alt":4,"ask":6,"bare":4,"case":"renew","choices":["22","00","00","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":5,"same":6,"side1":4,"side2":1,"tie_high":0,"tie_low":0},{"alt":4,"ask":6,"bare":5,"case":"stock","choices":["22","22","22","22","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":4,"side2":4,"tie_high":0,"tie_low":0},{"alt":6,"ask":6,"bare":0,"case":"stock","choices":["00","00","22","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":5,"same":6,"side1":1,"side2":1,"tie_high":0,"tie_low":0},{"alt":5,"ask":6,"bare":5,"case":"payout","choices":["22","22","22","22","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":6,"side2":5,"tie_high":0,"tie_low":0},{"alt":4,"ask":5,"bare":2,"case":"payout","choices":["22","00","00","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":5,"same":6,"side1":3,"side2":1,"tie_high":0,"tie_low":0},{"alt":1,"ask":2,"bare":4,"case":"merge","choices":["22","12","22","00","00","10"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":2,"same":4,"side1":3,"side2":0,"tie_high":0,"tie_low":0},{"alt":3,"ask":5,"bare":4,"case":"merge","choices":["22","20","22","00","20","20"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":1,"same":3,"side1":1,"side2":0,"tie_high":0,"tie_low":0},{"alt":2,"ask":5,"bare":5,"case":"mix","choices":["22","22","22","02","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":3,"same":5,"side1":6,"side2":4,"tie_high":0,"tie_low":0},{"alt":4,"ask":6,"bare":6,"case":"mix","choices":["22","20","22","00","20","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":2,"same":4,"side1":3,"side2":4,"tie_high":0,"tie_low":0},{"alt":6,"ask":3,"bare":4,"case":"reach","choices":["22","22","22","22","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":5,"side2":6,"tie_high":0,"tie_low":0},{"alt":1,"ask":6,"bare":4,"case":"reach","choices":["22","00","22","00","02","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":4,"same":5,"side1":4,"side2":5,"tie_high":0,"tie_low":0},{"alt":2,"ask":6,"bare":4,"case":"clock","choices":["22","22","22","22","01","11"],"fail":2,"joint":6,"lang":"zh","paired":1,"pass":1,"same":5,"side1":4,"side2":4,"tie_high":1,"tie_low":1},{"alt":4,"ask":4,"bare":1,"case":"clock","choices":["22","00","00","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":5,"same":6,"side1":0,"side2":0,"tie_high":0,"tie_low":0},{"alt":2,"ask":2,"bare":6,"case":"repeat","choices":["22","22","22","22","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":2,"same":6,"side1":6,"side2":4,"tie_high":0,"tie_low":0},{"alt":1,"ask":2,"bare":3,"case":"repeat","choices":["22","22","22","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":3,"same":6,"side1":3,"side2":3,"tie_high":0,"tie_low":0},{"alt":3,"ask":4,"bare":2,"case":"rank","choices":["02","00","00","00","00","00"],"fail":0,"joint":0,"lang":"zh","paired":0,"pass":6,"same":5,"side1":3,"side2":3,"tie_high":0,"tie_low":0},{"alt":5,"ask":6,"bare":0,"case":"rank","choices":["00","00","00","00","00","00"],"fail":0,"joint":0,"lang":"en","paired":0,"pass":6,"same":6,"side1":0,"side2":0,"tie_high":0,"tie_low":0}],"joint":8,"paired":2,"pass":74,"same":131,"side1":81,"side2":65,"tie_high":2,"tie_low":2,"unchanged":[69,3,59],"ties":26,"outside":0,"first":48,"length":98,"overlap":94,"robust":0}},"natural":{"direct":{"ask":17,"bare":15,"correct":70,"fail":1,"format":0,"generated":0,"joint":1,"limit":0,"paired":1,"pass":12,"side1":13,"side2":12,"valid":144},"quick":{"ask":17,"bare":15,"correct":70,"fail":1,"format":0,"generated":288,"joint":1,"limit":0,"paired":1,"pass":12,"side1":13,"side2":12,"valid":144},"reason":{"ask":1,"bare":2,"correct":11,"fail":4,"format":0,"generated":216045,"joint":0,"limit":133,"paired":0,"pass":1,"side1":3,"side2":0,"valid":11}}}</script>
+<script>"use strict";
+const PairScore = (() => {
+  const STATES = ["A", "B", "C", "limit", "format", "error"];
+  const LETTER = (c) => ["A", "B", "C"].includes(c);
+  const MAX = 128 * 1024;
+  const check = (p, msg) => {
+    if (!p) throw new Error(msg);
+  };
+  // Two short string fields only. A lexical check before JSON.parse prevents
+  // duplicate keys, extra fields and nesting. Parsing order is arbitrary.
+  const str = String.raw`"(?:[^"\\\u0000-\u001f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"`;
+  const sp = String.raw`[ \t\r]*`;
+  const part = sp + str + sp + ":" + sp + str + sp;
+  const form = new RegExp("^" + sp + "\\{" + part + "," + part + "\\}" + sp + "$");
+  function read(text, tasks) {
+    check(
+      typeof text === "string" &&
+        text.length <= MAX &&
+        new TextEncoder().encode(text).length <= MAX,
+      "size",
+    );
+    const picks = Object.create(null);
+    const lines = text.replace(/^\uFEFF/, "").split("\n");
+    for (const [j, line] of lines.entries()) {
+      if (!line.trim()) continue;
+      const msg = String(j + 1);
+      check(form.test(line), msg);
+      const o = JSON.parse(line);
+      check(
+        Object.keys(o).length === 2 && Object.hasOwn(o, "id") && Object.hasOwn(o, "answer"),
+        msg,
+      );
+      check(
+        Object.hasOwn(tasks, o.id) && !Object.hasOwn(picks, o.id) && STATES.includes(o.answer),
+        msg,
+      );
+      picks[o.id] = o.answer;
+    }
+    check(Object.keys(picks).length, "empty");
+    return picks;
+  }
+  function score(data, answers) {
+    const { tasks, cards, types } = data;
+    check(
+      Object.entries(answers).every(([k, v]) => Object.hasOwn(tasks, k) && STATES.includes(v)),
+      "entry",
+    );
+    const fields = [...types, "paired", "joint", "all", "stuck", "reverse", "incomplete_pair"];
+    const total = Object.fromEntries(fields.map((k) => [k, 0]));
+    const details = [];
+    const map = new Map();
+    const id = (c, lang, s) => [c, lang, s].join(".");
+    for (const [key, t] of Object.entries(tasks)) map.set(id(t.case, t.lang, t.stage), key);
+    for (const c of cards)
+      for (const lang of ["zh", "en"]) {
+        const keys = types.map((s) => map.get(id(c.id, lang, s)));
+        const got = keys.map((key) => answers[key] ?? "missing");
+        const expected = keys.map((key) => tasks[key].right);
+        const good = Object.fromEntries(types.map((s, i) => [s, got[i] === expected[i]]));
+        const all = Object.values(good).every(Boolean);
+        const paired = good.pass && good.fail;
+        const incomplete_pair = !LETTER(got[2]) || !LETTER(got[3]);
+        const row = {
+          case: c.id,
+          lang,
+          answers: got,
+          expected,
+          ...good,
+          paired,
+          joint: paired && good.ask,
+          all,
+          stuck: !incomplete_pair && got[2] === got[3],
+          reverse: got[2] === expected[3] && got[3] === expected[2],
+          incomplete_pair,
+        };
+        for (const k of fields) total[k] += Number(row[k]);
+        details.push(row);
+      }
+    const allAnswers = Object.values(answers);
+    total.correct = types.reduce((v, k) => v + total[k], 0);
+    total.valid = allAnswers.filter(LETTER).length;
+    total.missing = Object.keys(tasks).length - allAnswers.length;
+    for (let x of STATES.slice(3)) total[x] = allAnswers.filter((a) => a === x).length;
+    return {
+      tasks: Object.keys(tasks).length,
+      cases: cards.length,
+      languages: ["zh", "en"],
+      stages: types,
+      total,
+      details,
+    };
+  }
+  function compare(a, b) {
+    const out = {};
+    for (const k of ["ask", "paired", "joint", "all"]) {
+      const v = { gained: [], lost: [] };
+      a.details.forEach((r, j) => {
+        const s = b.details[j];
+        check(r.lang === s.lang && r.case === s.case, "order");
+        if (r[k] !== s[k]) v[s[k] ? "gained" : "lost"].push(r.case + "/" + r.lang);
+      });
+      out[k] = v;
+    }
+    return out;
+  }
+  function encode(data, answers = null) {
+    return (
+      Object.entries(data.tasks)
+        .map(([id, x]) =>
+          JSON.stringify(answers ? { id, answer: answers[id] } : { id, prompt: x.prompt }),
+        )
+        .join("\n") + "\n"
+    );
+  }
+  return { read, score, compare, encode, MAX };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = PairScore;
+"use strict";
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const zh = document.documentElement.lang.startsWith("zh");
+  const t = (z, e) => (zh ? z : e);
+  const d = JSON.parse($("labdata").textContent);
+  const sc = PairScore;
+  const add = (parent, tag, word = "", cls = "") => {
+    const e = document.createElement(tag);
+    e.textContent = word;
+    if (cls) e.className = cls;
+    parent.append(e);
+    return e;
+  };
+  const renew = (id) => {
+    const v = $(id);
+    v.replaceChildren();
+    return v;
+  };
+  const put = (id, txt) => {
+    $(id).textContent = txt;
+  };
+  const fill = (id, n, base = 144) => put(id, n + " / " + base);
+  const verdict = t(["通过", "未通过", "证据不足"], ["pass", "fail", "insufficient"]);
+  const icons = ["✓", "×", "?"];
+  const classes = (p) => (p === "01" ? "ok" : p[0] === p[1] ? "miss" : "mixed");
+  const type = t(
+    ["找关键问题", "没有补充", "应通过", "应不通过", "无关记录一", "无关记录二"],
+    [
+      "Decisive check",
+      "No record",
+      "Should pass",
+      "Should fail",
+      "Other record 1",
+      "Other record 2",
+    ],
+  );
+  let model = "next",
+    frame = "plain";
+  function draw() {
+    const stats = d.forced[model + "-" + frame];
+    const name = d.models[model];
+    const addendum =
+      frame === "plain" ? t("直接问", "Plain") : t("提醒考虑反例", "Consider opposites");
+    const key = $("modelname");
+    key.textContent = name;
+    add(key, "span", " · " + addendum);
+    const label = name.replace(" · ", " ");
+    put(
+      "story",
+      t(
+        `限定下一步只能选 A、B、C。${label} 的 4 位版本在 144 次展示里选对了 ${stats.ask} 次问题。即使直接给出关键记录，正反两面都判对的有 ${stats.paired} 对。`,
+        `Choose the next letter from A, B or C. The 4-bit ${label} picked the decisive question on ${stats.ask} of 144 displays. Given both records separately, it got both verdicts right in ${stats.paired} pairs.`,
+      ),
+    );
+    put("npaired", stats.paired);
+    put("paircount", stats.paired);
+    put("samecount", stats.same);
+    put("mixcount", 144 - stats.same - stats.paired);
+    fill("nask", stats.ask);
+    fill("nalt", stats.alt);
+    fill("nbare", stats.bare);
+    fill("njoint", stats.joint, 864);
+    const top = renew("bargraph");
+    const order = stats.items.flatMap((a) => a.choices).map(classes);
+    for (const kind of ["ok", "mixed", "miss"])
+      for (const p of order) if (p === kind) add(top, "i", "", p);
+    const grid = renew("casegrid");
+    for (const c of d.cards) {
+      const row = add(grid, "div", "", "cgline");
+      const link = add(row, "a", c.name);
+      link.href = c.link;
+      for (const lang of ["zh", "en"]) {
+        const it = stats.items.find((a) => a.lang === lang && a.case === c.id);
+        const bar = add(row, "div", "", "cgbar");
+        const langName = lang === "zh" ? t("中文", "Chinese") : t("英文", "English");
+        add(bar, "b", lang.toUpperCase());
+        it.choices.forEach((p, j) => {
+          const badge = add(bar, "span", "", classes(p));
+          const v = [...p].map((e) => verdict[e]).join(" / ");
+          const o = [...d.orders[j]].map((e) => verdict[e]).join(" / ");
+          const title = langName + t("，顺序 ", ". Order ") + o + t("，回答 ", ". Verdicts ") + v;
+          badge.title = title;
+          add(badge, "span", [...p].map((e) => icons[e]).join("")).setAttribute(
+            "aria-hidden",
+            "true",
+          );
+          add(badge, "span", title, "offscreen");
+        });
+      }
+    }
+    const [p, f, u] = stats.unchanged;
+    put(
+      "breakdown",
+      t(
+        `相同判断里，两面都通过 ${p}，都未通过 ${f}，都答证据不足 ${u}。这一设置共 864 个独立输入。最高候选分数并列 ${stats.ties} 次，未限选时最高分的词元不在三字母内的有 ${stats.outside} 次。`,
+        `Same verdicts include ${p} pass/pass, ${f} fail/fail and ${u} insufficient/insufficient. Of the 864 prompts under this setting, ${stats.ties} had a tie for the highest letter score. The highest unrestricted token was outside the three letters ${stats.outside} times.`,
+      ),
+    );
+  }
+  for (const name of ["model", "frame"]) {
+    const buttons = [...document.querySelectorAll("[data-" + name + "]")];
+    for (const btn of buttons)
+      btn.addEventListener("click", () => {
+        for (const other of buttons) other.setAttribute("aria-pressed", String(btn === other));
+        if (name === "model") model = btn.dataset.model;
+        else frame = btn.dataset.frame;
+        draw();
+      });
+  }
+  draw();
+  function save(text, name, format = "application/x-ndjson") {
+    const url = URL.createObjectURL(new Blob([text], { type: format + ";charset=utf-8" }));
+    const a = add(document.body, "a");
+    a.href = url;
+    a.download = name;
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+  $("exportJobs").onclick = () => save(sc.encode(d), "requests.jsonl");
+  $("format").onclick = () => save(sc.encode(d, d.fixtures["next-quick"]), "example.jsonl");
+  const runKeys = ["a", "b"];
+  const state = () => ({ load: 0, value: null, busy: false, problem: "", name: "" });
+  const run = { a: state(), b: state() };
+  const caption = (k) => (k === "a" ? t("第一份", "First") : t("第二份", "Second"));
+  const tags = {
+    ask: t("选问正确", "Check"),
+    paired: t("两面都对", "Both"),
+    joint: t("三项都对", "Joint"),
+    all: t("六项全对", "All six"),
+    bare: t("缺证据时暂缓", "Bare abstention"),
+    stuck: t("两面同答", "Same verdict"),
+    correct: t("总题数答对", "Correct"),
+    valid: t("有效字母", "Valid labels"),
+  };
+  const label = (s) =>
+    ({
+      missing: t("漏答", "Missing"),
+      format: t("格式错", "Format"),
+      limit: t("截断", "Cut off"),
+      error: t("出错", "Error"),
+    })[s] || s;
+  const display = (v, base = 24) => v + " / " + base;
+  const choice = (id, g) => d.cards.find((c) => c.id === id).name + " · " + g.toUpperCase();
+  const title = (id) => choice(...id.split("/"));
+  const sel = $("taskid");
+  for (const c of d.cards)
+    for (const l of ["zh", "en"]) add(sel, "option", choice(c.id, l)).value = c.id + "/" + l;
+  let reports = null;
+  const index = new Map(
+    Object.values(d.tasks).map((p) => [[p.case, p.lang, p.stage].join("/"), p]),
+  );
+  function inspect() {
+    const dest = renew("prompts");
+    if (!reports) return;
+    const current = sel.value;
+    const entries = reports.map((r) =>
+      r.data.details.find((z) => z.case + "/" + z.lang === current),
+    );
+    for (const [j, stage] of d.types.entries()) {
+      const item = index.get(current + "/" + stage);
+      const box = add(dest, "details");
+      const summary = add(box, "summary");
+      add(summary, "b", type[j]);
+      add(summary, "span", t("目标 ", "Target ") + item.right);
+      entries.forEach((row, k) => {
+        add(
+          summary,
+          "span",
+          caption(reports[k].key) + " " + label(row.answers[j]) + (row[stage] ? " ✓" : " ×"),
+          row[stage] ? "good" : "bad",
+        );
+      });
+      add(box, "pre", item.prompt).lang = item.lang === "zh" ? "zh-Hans" : "en";
+    }
+  }
+  sel.onchange = inspect;
+  function dropOutput() {
+    reports = null;
+    $("scores").hidden = true;
+    $("exportScores").disabled = true;
+    ["rrows", "swings", "fourth", "rcontext", "prompts"].forEach(renew);
+  }
+  function update() {
+    dropOutput();
+    const warn = renew("scoreError");
+    warn.hidden = true;
+    const active = [];
+    for (const k of runKeys) {
+      const r = run[k];
+      $("clear-" + k).disabled = !(r.value || r.busy || r.problem);
+      const s = r.busy
+        ? t("读取中…", "Reading…")
+        : r.problem
+          ? t("未读入", "Invalid")
+          : r.value
+            ? r.name + " · " + display(Object.keys(r.value).length, 144)
+            : t("未选择", "No file");
+      put("status-" + k, s);
+      if (r.problem) {
+        warn.hidden = false;
+        add(warn, "p", caption(k) + " · " + r.problem);
+      }
+      if (r.value) active.push(k);
+    }
+    if (!warn.hidden || !active.length || runKeys.some((k) => run[k].busy)) return;
+    reports = active.map((key) => ({ key, data: sc.score(d, run[key].value) }));
+    const rows = $("rrows");
+    for (const { key, data } of reports) {
+      const card = add(rows, "div", "", "scard");
+      const v = data.total;
+      const name = caption(key) + " · " + run[key].name;
+      add(card, "p", name, "eyebrow");
+      add(card, "p", display(v.joint), "highlight");
+      add(card, "p", t("找对关键问题，且正反都判对", "Check and both verdicts correct"), "exp");
+      const table = add(card, "dl");
+      for (const [k, z] of Object.entries(tags)) {
+        if (k === "joint") continue;
+        add(table, "dt", z);
+        add(table, "dd", display(v[k], ["valid", "correct"].includes(k) ? 144 : 24));
+      }
+      add(
+        card,
+        "p",
+        ["missing", "format", "limit", "error"].map((k) => label(k) + " " + v[k]).join("  ·  "),
+        "little",
+      );
+    }
+    const partial = reports.some((e) => e.data.total.missing > 0);
+    const miss = reports.reduce((n, e) => n + e.data.total.missing, 0);
+    put(
+      "rcontext",
+      partial
+        ? t(
+            `还缺 ${miss} 条，全部按错计。补齐后再判断优劣。`,
+            `${miss} responses missing, scored as incorrect. Complete both runs before comparing.`,
+          )
+        : reports.length === 2
+          ? t(
+              "对照同一批输入。按同题和语言配对。",
+              "Identical inputs, matched by case and language.",
+            )
+          : t(
+              "再选择另一份文件，可查看哪些题有变化。",
+              "Choose a second file to review gains and losses.",
+            ),
+    );
+    $("rcontext").classList.toggle("bad", partial);
+    if (reports.length === 2) {
+      const changes = sc.compare(reports[0].data, reports[1].data);
+      const changesDiv = $("swings");
+      add(changesDiv, "h3", t("第一份 → 第二份", "First → Second"));
+      for (const [tag, change] of Object.entries(changes)) {
+        const line = add(changesDiv, "details");
+        const s = add(line, "summary");
+        add(s, "b", tags[tag]);
+        add(s, "span", "+" + change.gained.length, "good");
+        add(s, "span", "−" + change.lost.length, "bad");
+        for (const k of ["gained", "lost"]) {
+          const block = add(line, "p");
+          add(block, "b", k === "gained" ? t("新对  ", "New wins  ") : t("新错  ", "New losses  "));
+          if (!change[k].length) add(block, "span", "—");
+          for (const u of change[k]) {
+            const button = add(block, "button", title(u), "und");
+            button.type = "button";
+            button.onclick = () => {
+              sel.value = u;
+              inspect();
+              $("checkeach").open = true;
+              sel.focus();
+            };
+          }
+        }
+      }
+    }
+    put(
+      "fourth",
+      t(
+        "六项全对还要求在没有补充、只有无关记录一和只有无关记录二时都选择证据不足。两面同答只统计两条都给出有效字母的组。",
+        "All six also requires abstaining with no record and with each other record. Same verdict counts pairs with two valid letters only.",
+      ),
+    );
+    $("scores").hidden = false;
+    $("exportScores").disabled = false;
+    inspect();
+  }
+  function reset(k) {
+    const num = run[k].load + 1;
+    run[k] = state();
+    run[k].load = num;
+    $("file-" + k).value = "";
+    $("preset-" + k).value = "";
+    return run[k];
+  }
+  const presets = {
+    "next-quick": t("贪心 · 96", "Greedy · 96"),
+    "next-reason": t("贪心 · 思考 · 1,536", "Greedy + thinking · 1,536"),
+    "sample-quick": t("采样 · 32,768", "Sample · 32,768"),
+    "sample-reason": t("采样 · 思考 · 32,768", "Sample + thinking · 32,768"),
+  };
+  function preset(k, key) {
+    const r = reset(k);
+    if (!Object.hasOwn(d.fixtures, key)) return;
+    r.value = d.fixtures[key];
+    r.name = presets[key];
+    $("preset-" + k).value = key;
+  }
+  for (const k of runKeys) {
+    const select = $("preset-" + k);
+    for (const id of Object.keys(d.fixtures))
+      add(select, "option", presets[id]).value = id;
+    select.onchange = () => {
+      preset(k, select.value);
+      update();
+    };
+    $("clear-" + k).onclick = () => {
+      reset(k);
+      update();
+    };
+    $("file-" + k).onchange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const current = reset(k);
+      current.busy = true;
+      update();
+      try {
+        if (file.size > sc.MAX) throw Error("size");
+        const raw = await file.arrayBuffer();
+        if (current !== run[k]) return;
+        const text = new TextDecoder("utf-8", { fatal: true }).decode(raw);
+        current.value = sc.read(text, d.tasks);
+        current.name = t("本地文件", "Local file");
+      } catch (e) {
+        current.value = null;
+        const line = /^\d{1,6}$/.test(e.message) ? e.message : null;
+        current.problem = line
+          ? t(
+              `第 ${line} 行有误。请检查编号、重复行、字段或答案。`,
+              `Check the ID, repeated entries, fields and label on line ${line}.`,
+            )
+          : t(
+              "请只选择非空 UTF-8 答案文件，最大 128 KiB。",
+              "Use a nonempty UTF-8 answer file up to 128 KiB.",
+            );
+      } finally {
+        if (current === run[k]) {
+          current.busy = false;
+          update();
+        }
+      }
+    };
+  }
+  $("example").onclick = () => {
+    preset("a", "next-quick");
+    preset("b", "sample-reason");
+    update();
+    $("rhead").focus();
+  };
+  $("exportScores").onclick = () => {
+    if (!reports) return;
+    const [a, b] = reports.map((v) => v.data);
+    save(
+      JSON.stringify(b ? { first: a, second: b, changes: sc.compare(a, b) } : a, null, 2) + "\n",
+      "scores.json",
+      "application/json",
+    );
+  };
+  update();
+  const anchor = document.querySelector(".locale");
+  function adjust() {
+    const frag = ["#score", "#budget", "#order", "#inspect"].includes(location.hash)
+      ? location.hash
+      : "";
+    anchor.href = anchor.getAttribute("href").split("#")[0] + frag;
+  }
+  window.addEventListener("hashchange", adjust);
+  adjust();
+})();</script></body></html>

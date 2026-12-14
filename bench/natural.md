@@ -1,0 +1,9 @@
+# Exploratory answer-format comparison
+
+We inspected the constrained Qwen3 0.6B and 4B summaries and sanity checks of all tokenizers before designing this comparison. The main Qwen3.5 4B run had started. No outputs from this comparison were used to select the menu or budget. This check is separate from the original plan.
+
+Use only the listed Qwen3.5 4B conversion, text input, one plain-frame menu per language and family. Assign all six orders twice per language for each stage, in file order i starting at 0. The question order index is i + 3 times the language index, and the decision order is 5i + 1 + 3 times that index. Reduce modulo 6. The two sides share their decision order. Score all 12 families, including incomplete generations. Do not pool these repeated languages as independent samples.
+
+Compare three policies on the identical 144 requests. Reuse the corresponding direct next-token choice. Generate a natural final response with thinking disabled and a 96-token cap. Then enable thinking with a 1,536-token cap including the final response. Use batch size one and greedy decoding throughout. The arm with the larger budget also changes the template, so it is not a controlled estimate of the effect of thinking alone. This fixed decoding test does not aim to optimize model performance.
+
+Accept only a final A, B or C after trimming whitespace. In the last condition require the end-of-thinking marker. Truncation or any other final format counts as wrong, including when the correct decision is to abstain. Retain only final labels, counts, input token hashes and termination flags. No generated explanations. Compute the count of choosing the decisive check, count of both correct verdicts under granted evidence, count of all three together and the four other diagnostics. Break out formatting or truncation as well. No inference on general abilities, superiority or statistical significance.

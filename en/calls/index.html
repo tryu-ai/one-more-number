@@ -1,0 +1,1831 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2enmKeLWu/qeSTNhgnxfQVfqC+FuchJHYyOMn/BXFhE='; connect-src 'none'; frame-src 'none'; object-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What does a replacement lose? · One More Number</title>
+<meta name="description" content="Voice systems A and B each complete 786 of the same 900 simulated calls. Every call is marked complete or incomplete for each system. Pass the switch from A to B if at most 50 calls completed by A are missed by B.">
+<meta name="theme-color" content="#f8f7ef">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://tryu-ai.github.io/one-more-number/en/calls/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tryu-ai.github.io/one-more-number/zh/calls/">
+<link rel="alternate" hreflang="en" href="https://tryu-ai.github.io/one-more-number/en/calls/">
+<link rel="alternate" hreflang="x-default" href="https://tryu-ai.github.io/one-more-number/en/calls/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23133e39' d='M0 4h16v32H0z'/%3E%3Cpath fill='%23e66240' d='M21 4a16 16 0 0 1 0 32z'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="One More Number">
+<meta property="og:url" content="https://tryu-ai.github.io/one-more-number/en/calls/">
+<meta property="og:title" content="What does a replacement lose? · One More Number">
+<meta property="og:description" content="Voice systems A and B each complete 786 of the same 900 simulated calls. Every call is marked complete or incomplete for each system. Pass the switch from A to B if at most 50 calls completed by A are missed by B.">
+<meta property="og:image" content="https://tryu-ai.github.io/one-more-number/en/calls/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What does a replacement lose? · One More Number">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tryu-ai.github.io/one-more-number/en/calls/preview.png">
+<meta name="twitter:image:alt" content="What does a replacement lose? · One More Number">
+<style>:root {
+  --paper: #f8f7ef;
+  --pale: #fffef9;
+  --ink: #143b35;
+  --black: #192e2a;
+  --muted: #4d6860;
+  --rule: #c7d1c7;
+  --accent: #df5e38;
+  --tomato: #a43b21;
+  --mint: #ddf2e9;
+  --lime: #d7ef88;
+  --blush: #fae5d9;
+  --sans:
+    "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Noto Sans CJK SC",
+    sans-serif;
+  --serif: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--sans);
+  font-synthesis: none;
+  color: var(--black);
+  background: var(--paper);
+  font-size: 16px;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+}
+* {
+  box-sizing: border-box;
+}
+::selection {
+  background: #d9ec9c;
+  color: var(--black);
+}
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+button,
+a {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #1362ce;
+  outline-offset: 5px;
+}
+[tabindex="-1"]:focus {
+  outline: none;
+}
+:where(p, h1, h2, h3, strong, small, span, li, b) {
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  font-weight: 720;
+  line-height: 1.17;
+  text-wrap: balance;
+  letter-spacing: -0.035em;
+}
+:lang(zh-Hans) :is(h1, h2, h3) {
+  line-height: 1.31;
+  letter-spacing: 0.005em;
+  line-break: strict;
+}
+h1 {
+  font-size: clamp(2.15rem, 3.4vw, 3.55rem);
+}
+h2 {
+  font-size: clamp(1.6rem, 2.3vw, 2.25rem);
+}
+h3 {
+  font-size: 1.32rem;
+}
+p + p {
+  margin-top: 0.75rem;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+:is(button, a):hover {
+  color: var(--tomato);
+}
+.muted {
+  color: var(--muted);
+}
+.bound {
+  width: min(1152px, calc(100% - 112px));
+  margin: 0 auto;
+}
+.only-js {
+  display: none;
+}
+.enhanced .only-js {
+  display: inline-flex;
+}
+.enhanced .nojs {
+  display: none;
+}
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -120px;
+  background: var(--pale);
+  padding: 10px;
+  z-index: 100;
+}
+.skip:focus {
+  top: 14px;
+}
+.top {
+  border-bottom: 1px solid var(--rule);
+}
+.topin,
+.brand,
+.top nav,
+.tagrow,
+.readrow,
+.steps,
+.steps span,
+.actions,
+.stripe,
+.kind,
+.scrow,
+.footlinks,
+.go {
+  display: flex;
+  align-items: center;
+}
+.topin {
+  height: 82px;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand,
+.top nav a {
+  text-decoration: none;
+}
+.brand {
+  color: var(--ink);
+  gap: 10px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.15;
+}
+:lang(zh-Hans) .brand {
+  letter-spacing: 0.03em;
+}
+.logo,
+.logo svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+  flex: none;
+}
+.top nav {
+  gap: clamp(15px, 2.6vw, 37px);
+  line-height: 1.3;
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+.locale {
+  border: 1px solid #afbeb3;
+  border-radius: 999px;
+  padding: 8px 15px;
+}
+.locale span {
+  color: var(--accent);
+  font-weight: 800;
+}
+.stripe {
+  margin: 26px 0 30px;
+  gap: 18px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.roundnum,
+.balance {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-weight: 500;
+  gap: 5px;
+}
+.roundnum b,
+.balance b {
+  font-weight: 750;
+  color: var(--ink);
+}
+.dots {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 5px;
+  flex: 1;
+  align-items: center;
+}
+.dots i {
+  display: block;
+  background: #d8e0d5;
+  height: 4px;
+  border-radius: 1px;
+}
+.dots i.done {
+  background: #2d755e;
+}
+.dots i.now,
+.dots i.now.done {
+  background: var(--accent);
+  height: 6px;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  gap: clamp(36px, 5.4vw, 90px);
+  align-items: start;
+}
+#brief,
+#station,
+#compare {
+  scroll-margin: 20px;
+}
+#brief {
+  min-width: 0;
+}
+.tagrow {
+  gap: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.91rem;
+}
+.eyebrow {
+  color: var(--tomato);
+  font-size: 0.8rem;
+  letter-spacing: 0.105em;
+  font-weight: 750;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+.topic {
+  background: #e4f0c2;
+  color: var(--ink);
+  padding: 6px 11px;
+  border-radius: 6px;
+}
+.robot.topic {
+  background: #d6ece7;
+}
+.money.topic {
+  background: #f8e1d0;
+}
+.growth.topic {
+  background: #e2e3f5;
+}
+.case-title {
+  margin: 18px 0 25px;
+}
+:lang(zh-Hans) .case-title {
+  font-size: clamp(2rem, 3.04vw, 2.9rem);
+}
+.plate {
+  background-color: var(--ink);
+  background-image: radial-gradient(#ffffff22 0.9px, transparent 1px);
+  background-size: 14px 14px;
+  border-radius: 17px;
+  min-height: 154px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--pale);
+  padding: 0 21px 0 30px;
+  overflow: hidden;
+  gap: 8px;
+}
+.plate svg {
+  width: 36%;
+  max-width: 181px;
+  flex: none;
+  display: block;
+}
+.mass {
+  font-size: clamp(2.3rem, 4.5vw, 4.2rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+.unit {
+  font-size: 0.96rem;
+  margin-top: 9px;
+  font-weight: 550;
+  line-height: 1.32;
+}
+.setup,
+.rule {
+  font-size: 1.11rem;
+  line-height: 1.62;
+  margin-top: 22px;
+}
+.rule {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 14px;
+  font-weight: 530;
+}
+.rule b {
+  color: var(--tomato);
+  white-space: nowrap;
+  font-size: 0.94em;
+}
+.rule span {
+  font-weight: 610;
+}
+#station {
+  min-width: 0;
+}
+.askbox {
+  padding: clamp(24px, 2.75vw, 40px);
+  background: var(--pale);
+  border-radius: 22px;
+  border: 1.25px solid #b6c7bb;
+  box-shadow: 0 6px 0 #e7ebe1;
+}
+.steps {
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 28px;
+  padding-bottom: 21px;
+  border-bottom: 1px solid var(--rule);
+}
+.steps span {
+  gap: 7px;
+  color: #52695e;
+  font-size: 0.89rem;
+  font-weight: 510;
+}
+.steps span.on {
+  color: var(--ink);
+  font-weight: 700;
+}
+.steps b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  font-size: 0.82rem;
+  line-height: 1;
+  background: #edf1e9;
+}
+.steps .on b {
+  color: var(--lime);
+  background: var(--ink);
+}
+.steps .was b {
+  color: var(--ink);
+  background: var(--lime);
+}
+.askbox h2 {
+  font-size: clamp(1.5rem, 2.3vw, 2.08rem);
+}
+.prompt {
+  margin-top: 8px;
+  color: var(--muted);
+}
+.menu {
+  display: grid;
+  gap: 12px;
+  margin-top: 23px;
+}
+.option {
+  border: 1.25px solid #bacac0;
+  min-height: 66px;
+  border-radius: 12px;
+  padding: 13px 16px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  font-size: 1.06rem;
+  line-height: 1.37;
+  font-weight: 650;
+  color: var(--ink);
+  background: var(--pale);
+  transition:
+    background-color 0.16s ease,
+    border-color 0.15s ease,
+    transform 0.16s ease;
+}
+.option kbd {
+  font-family: var(--mono);
+  border: 1px solid #ccd7cb;
+  background: var(--paper);
+  min-width: 29px;
+  line-height: 1;
+  padding: 7px;
+  text-align: center;
+  font-size: 0.84rem;
+  border-radius: 6px;
+}
+.arrow {
+  font-family: Arial, sans-serif;
+  font-size: 1.25rem;
+  color: #59736a;
+}
+@media (hover: hover) {
+  .option:hover,
+  .option:focus-visible {
+    border-color: var(--ink);
+    color: var(--ink);
+    background: #f0f7d3;
+    transform: translateY(-2px);
+  }
+  .option:hover kbd,
+  .option:focus-visible kbd {
+    background: var(--ink);
+    color: var(--lime);
+    border-color: var(--ink);
+  }
+  .casepick:hover {
+    background: #ebefdf;
+  }
+}
+.asidehint {
+  margin-top: 22px;
+  font-size: 0.89rem;
+  color: var(--muted);
+}
+.asidehint span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.52em;
+}
+.asidehint span:before {
+  content: "";
+  display: inline-block;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  flex: none;
+}
+.sheet {
+  padding: 16px 18px;
+  background: #eff3e7;
+  border-radius: 11px;
+  margin-bottom: 20px;
+}
+.sheet small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+.sheet p {
+  margin-top: 5px;
+}
+[data-phase="1"] .menu {
+  margin-top: 16px;
+  gap: 9px;
+}
+[data-phase="1"] .option {
+  min-height: 50px;
+  padding-block: 9px;
+}
+[data-phase="1"] .steps,
+[data-phase="2"] .steps {
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+}
+[data-phase="2"] .sheet {
+  margin: 20px 0;
+}
+.points {
+  color: var(--muted);
+  margin-bottom: 10px;
+  font-size: 1.4rem;
+  line-height: 1.12;
+}
+.points strong {
+  font-size: 2.6rem;
+  color: var(--ink);
+}
+[data-phase="2"] h2 + p {
+  margin-top: 12px;
+}
+.go {
+  display: inline-flex;
+  text-decoration: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ink);
+  min-height: 46px;
+  gap: 16px;
+  background: var(--ink);
+  color: var(--pale);
+  padding: 12px 20px;
+  font-weight: 650;
+  border-radius: 9px;
+  line-height: 1.28;
+}
+.go:hover {
+  background: #245c51;
+  color: #fff;
+}
+.go.small {
+  font-size: 0.95rem;
+}
+.quiet {
+  font-weight: 600;
+}
+.readrow,
+.footlinks {
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.simple-questions {
+  margin: 20px 0;
+  padding: 0 0 0 1.5rem;
+}
+.simple-questions li + li {
+  margin-top: 13px;
+}
+.plain-solution {
+  margin-top: 24px;
+  border: 1px solid #acbbae;
+  padding: 25px;
+  border-radius: 15px;
+}
+.plain-solution h2 {
+  margin: 18px 0;
+}
+.plain-solution > p {
+  margin: 14px 0;
+}
+.debrief {
+  margin-top: 40px;
+  border-top: 1px solid var(--rule);
+  padding-top: 30px;
+}
+.debrief h2 {
+  margin: 10px 0 24px;
+  max-width: 880px;
+}
+.worlds,
+.lesson,
+.promos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.world {
+  padding: 26px 28px;
+  border-radius: 17px;
+}
+.world.w0 {
+  background: var(--mint);
+}
+.world.w1 {
+  background: var(--blush);
+}
+.kind {
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ink);
+}
+.kind small {
+  font-weight: 500;
+  color: #3d5b51;
+}
+.seal {
+  display: inline-block;
+  font-size: 0.9rem;
+  background: var(--ink);
+  padding: 4px 10px;
+  border-radius: 5px;
+  color: white;
+  margin: 20px 0 8px;
+  font-weight: 650;
+}
+.w1 .seal {
+  background: #96391f;
+}
+.world h3 {
+  font-size: clamp(2rem, 3.36vw, 3.4rem);
+  line-height: 1.15;
+}
+.world.w1 h3 {
+  color: #863b22;
+}
+.world .muted {
+  font-weight: 600;
+  color: #38544d;
+  margin-top: 4px;
+}
+.world p + p {
+  margin-top: 14px;
+}
+.arithmetic {
+  padding-top: 12px;
+  border-top: 1px solid #24342930;
+}
+.lesson {
+  margin: 24px 0;
+}
+.lesson > div {
+  padding: 6px 28px 6px 2px;
+}
+.lesson p {
+  margin: 9px 0 15px;
+}
+.otherfacts {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+.otherfacts summary {
+  color: var(--ink);
+}
+.takeaway {
+  font-size: 1.16rem;
+}
+.origin {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 0.91rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+}
+.origin p {
+  margin: 8px 0;
+  max-width: 900px;
+}
+.refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 14px;
+}
+.refs a {
+  overflow-wrap: anywhere;
+}
+.enhanced .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 24px;
+  margin-top: 26px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.actions a,
+.actions button {
+  text-decoration: none;
+  font-weight: 570;
+}
+#seed {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+#catalog {
+  scroll-margin-top: 16px;
+}
+.catalog {
+  padding: 34px 0 0;
+  margin-top: 42px;
+  border-top: 1px solid var(--rule);
+}
+.sec {
+  margin-bottom: 25px;
+}
+.sec h2,
+.promos h2 {
+  margin: 8px 0;
+}
+.sec p,
+.promos p {
+  color: var(--muted);
+}
+.shelf {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 32px;
+  row-gap: 0;
+}
+.casepick {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 17px;
+  text-decoration: none;
+  border-top: 1px solid var(--rule);
+  padding: 19px 10px 19px 0;
+}
+.casepick[aria-current="true"] .smallno {
+  color: var(--tomato);
+}
+.smallno {
+  font-size: 1.45rem;
+  line-height: 1;
+  font-family: var(--mono);
+  color: #52695e;
+}
+.cname small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.cname b {
+  font-weight: 650;
+  line-height: 1.34;
+}
+.scorebadge {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.solved .scorebadge {
+  background: #deefcf;
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: var(--ink);
+}
+.promos {
+  margin: 52px 0;
+}
+.promos > div {
+  background: #e6edda;
+  padding: 32px 34px;
+  border-radius: 17px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.promos > div + div {
+  background: #e4ebe9;
+}
+.promos h2 {
+  font-size: 1.68rem;
+}
+.promos p {
+  margin-bottom: 20px;
+}
+.promos .go {
+  margin-top: auto;
+}
+.foot {
+  border-top: 1px solid var(--rule);
+  padding: 28px 0 44px;
+  font-size: 0.88rem;
+}
+.foot p {
+  color: var(--muted);
+  margin-top: 5px;
+}
+.footlinks {
+  margin-bottom: 16px;
+}
+.footlinks a {
+  color: var(--ink);
+  font-weight: 650;
+}
+dialog {
+  max-width: min(92vw, 480px);
+  background: var(--pale);
+  color: var(--black);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  padding: 30px;
+}
+dialog::backdrop {
+  background: #031d1aba;
+}
+dialog h2,
+dialog p {
+  margin-bottom: 16px;
+}
+.close {
+  font-size: 1.7rem;
+}
+.scrow {
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+  padding: 12px 0;
+}
+dialog #ack {
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+#toast {
+  opacity: 0;
+  position: fixed;
+  pointer-events: none;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 6px);
+  background: var(--ink);
+  color: white;
+  font-weight: 620;
+  padding: 12px 20px;
+  text-align: center;
+  border-radius: 10px;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+#toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (max-width: 1070px) {
+  .bound {
+    width: calc(100% - 72px);
+  }
+  .split {
+    gap: 32px;
+    grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
+  }
+  .setup,
+  .rule,
+  .option {
+    font-size: 1rem;
+  }
+  .setup,
+  .rule {
+    line-height: 1.52;
+  }
+  .plate {
+    min-height: 126px;
+    padding: 8px 16px 8px 21px;
+  }
+  .option {
+    gap: 11px;
+  }
+  .steps {
+    margin-bottom: 24px;
+  }
+}
+@media (max-width: 850px) {
+  .bound {
+    width: min(640px, calc(100% - 44px));
+  }
+  .topin {
+    height: 70px;
+  }
+  .brand {
+    font-size: 1.18rem;
+  }
+  .top nav {
+    gap: 14px;
+    font-size: 0.86rem;
+  }
+  .split {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .plate {
+    min-height: 106px;
+  }
+  .plate svg {
+    width: 120px;
+  }
+  .setup {
+    margin-top: 16px;
+  }
+  .case-title {
+    margin: 14px 0 18px;
+  }
+  .mass {
+    font-size: 2.8rem;
+  }
+  .stripe {
+    margin: 17px 0 22px;
+  }
+  .worlds,
+  .lesson,
+  .promos,
+  .shelf {
+    grid-template-columns: 1fr;
+  }
+  .worlds,
+  .lesson,
+  .promos {
+    gap: 14px;
+  }
+  .promos {
+    margin: 32px 0;
+  }
+  .steps {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+  }
+  .askbox {
+    padding: 24px;
+  }
+  .option {
+    min-height: 55px;
+  }
+  .menu {
+    margin-top: 18px;
+  }
+  .footlinks {
+    gap: 12px 19px;
+  }
+  .top nav #how {
+    display: none;
+  }
+}
+@media (max-width: 610px) {
+  .bound {
+    width: calc(100% - 36px);
+  }
+  .topin {
+    height: 60px;
+    gap: 11px;
+  }
+  .brand {
+    gap: 6px;
+    font-size: 1.05rem;
+  }
+  .logo,
+  .logo svg {
+    width: 26px;
+    height: 26px;
+  }
+  .top nav {
+    gap: 12px;
+    font-size: 0.83rem;
+  }
+  .top nav .nav-class,
+  .top nav .nav-lab {
+    display: none;
+  }
+  .top nav #how {
+    display: inline-flex;
+  }
+  .locale {
+    padding: 6px 10px;
+  }
+  .locale span {
+    display: none;
+  }
+  .stripe {
+    margin: 15px 0 16px;
+    gap: 11px;
+    font-size: 0.82rem;
+  }
+  .dots {
+    gap: 3px;
+  }
+  .dots i {
+    height: 3px;
+  }
+  .dots i.now {
+    height: 5px;
+  }
+  .topic,
+  .eyebrow {
+    font-size: 0.74rem;
+  }
+  .topic {
+    padding: 4px 9px;
+  }
+  .tagrow {
+    font-size: 0.84rem;
+  }
+  .case-title,
+  :lang(zh-Hans) .case-title {
+    font-size: clamp(1.53rem, 6.4vw, 2.04rem);
+    margin: 10px 0 13px;
+  }
+  .plate {
+    padding: 0 13px 0 18px;
+    border-radius: 12px;
+    min-height: 88px;
+  }
+  .plate svg {
+    width: 102px;
+    max-width: 35%;
+  }
+  .mass {
+    font-size: 2.25rem;
+  }
+  .unit {
+    font-size: 0.8rem;
+    margin-top: 5px;
+  }
+  .setup,
+  .rule {
+    font-size: 1rem;
+    line-height: 1.48;
+    margin-top: 13px;
+  }
+  .rule {
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .rule b {
+    font-size: 0.91rem;
+  }
+  .split {
+    gap: 17px;
+  }
+  .askbox {
+    border-radius: 16px;
+    padding: 17px;
+    box-shadow: 0 4px 0 #e7ebe1;
+  }
+  .steps {
+    margin-bottom: 13px;
+    padding-bottom: 12px;
+  }
+  .steps span {
+    font-size: 0.8rem;
+    gap: 5px;
+  }
+  .steps b {
+    height: 22px;
+    width: 22px;
+    font-size: 0.75rem;
+  }
+  .askbox h2,
+  .promos h2,
+  h2 {
+    font-size: 1.42rem;
+  }
+  .menu {
+    margin-top: 13px;
+    gap: 9px;
+  }
+  .prompt {
+    margin-top: 4px;
+    font-size: 0.93rem;
+  }
+  .option {
+    min-height: 50px;
+    padding: 10px 12px;
+    gap: 10px;
+    font-size: 0.975rem;
+    border-radius: 9px;
+  }
+  .option kbd {
+    min-width: 24px;
+    padding: 5px;
+  }
+  .asidehint {
+    margin-top: 14px;
+    font-size: 0.82rem;
+  }
+  .world {
+    padding: 19px 21px;
+  }
+  .enhanced .actions {
+    gap: 7px 13px;
+    font-size: 0.82rem;
+  }
+  .catalog {
+    margin-top: 25px;
+    padding-top: 24px;
+  }
+  .casepick {
+    padding: 15px 6px 15px 0;
+    gap: 13px;
+  }
+  .smallno {
+    font-size: 1.2rem;
+  }
+  .promos > div {
+    padding: 22px;
+  }
+  .sheet {
+    padding: 14px;
+  }
+  .foot {
+    font-size: 0.825rem;
+  }
+  .scrow {
+    gap: 6px;
+  }
+  dialog {
+    padding: 23px;
+  }
+}
+@media (max-width: 420px) {
+  .top nav #how {
+    display: none;
+  }
+  .top nav .locale {
+    padding: 6px 9px;
+  }
+  .topin {
+    gap: 7px;
+  }
+  .top nav {
+    gap: 9px;
+  }
+  .brand {
+    letter-spacing: -0.045em;
+    font-size: 0.99rem;
+  }
+  #seed {
+    margin-left: 0;
+  }
+  .unit {
+    max-width: 184px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media print {
+  .skip,
+  .actions,
+  .top nav,
+  .catalog,
+  .promos,
+  .foot,
+  .steps,
+  .asidehint,
+  .stripe,
+  .readrow,
+  dialog,
+  #toast {
+    display: none !important;
+  }
+  .bound {
+    width: 100%;
+    max-width: none;
+  }
+  .topin {
+    height: 48px;
+  }
+  .split {
+    display: block;
+  }
+  .askbox {
+    box-shadow: none;
+    margin-top: 16px;
+  }
+  .plate {
+    background: white;
+    border: 1px solid;
+    color: var(--ink);
+  }
+  .mass {
+    color: var(--ink);
+  }
+  #brief,
+  .world,
+  .askbox {
+    break-inside: avoid;
+  }
+}
+
+/* The source plus the counterexample are visible together after the choice. */
+.plot {
+  margin: 18px 0;
+  font-size: 0.93rem;
+  font-variant-numeric: tabular-nums;
+}
+.plot table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.plot caption {
+  font-weight: 650;
+  text-align: left;
+  margin-bottom: 7px;
+}
+.plot td,
+.plot th {
+  padding: 6px 4px;
+  text-align: center;
+  background: #fff9;
+  border: 1px solid #20453427;
+  overflow-wrap: anywhere;
+}
+.plot thead th,
+.plot tbody th {
+  background: #ffffff50;
+}
+.plot .units {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+.plot .units > div {
+  padding: 6px;
+  background: #fffa;
+  border: 1px solid #143b3528;
+  border-radius: 6px;
+  text-align: center;
+}
+.units small,
+.units strong {
+  display: block;
+}
+.units strong {
+  font-size: 1.2rem;
+}
+.segments {
+  display: flex;
+  width: 100%;
+  margin-top: 10px;
+  height: 17px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.legend {
+  display: flex;
+  margin-top: 8px;
+  flex-wrap: wrap;
+  gap: 4px 15px;
+  font-size: 0.86rem;
+}
+.legend i {
+  display: inline-block;
+  height: 10px;
+  width: 10px;
+  border-radius: 2px;
+  margin-right: 5px;
+}
+.s0 {
+  background: #236351;
+}
+.s1 {
+  background: repeating-linear-gradient(135deg, #b44c30 0 4px, #e37954 4px 6px);
+}
+.s2 {
+  background: #6b5cac;
+}
+.balancebars {
+  margin: 11px 0 0;
+  display: grid;
+  grid-template-columns: auto 1fr 3.6rem;
+  align-items: center;
+  gap: 4px 14px;
+  font-size: 0.87rem;
+}
+.balancebars b {
+  text-align: right;
+}
+.balancebars > div {
+  position: relative;
+  height: 14px;
+  background: #fff7;
+}
+.balancebars > div:before {
+  position: absolute;
+  content: "";
+  height: 100%;
+  left: 50%;
+  border-left: 1px solid #526e66;
+}
+.balancebars i {
+  position: absolute;
+  top: 1px;
+  height: 12px;
+  min-width: 1px;
+}
+.balancebars .pos {
+  left: 50%;
+  background: #20614a;
+}
+.balancebars .neg {
+  right: 50%;
+  background: #b34220;
+}
+.recap {
+  display: none;
+}
+@media (max-width: 850px) {
+  .recap {
+    display: block;
+    font-size: 0.935rem;
+    margin: 12px 0;
+  }
+  .recap strong {
+    color: var(--tomato);
+  }
+  .top nav #how {
+    display: inline-flex;
+  }
+  .top nav {
+    gap: 12px;
+  }
+}
+@media (max-width: 610px) {
+  .top nav #how {
+    font-size: 0;
+    display: grid;
+    width: 29px;
+    height: 29px;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid #a8b5ae;
+  }
+  .top nav #how:after {
+    content: "?";
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .plot table {
+    font-size: 0.82rem;
+  }
+  .plot td,
+  .plot th {
+    padding: 4px 2px;
+  }
+}
+@media (max-width: 420px) {
+  .top nav {
+    gap: 9px;
+  }
+}
+@media (max-width: 360px) {
+  .top nav {
+    gap: 6px;
+  }
+  .top nav .nav-cases {
+    font-size: 0.77rem;
+  }
+  .brand {
+    font-size: 0.92rem;
+  }
+  .logo,
+  .logo svg {
+    width: 23px;
+    height: 23px;
+  }
+  .locale {
+    font-size: 0.79rem;
+  }
+}</style>
+</head>
+<body class="play">
+    <a class="skip" href="#main">Skip to case</a><header class="top"><div class="bound topin"><a class="brand file-link" href="../../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><path fill="#133e39" d="M0 4h16v32H0z"/><path fill="#e66240" d="M21 4a16 16 0 0 1 0 32z"/><circle fill="#f8f7ef" cx="8" cy="13" r="3"/></svg></span><span>One More Number</span></a><nav aria-label="Case navigation"><a class="nav-cases" href="#catalog">All cases</a><a class="nav-class file-link" href="../../en/class/index.html">Teach</a><a class="nav-lab file-link" href="../../en/lab/index.html">Model study</a><button class="only-js quiet" id="how" aria-haspopup="dialog">How to play</button><a lang="zh-Hans" hreflang="zh-Hans" class="locale file-link" href="../../zh/calls/index.html">中文 <span aria-hidden="true">↗</span></a></nav></div></header>
+    <main class="bound" id="main">
+    <section id="play" class="playzone" aria-label="Play">
+      <div class="stripe"><div class="roundnum"><b id="num">01</b> / 12</div>
+       <div id="dots" class="dots" aria-hidden="true"></div>
+       <button class="quiet only-js balance" id="balance" type="button">Score <b id="tally">0</b> / 24</button>
+       <span class="nojs">Same numbers. Opposite decisions.</span></div>
+      <div class="split" id="split">
+        <article id="brief"><div class="tagrow"><span class="eyebrow topic ai">AI systems</span><span>Voice systems</span></div>
+<h1 class="case-title" tabindex="-1">What does a replacement lose?</h1>
+<div class="plate"><div><div class="mass">786</div><div class="unit">tasks done by each system</div></div><svg viewBox="0 0 180 146" aria-hidden="true" focusable="false"><g stroke="#133e39" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="none" transform="rotate(-9 90 73)"><path d="M36 87V72a52 52 0 1 1 104 0v15h-13V70a39 39 0 1 0-78 0v17Z" stroke="#133e39" stroke-width="3" fill="#fcfbf4"/><path d="M134 96q0 29-38 29" stroke="#d7ef88" stroke-width="5" fill="none"/><rect x="78" y="119" width="24" height="11" rx="8" fill="#ff9976"/><rect x="24" y="66" width="25" height="40" rx="8" fill="#d7ef88"/><rect x="44" y="60" width="14" height="52" rx="8" fill="#82d5ba"/><rect x="126" y="66" width="25" height="40" rx="8" fill="#d7ef88"/><rect x="117" y="60" width="14" height="52" rx="8" fill="#82d5ba"/><path d="M68 84v-4m10 13V70m10 31V60m10 32V71m10 15V77" stroke="#ff9976" stroke-width="5" fill="none"/><path d="M148 22q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10" stroke="none" fill="#d7ef88"/></g></svg></div>
+<p class="setup">Voice systems A and B each complete 786 of the same 900 simulated calls. Every call is marked complete or incomplete for each system.</p>
+<p class="rule"><b>Rule</b><span>Pass the switch from A to B if at most 50 calls completed by A are missed by B.</span></p></article>
+        <section id="station" aria-label="Choose one check"><div class="askbox"><p class="stepname">Choose one check</p>
+<h2>Which fact would you check?</h2><ol class="simple-questions"><li>How many calls does B miss in total?</li><li>How many calls are in each language?</li><li>How many calls do both complete?</li></ol><p class="muted">Scripts are off. Pick a check on paper, then reveal both versions.</p></div></section>
+      </div>
+      <div id="reveal">
+      <details class="plain-solution"><summary>Show both worked versions</summary><h2>How many calls do both complete?</h2><div class="worlds"><section class="world w0">
+<span class="kind">Pass · Constructed</span>
+<h3>31 calls</h3><p class="muted">Lost calls</p>
+<p>A and B complete 755 calls in common.</p><div class="plot"><table><caption>Call-by-call overlap</caption><thead><tr><th scope="col">900 calls</th><th scope="col">B done</th><th scope="col">B missed</th></tr></thead><tbody><tr><th scope="row">A done</th><td>755</td><td>31</td></tr><tr><th scope="row">A missed</th><td>31</td><td>83</td></tr></tbody></table></div><p>786 − 755 = 31. B gains 31 different calls as well.</p></section><section class="world w1">
+<span class="kind">Fail · Source record</span>
+<h3>67 calls</h3><p class="muted">Lost calls</p>
+<p>A and B complete 719 calls in common.</p><div class="plot"><table><caption>Call-by-call overlap</caption><thead><tr><th scope="col">900 calls</th><th scope="col">B done</th><th scope="col">B missed</th></tr></thead><tbody><tr><th scope="row">A done</th><td>719</td><td>67</td></tr><tr><th scope="row">A missed</th><td>67</td><td>47</td></tr></tbody></table></div><p>786 − 719 = 67. B gains 67 different calls as well.</p></section></div>
+<p>The total misses for B and the language mix leave the overlap with A unknown.</p><p><strong>Before switching, list new failures and new successes on matched inputs.</strong></p><aside class="origin"><b>Sources & limits</b><p>The failing side uses public Sierra τ³-Voice simulation results for Ava Zero and Phonic 1.1, one attempt each. The other side changes the overlap.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://github.com/tryu-ai/same-call/blob/b733dc4751e0f04ba3070bda15a811c954bdf120/comparisons.csv">comparisons.csv</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/sierra-research/tau2-bench/tree/d92229001ad574251e4696545abcae1e74c3edaf">Sierra</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/tryu-ai/one-more-number/blob/main/NOTICE">Credits &amp; changes</a></div><a class="go small" href="https://tryu-ai.github.io/same-call/#en" target="_blank" rel="noopener noreferrer">Try the source tool ↗</a></aside></details>
+      </div>
+      <div id="after" class="only-js actions">
+        <a id="perma" href="../../en/calls/index.html">Case permalink <span aria-hidden="true">↗</span></a>
+        <button id="copy" type="button">Share this round <span aria-hidden="true">⧉</span></button>
+        <a id="poster" href="../../en/calls/pair.png" download rel="noopener noreferrer">Two-player card <span aria-hidden="true">↓</span></a>
+        <span id="seed"></span>
+      </div>
+    </section>
+    <section id="catalog" class="catalog"><div class="sec">
+<span class="eyebrow">12 / 12</span>
+<h2>Which number changes the decision?</h2><p>12 cases, two points each. Pick any case to continue your round.</p></div><div class="shelf"><a href="../../en/calls/index.html" class="casepick ai" data-case="0">
+<span class="smallno">01</span>
+<span class="cname"><small>Voice systems</small><b>What does a replacement lose?</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../en/cash/index.html" class="casepick money" data-case="1">
+<span class="smallno">02</span>
+<span class="cname"><small>Cash timing</small><b>Can a profitable order run out of cash?</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../en/click/index.html" class="casepick ai" data-case="2">
+<span class="smallno">03</span>
+<span class="cname"><small>UI testing</small><b>Do all four layouts clear the bar?</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../en/renew/index.html" class="casepick growth" data-case="3">
+<span class="smallno">04</span>
+<span class="cname"><small>Subscriptions</small><b>Paying customers grew 20%. Did the old ones stay?</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../en/stock/index.html" class="casepick robot" data-case="4">
+<span class="smallno">05</span>
+<span class="cname"><small>Data orders</small><b>Can 80 accepted recordings fill an order of 50?</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../en/payout/index.html" class="casepick money" data-case="5">
+<span class="smallno">06</span>
+<span class="cname"><small>Reconciliation</small><b>Can these two statements be matched?</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../en/merge/index.html" class="casepick growth" data-case="6">
+<span class="smallno">07</span>
+<span class="cname"><small>Open source</small><b>Did the changes land in a week?</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../en/mix/index.html" class="casepick robot" data-case="7">
+<span class="smallno">08</span>
+<span class="cname"><small>Robot policies</small><b>Which robot policy wins the next shift?</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../en/reach/index.html" class="casepick growth" data-case="8">
+<span class="smallno">09</span>
+<span class="cname"><small>Campaigns</small><b>5,000 readers each. Did the buys meet the cost target?</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../en/clock/index.html" class="casepick robot" data-case="9">
+<span class="smallno">10</span>
+<span class="cname"><small>Deadlines</small><b>How much can speed after the start save?</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../en/repeat/index.html" class="casepick ai" data-case="10">
+<span class="smallno">11</span>
+<span class="cname"><small>Agent retries</small><b>95% per run. What about five in a row?</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../en/rank/index.html" class="casepick ai" data-case="11">
+<span class="smallno">12</span>
+<span class="cname"><small>Model ranking</small><b>Does the ranking hold within a task?</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a></div></section>
+    <section class="promos"><div><span class="eyebrow">Teach</span><h2>Give each group a different file</h2>
+<p>Use the same brief for both groups. Hold back the answer key and reveal different records. Compare the two decisions.</p><a class="go file-link" href="../../en/class/index.html">Print the teaching kit ↗</a></div>
+<div><span class="eyebrow">Model study</span><h2>Does asking well lead to deciding well?</h2>
+<p>See three local models on these twelve cases. Explore wording, order and a reasoning budget.</p><a class="go file-link" href="../../en/lab/index.html">Results & methods ↗</a></div></section>
+    </main>
+    <footer class="bound foot">
+<div class="footlinks"><a href="https://github.com/tryu-ai/one-more-number">Source code ↗</a>
+<a class="file-link" href="../../index.html" download="one-more-en.html">Play offline ↓</a>
+<a href="https://github.com/tryu-ai/one-more-number/blob/main/CONTRIBUTING.md">Suggest a fictional case ↗</a></div>
+<p>The offline edition includes all 12 cases and answers. External links require internet.</p><p>Answers stay on this page. No account, ads or analytics. The web host may keep ordinary request logs.</p><p>All decision rules are teaching assumptions. Each solution identifies source observations and constructed examples.</p><p>Independent, AI-assisted work by tryu-ai. · 2026</p>
+</footer>
+    <dialog id="help" aria-labelledby="help-title">
+      <h2 id="help-title">How to play</h2>
+      <p>Each brief fits two files with opposite verdicts. Pick a check, then decide using its record.</p><p>Earn one point for finding the decisive check and one for a justified verdict. Holding back earns that second point when evidence is insufficient.</p><p>Only your first answer per case counts in this round. Results clear on navigation or reload. Keys 1, 2 and 3 work too.</p>
+      <p class="muted">Share a round to send the case and seed. The two-player card has its own two fixed codes. Same choices, different decisive records.</p>
+      <form method="dialog"><button class="go">Got it</button></form>
+    </dialog>
+    <dialog id="results" aria-labelledby="rtitle"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="application/json" id="config">{"z":{"all":"All cases","play":"Play","credit":"Sources \u0026 limits","lab":"Model study","guide":"Teach","how":"How to play","lang":"中文","skip":"Skip to case","source":"Source code","download":"Play offline","open":"Try the source tool","change":"Change check","record":"Your evidence","context":"Rule","one":"Choose one check","debrief":"Compare both versions","answered":"Both verdicts","step1":"Ask","step2":"Decide","step3":"Compare","pick":"Which fact would you check?","hint":"You get one check. Pick the one that could change the decision.","judge":"Can you decide now?","limited":"Use only the brief and the record you opened.","stuck":"The missing fact is still hidden","yes":"Pass","no":"Fail","unable":"Insufficient evidence","full":"Right question and justified decision.","half":"You found the key fact. Check the math.","wise":"Right to hold back. Which fact is missing?","guess":"That record cannot settle the decision.","yours":"Your version","other":"The other possibility","correct":"Correct choice","yourChoice":"Your choice","key":"Decisive check","tip":"Take it to work","next":"Next case","wrap":"See results","allDone":"12 cases complete","try":"Retry case","score":"Score","fact":"Compare","explain":"Why the other checks fall short","proof":"Working","print":"Print / save PDF","paper":"Teaching worksheet","both":"Show both worked versions","without":"Scripts are off. Pick a check on paper, then reveal both versions.","perma":"Case permalink","poster":"Two-player card","copy":"Copy case link","copied":"Case link copied","share":"Share this round","scorecopy":"Copy score","scorecopied":"Score copied","sharehint":"Share a round to send the case and seed. The two-player card has its own two fixed codes. Same choices, different decisive records.","round":"Round","more":"New round","roundtext":"Each brief fits two files with opposite verdicts. Pick a check, then decide using its record.","point":"Earn one point for finding the decisive check and one for a justified verdict. Holding back earns that second point when evidence is insufficient.","memory":"Only your first answer per case counts in this round. Results clear on navigation or reload. Keys 1, 2 and 3 work too.","privacy":"Answers stay on this page. No account, ads or analytics. The web host may keep ordinary request logs.","close":"Got it","indexHeading":"Which number changes the decision?","indexText":"12 cases, two points each. Pick any case to continue your round.","team":"Give each group a different file","teachText":"Use the same brief for both groups. Hold back the answer key and reveal different records. Compare the two decisions.","teacher":"Print the teaching kit","experiment":"Does asking well lead to deciding well?","studyText":"See three local models on these twelve cases. Explore wording, order and a reasoning budget.","evidence":"Results \u0026 methods","disclaimer":"All decision rules are teaching assumptions. Each solution identifies source observations and constructed examples.","feedback":"Suggest a fictional case","independent":"Independent, AI-assisted work by tryu-ai.","noted":"Source record","invent":"Constructed","offline":"Using a local file. External links require internet access.","network":"The offline edition includes all 12 cases and answers. External links require internet.","checkdone":"Completed","first":"First score","roundDone":"How often did you find the missing fact?","qtotal":"Decisive checks","jtotal":"Justified decisions","replay":"Back to case","report":"Round results","answerKey":"The two records","newConfirm":"Start a new round and clear your scores?","logic":"Would this one check separate the two possibilities?","browser":"Older browsers can use the static solutions.","stay":"Choose any next case on this page.","jump":"Case navigation","firstOnly":"Practice keeps your first score.","routines":"One record. Two decisions."},"deck":[{"id":"calls","number":"01","stat":"786","tag":"Voice systems","theme":"ai","topic":"AI systems","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(-9 90 73)\">\u003cpath d=\"M36 87V72a52 52 0 1 1 104 0v15h-13V70a39 39 0 1 0-78 0v17Z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#fcfbf4\"/>\u003cpath d=\"M134 96q0 29-38 29\" stroke=\"#d7ef88\" stroke-width=\"5\" fill=\"none\"/>\u003crect x=\"78\" y=\"119\" width=\"24\" height=\"11\" rx=\"8\" fill=\"#ff9976\"/>\u003crect x=\"24\" y=\"66\" width=\"25\" height=\"40\" rx=\"8\" fill=\"#d7ef88\"/>\u003crect x=\"44\" y=\"60\" width=\"14\" height=\"52\" rx=\"8\" fill=\"#82d5ba\"/>\u003crect x=\"126\" y=\"66\" width=\"25\" height=\"40\" rx=\"8\" fill=\"#d7ef88\"/>\u003crect x=\"117\" y=\"60\" width=\"14\" height=\"52\" rx=\"8\" fill=\"#82d5ba\"/>\u003cpath d=\"M68 84v-4m10 13V70m10 31V60m10 32V71m10 15V77\" stroke=\"#ff9976\" stroke-width=\"5\" fill=\"none\"/>\u003cpath d=\"M148 22q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003c/g>\u003c/svg>","title":"What does a replacement lose?","head":"Voice systems A and B each complete 786 of the same 900 simulated calls. Every call is marked complete or incomplete for each system.","rule":"Pass the switch from A to B if at most 50 calls completed by A are missed by B.","caption":"tasks done by each system","choices":["Calls closed by both","Total calls B missed","Calls in each locale"],"q":["How many calls do both complete?","How many calls does B miss in total?","How many calls are in each language?"],"answers":[["A and B complete 755 calls in common.","A and B complete 719 calls in common."],["B misses 114 calls.","B misses 114 calls."],["Six languages have 150 calls each.","Six languages have 150 calls each."]],"math":["786 − 755 = 31. B gains 31 different calls as well.","786 − 719 = 67. B gains 67 different calls as well."],"results":["31 calls","67 calls"],"label":"Lost calls","why":"The total misses for B and the language mix leave the overlap with A unknown.","tip":"Before switching, list new failures and new successes on matched inputs.","credit":"The failing side uses public Sierra τ³-Voice simulation results for Ava Zero and Phonic 1.1, one attempt each. The other side changes the overlap.","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/same-call/blob/b733dc4751e0f04ba3070bda15a811c954bdf120/comparisons.csv\">comparisons.csv\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/sierra-research/tau2-bench/tree/d92229001ad574251e4696545abcae1e74c3edaf\">Sierra\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">Credits \u0026amp; changes\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003ctable>\u003ccaption>Call-by-call overlap\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">900 calls\u003c/th>\u003cth scope=\"col\">B done\u003c/th>\u003cth scope=\"col\">B missed\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">A done\u003c/th>\u003ctd>755\u003c/td>\u003ctd>31\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">A missed\u003c/th>\u003ctd>31\u003c/td>\u003ctd>83\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>","\u003cdiv class=\"plot\">\u003ctable>\u003ccaption>Call-by-call overlap\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">900 calls\u003c/th>\u003cth scope=\"col\">B done\u003c/th>\u003cth scope=\"col\">B missed\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">A done\u003c/th>\u003ctd>719\u003c/td>\u003ctd>67\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">A missed\u003c/th>\u003ctd>67\u003c/td>\u003ctd>47\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>"],"source":"https://tryu-ai.github.io/same-call/#en","real":1},{"id":"cash","number":"02","stat":"+840","tag":"Cash timing","theme":"money","topic":"Money","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(-6 90 73)\">\u003crect x=\"20\" y=\"25\" width=\"117\" height=\"94\" rx=\"8\" fill=\"#fcfbf4\"/>\u003crect x=\"20\" y=\"22\" width=\"117\" height=\"27\" rx=\"7\" fill=\"#d7ef88\"/>\u003cpath d=\"M42 15v14m70-14v14\" stroke=\"#ff9976\" stroke-width=\"8\" fill=\"none\"/>\u003ccircle cx=\"43\" cy=\"66\" r=\"4\" fill=\"#133e39\"/>\u003ccircle cx=\"64\" cy=\"66\" r=\"4\" fill=\"#82d5ba\"/>\u003ccircle cx=\"85\" cy=\"66\" r=\"4\" fill=\"#82d5ba\"/>\u003ccircle cx=\"106\" cy=\"66\" r=\"4\" fill=\"#82d5ba\"/>\u003ccircle cx=\"43\" cy=\"84\" r=\"4\" fill=\"#82d5ba\"/>\u003ccircle cx=\"64\" cy=\"84\" r=\"4\" fill=\"#133e39\"/>\u003ccircle cx=\"85\" cy=\"84\" r=\"4\" fill=\"#82d5ba\"/>\u003ccircle cx=\"106\" cy=\"84\" r=\"4\" fill=\"#82d5ba\"/>\u003ccircle cx=\"43\" cy=\"102\" r=\"4\" fill=\"#82d5ba\"/>\u003ccircle cx=\"64\" cy=\"102\" r=\"4\" fill=\"#82d5ba\"/>\u003ccircle cx=\"85\" cy=\"102\" r=\"4\" fill=\"#133e39\"/>\u003ccircle cx=\"106\" cy=\"102\" r=\"4\" fill=\"#82d5ba\"/>\u003ccircle cx=\"123\" cy=\"97\" r=\"32\" fill=\"#ff9976\"/>\u003ccircle cx=\"123\" cy=\"97\" r=\"23\" fill=\"#d7ef88\"/>\u003cpath d=\"M123 83v28m7-21h-10a4 4 0 0 0 0 8h6a4 4 0 0 1 0 8h-10\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"none\"/>\u003c/g>\u003c/svg>","title":"Can a profitable order run out of cash?","head":"Start with 5,000. Pay 600 upfront and 1,440 at the start of each of six days. Earn 1,920, 1,840, 1,680, 1,760, 1,520 and 1,360 in order. Net gain is 840. Funds arrive at the end of day d + 2 for settlement on day d.","rule":"Pass only if the balance stays nonnegative after every payment, with no other funding.","caption":"net gain on the order","choices":["When settlement starts","Total approved revenue","The direct expenditure"],"q":["On which day does each settlement clock start?","What is the total approved receivable?","How much is paid out over the six days?"],"answers":[["Settle each day separately. The first payment arrives at the end of day 3, the rest on successive days.","Settle all six days together on day 6. Everything arrives at the end of day 8."],["The approved total is 10,080.","The approved total is 10,080."],["Upfront and daily costs sum to 9,240.","Upfront and daily costs sum to 9,240."]],"math":["Just before the first receipt, 5,000 − 600 − 3 × 1,440 = 80. After the next three outflows the balances are 560, 960 and 1,200.","Day 4 is short by 1,360. The largest shortfall is 9,240 − 5,000 = 4,240 on day 6."],"results":["+80","−4,240"],"label":"Lowest projected cash","why":"The totals give the final margin but cannot locate the first shortfall.","tip":"Write down the settlement trigger and put every receipt and payment in order.","credit":"Both schedules adapt a fictional data collection order. All unlisted costs are excluded.","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/robot-data-planner/blob/dcc8c53a87a24ca5c7b9594deb4bb8f3e99a5d42/terms/example.csv\">example.csv\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">Credits \u0026amp; changes\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003cb>Balance after paying, before receipts\u003c/b>\u003cdiv class=\"balancebars\">\u003cspan>Day 1\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"pos\" style=\"width:34.4186%\">\u003c/i>\u003c/div>\u003cb>2,960\u003c/b>\u003cspan>Day 2\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"pos\" style=\"width:17.6744%\">\u003c/i>\u003c/div>\u003cb>1,520\u003c/b>\u003cspan>Day 3\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"pos\" style=\"width:0.9302%\">\u003c/i>\u003c/div>\u003cb>80\u003c/b>\u003cspan>Day 4\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"pos\" style=\"width:6.5116%\">\u003c/i>\u003c/div>\u003cb>560\u003c/b>\u003cspan>Day 5\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"pos\" style=\"width:11.1628%\">\u003c/i>\u003c/div>\u003cb>960\u003c/b>\u003cspan>Day 6\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"pos\" style=\"width:13.9535%\">\u003c/i>\u003c/div>\u003cb>1,200\u003c/b>\u003c/div>\u003c/div>","\u003cdiv class=\"plot\">\u003cb>Balance after paying, before receipts\u003c/b>\u003cdiv class=\"balancebars\">\u003cspan>Day 1\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"pos\" style=\"width:34.4186%\">\u003c/i>\u003c/div>\u003cb>2,960\u003c/b>\u003cspan>Day 2\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"pos\" style=\"width:17.6744%\">\u003c/i>\u003c/div>\u003cb>1,520\u003c/b>\u003cspan>Day 3\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"pos\" style=\"width:0.9302%\">\u003c/i>\u003c/div>\u003cb>80\u003c/b>\u003cspan>Day 4\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"neg\" style=\"width:15.8140%\">\u003c/i>\u003c/div>\u003cb>-1,360\u003c/b>\u003cspan>Day 5\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"neg\" style=\"width:32.5581%\">\u003c/i>\u003c/div>\u003cb>-2,800\u003c/b>\u003cspan>Day 6\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"neg\" style=\"width:49.3023%\">\u003c/i>\u003c/div>\u003cb>-4,240\u003c/b>\u003c/div>\u003c/div>"],"source":"https://tryu-ai.github.io/robot-data-planner/terms/#en","real":null},{"id":"click","number":"03","stat":"43/48","tag":"UI testing","theme":"ai","topic":"AI systems","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(3 90 73)\">\u003crect x=\"18\" y=\"17\" width=\"130\" height=\"99\" rx=\"8\" fill=\"#fcfbf4\"/>\u003cpath d=\"M18 41H148\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"none\"/>\u003ccircle cx=\"31\" cy=\"29\" r=\"4\" fill=\"#ff9976\"/>\u003ccircle cx=\"44\" cy=\"29\" r=\"4\" fill=\"#82d5ba\"/>\u003crect x=\"29\" y=\"52\" width=\"29\" height=\"20\" rx=\"4\" fill=\"#82d5ba\"/>\u003crect x=\"66\" y=\"52\" width=\"29\" height=\"20\" rx=\"4\" fill=\"#82d5ba\"/>\u003crect x=\"103\" y=\"52\" width=\"29\" height=\"20\" rx=\"4\" fill=\"#82d5ba\"/>\u003crect x=\"29\" y=\"80\" width=\"29\" height=\"20\" rx=\"4\" fill=\"#82d5ba\"/>\u003crect x=\"66\" y=\"80\" width=\"29\" height=\"20\" rx=\"4\" fill=\"#d7ef88\"/>\u003crect x=\"103\" y=\"80\" width=\"29\" height=\"20\" rx=\"4\" fill=\"#82d5ba\"/>\u003cpath d=\"M82 78l66 24-25 6 14 20-13 8-14-22-14 18Z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#ff9976\"/>\u003cpath d=\"M156 40q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003c/g>\u003c/svg>","title":"Do all four layouts clear the bar?","head":"A click model tries 12 targets on each of four bilingual layouts. Only the first proposed press counts. It hits 43 of 48 targets.","rule":"Pass only if every layout has at least 10 hits.","caption":"first-press hits","choices":["Misses for each layout","Average hits by layout","Uses of English labels"],"q":["How many misses occur on each layout?","What is the average hit count per layout?","How many instructions cite the English sublabel?"],"answers":[["The layouts miss 2, 1, 1 and 1 targets.","The layouts miss 4, 0, 1 and 0 targets."],["The average is 10.75 hits.","The average is 10.75 hits."],["All 48 cite visible English sublabels.","All 48 cite visible English sublabels."]],"math":["The weakest layout has 12 − 2 = 10 hits. Each other layout has 11.","The weakest has just 12 − 4 = 8 hits. Other layouts cannot make up the deficit."],"results":["10 hits","8 hits"],"label":"Hits on the weakest layout","why":"An identical average and prompt style can still hide concentrated errors.","tip":"Name the layouts that must work and test the weakest one before release.","credit":"The passing side is a local TwinClick test of Dexter-1 0.8B on four synthetic layouts. The other reallocates five misses.","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/twinclick/blob/4db847bc137136cfa5e0d95573102e5d77e3b3cc/results/score.json\">score.json\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">Credits \u0026amp; changes\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003cb>Hits by layout · 12 attempts each\u003c/b>\u003cdiv class=\"units\">\u003cdiv>\u003csmall>I\u003c/small>\u003cstrong>10\u003c/strong>\u003c/div>\u003cdiv>\u003csmall>II\u003c/small>\u003cstrong>11\u003c/strong>\u003c/div>\u003cdiv>\u003csmall>III\u003c/small>\u003cstrong>11\u003c/strong>\u003c/div>\u003cdiv>\u003csmall>IV\u003c/small>\u003cstrong>11\u003c/strong>\u003c/div>\u003c/div>\u003c/div>","\u003cdiv class=\"plot\">\u003cb>Hits by layout · 12 attempts each\u003c/b>\u003cdiv class=\"units\">\u003cdiv>\u003csmall>I\u003c/small>\u003cstrong>8\u003c/strong>\u003c/div>\u003cdiv>\u003csmall>II\u003c/small>\u003cstrong>12\u003c/strong>\u003c/div>\u003cdiv>\u003csmall>III\u003c/small>\u003cstrong>11\u003c/strong>\u003c/div>\u003cdiv>\u003csmall>IV\u003c/small>\u003cstrong>12\u003c/strong>\u003c/div>\u003c/div>\u003c/div>"],"source":"https://tryu-ai.github.io/twinclick/#en","real":0},{"id":"renew","number":"04","stat":"+20%","tag":"Subscriptions","theme":"growth","topic":"Growth","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(-5 90 73)\">\u003cpath d=\"M49 76v-4a17 17 0 0 1 34 0v4z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#fcfbf4\"/>\u003ccircle cx=\"66\" cy=\"47\" r=\"12\" fill=\"#fcfbf4\"/>\u003cpath d=\"M99 77v-4a17 17 0 0 1 34 0v4z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#82d5ba\"/>\u003ccircle cx=\"116\" cy=\"48\" r=\"12\" fill=\"#82d5ba\"/>\u003cpath d=\"M74 102v-4a17 17 0 0 1 34 0v4z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#d7ef88\"/>\u003ccircle cx=\"91\" cy=\"73\" r=\"12\" fill=\"#d7ef88\"/>\u003cpath d=\"M31 84a63 55 0 0 0 116 12m-21 0 22-1-2 19M148 58a63 55 0 0 0-116-8m21 1-22 1 1-19\" stroke=\"#ff9976\" stroke-width=\"5\" fill=\"none\"/>\u003c/g>\u003c/svg>","title":"Paying customers grew 20%. Did the old ones stay?","head":"A subscription product starts the month with 100 paying customers and ends with 120. Each customer counts once. Compare the two snapshots.","rule":"Pass if at least 85 of the starting 100 are paying at the end.","caption":"net growth in payers","choices":["End payers missing at start","New payers during the month","Final counts by plan length"],"q":["How many month-end payers were absent from the opening payer list?","How many customers paid for the first time this month?","What is the final mix of monthly and annual plans?"],"answers":[["25 of the closing customers were not on the opening list.","45 of the closing customers were not on the opening list."],["50 became first-time payers. They can cancel in the same month.","50 became first-time payers. They can cancel in the same month."],["At the end, 90 pay monthly and 30 pay annually.","At the end, 90 pay monthly and 30 pay annually."]],"math":["120 − 25 = 95. Of the first 100, 95 are paying at the end.","120 − 45 = 75. A net gain of 20 coexists with losing 25 from the original list."],"results":["95%","75%"],"label":"Opening customer retention","why":"New customers can leave before month end. Billing frequency does not establish who was there at the start.","tip":"Track joins, reactivations, losses and retention against a fixed starting cohort.","credit":"A fictional subscription business. This headcount comparison ignores interruptions. It does not measure revenue retention or report industry data.","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">Credits \u0026amp; changes\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003cb>All 120 end-of-month payers\u003c/b>\u003cdiv class=\"segments\" aria-hidden=\"true\">\u003cspan class=\"seg s0\" style=\"flex:95\">\u003c/span>\u003cspan class=\"seg s1\" style=\"flex:25\">\u003c/span>\u003c/div>\u003cdiv class=\"legend\">\u003cspan>\u003ci class=\"s0\">\u003c/i>Original \u003cb>95\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s1\">\u003c/i>Other \u003cb>25\u003c/b>\u003c/span>\u003c/div>\u003c/div>","\u003cdiv class=\"plot\">\u003cb>All 120 end-of-month payers\u003c/b>\u003cdiv class=\"segments\" aria-hidden=\"true\">\u003cspan class=\"seg s0\" style=\"flex:75\">\u003c/span>\u003cspan class=\"seg s1\" style=\"flex:45\">\u003c/span>\u003c/div>\u003cdiv class=\"legend\">\u003cspan>\u003ci class=\"s0\">\u003c/i>Original \u003cb>75\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s1\">\u003c/i>Other \u003cb>45\u003c/b>\u003c/span>\u003c/div>\u003c/div>"],"source":"","real":null},{"id":"stock","number":"05","stat":"80","tag":"Data orders","theme":"robot","topic":"Robotics","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(-3 90 73)\">\u003cpath d=\"M62 51l25-12 25 12v29l-25 12-25-12z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#d7ef88\"/>\u003cpath d=\"M62 51l25 12 25-12m-25 12v29m-12-47 25 12v10\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"none\"/>\u003cpath d=\"M34 75l25-12 25 12v29l-25 12-25-12z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#82d5ba\"/>\u003cpath d=\"M34 75l25 12 25-12m-25 12v29m-12-47 25 12v10\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"none\"/>\u003cpath d=\"M90 75l25-12 25 12v29l-25 12-25-12z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#ff9976\"/>\u003cpath d=\"M90 75l25 12 25-12m-25 12v29m-12-47 25 12v10\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"none\"/>\u003cpath d=\"M62 27l25-12 25 12v29l-25 12-25-12z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#fcfbf4\"/>\u003cpath d=\"M62 27l25 12 25-12m-25 12v29m-12-47 25 12v10\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"none\"/>\u003cpath d=\"M31 32q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003cpath d=\"M137 23q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003c/g>\u003c/svg>","title":"Can 80 accepted recordings fill an order of 50?","head":"All 80 robot trajectories passed inspection. Each came from one of three sites and was recorded by one of three operators.","rule":"Pass if you can select 50 without collecting more. Each site and each operator can supply at most 20 of the 50.","caption":"accepted recordings","choices":["Stock by site and operator","Stock grouped by site only","Stock by operator in total"],"q":["How many recordings are in each site and operator combination?","How much stock is at each site?","How many did each operator record?"],"answers":[["In operator order A, B, C. Site 1 has 0, 20, 0. Site 2 has 20, 0, 0. Site 3 has 20, 0, 20.","In operator order A, B, C. Site 1 has 20, 0, 0. Site 2 has 20, 0, 0. Site 3 has 0, 20, 20."],["Sites 1, 2 and 3 have 20, 20 and 40.","Sites 1, 2 and 3 have 20, 20 and 40."],["Operators A, B and C have 40, 20 and 20.","Operators A, B and C have 40, 20 and 20."]],"math":["Take 20 from B at site 1, 10 from A at site 2, and 20 from C at site 3. All six caps hold.","Every recording is from site 3 or operator A. Together they can cover at most 20 + 20 = 40 slots."],"results":["50 slots","40 slots"],"label":"Slots filled out of 50","why":"Even both sets of totals together would be identical in these two inventories.","tip":"Get the joint inventory before making a promise under two sets of caps.","credit":"Both inventories are fictional. The 40 slots use fixed caps for a 50-unit order. They do not imply a compliant 40-unit order under proportional caps.","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/robot-data-planner/blob/dcc8c53a87a24ca5c7b9594deb4bb8f3e99a5d42/tiny.csv\">tiny.csv\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">Credits \u0026amp; changes\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003ctable>\u003ccaption>Inventory by site and operator\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Site\u003c/th>\u003cth scope=\"col\">A\u003c/th>\u003cth scope=\"col\">B\u003c/th>\u003cth scope=\"col\">C\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">S1\u003c/th>\u003ctd>0\u003c/td>\u003ctd>20\u003c/td>\u003ctd>0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">S2\u003c/th>\u003ctd>20\u003c/td>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">S3\u003c/th>\u003ctd>20\u003c/td>\u003ctd>0\u003c/td>\u003ctd>20\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>","\u003cdiv class=\"plot\">\u003ctable>\u003ccaption>Inventory by site and operator\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Site\u003c/th>\u003cth scope=\"col\">A\u003c/th>\u003cth scope=\"col\">B\u003c/th>\u003cth scope=\"col\">C\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">S1\u003c/th>\u003ctd>20\u003c/td>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">S2\u003c/th>\u003ctd>20\u003c/td>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">S3\u003c/th>\u003ctd>0\u003c/td>\u003ctd>20\u003c/td>\u003ctd>20\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>"],"source":"https://tryu-ai.github.io/robot-data-planner/#en","real":null},{"id":"payout","number":"06","stat":"92.50","tag":"Reconciliation","theme":"money","topic":"Money","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(0 90 73)\">\u003cg transform=\"rotate(-12 58 64)\">\u003crect x=\"28\" y=\"19\" width=\"65\" height=\"90\" rx=\"8\" fill=\"#d7ef88\"/>\u003ccircle cx=\"47\" cy=\"38\" r=\"7\" fill=\"#133e39\"/>\u003cpath d=\"M63 35h17m-17 7h10m-32 17h37m-37 11h37m-37 11h25m-25 12h15\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"none\"/>\u003c/g>\u003cg transform=\"rotate(9 108 73)\">\u003crect x=\"77\" y=\"28\" width=\"65\" height=\"90\" rx=\"8\" fill=\"#fcfbf4\"/>\u003ccircle cx=\"96\" cy=\"47\" r=\"7\" fill=\"#133e39\"/>\u003cpath d=\"M112 44h17m-17 7h10m-32 17h37m-37 11h37m-37 11h25m-25 12h15\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"none\"/>\u003c/g>\u003ccircle cx=\"103\" cy=\"89\" r=\"22\" fill=\"#ff9976\"/>\u003cpath d=\"M119 106l22 22\" stroke=\"#82d5ba\" stroke-width=\"9\" fill=\"none\"/>\u003cpath d=\"M93 86h19m-19 8h19\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"none\"/>\u003cpath d=\"M151 8q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003c/g>\u003c/svg>","title":"Can these two statements be matched?","head":"Batch P1 shows three amounts in the same order on both statements, $72.50, $24.00 and −$4.00. Both total $92.50. The first lists T1, T2 and T3.","rule":"Pass only if each amount on the second statement has the same transaction ID as on the first.","caption":"net per statement · USD","choices":["ID order on second sheet","Unique IDs on each sheet","Sum of credits per sheet"],"q":["Which IDs occur in order on the other statement?","How many distinct IDs does each statement have?","What is the sum of positive amounts on each side?"],"answers":[["The second lists T1, T2, T3.","The second lists T1, T4, T3."],["Each has three distinct IDs.","Each has three distinct IDs."],["Both positive subtotals are $96.50.","Both positive subtotals are $96.50."]],"math":["All three amounts map to their original IDs. This check covers P1 only.","The $24 line changed from T2 to T4. One is missing and another replaces it for the same amount."],"results":["3 lines","2 lines"],"label":"Exact matches","why":"Counts, distinct counts and subtotals all miss a swap of equal amounts.","tip":"Match each ID, batch and currency before explaining a difference.","credit":"This exercise adapts fictional rows from Same Total. No customer statements were used.","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/same-total/blob/40311d24b397967d94da91a5e233f9fb1aaf69eb/example-a.csv\">example-a.csv\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/same-total/blob/40311d24b397967d94da91a5e233f9fb1aaf69eb/example-b.csv\">example-b.csv\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">Credits \u0026amp; changes\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003ctable>\u003ccaption>Transaction IDs by amount\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">USD\u003c/th>\u003cth scope=\"col\">72.50\u003c/th>\u003cth scope=\"col\">24.00\u003c/th>\u003cth scope=\"col\">−4.00\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Sheet 1\u003c/th>\u003ctd>T1\u003c/td>\u003ctd>T2\u003c/td>\u003ctd>T3\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Sheet 2\u003c/th>\u003ctd>T1\u003c/td>\u003ctd>T2\u003c/td>\u003ctd>T3\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>","\u003cdiv class=\"plot\">\u003ctable>\u003ccaption>Transaction IDs by amount\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">USD\u003c/th>\u003cth scope=\"col\">72.50\u003c/th>\u003cth scope=\"col\">24.00\u003c/th>\u003cth scope=\"col\">−4.00\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Sheet 1\u003c/th>\u003ctd>T1\u003c/td>\u003ctd>T2\u003c/td>\u003ctd>T3\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Sheet 2\u003c/th>\u003ctd>T1\u003c/td>\u003ctd>T4\u003c/td>\u003ctd>T3\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>"],"source":"https://tryu-ai.github.io/same-total/#en","real":null},{"id":"merge","number":"07","stat":"139","tag":"Open source","theme":"growth","topic":"Growth","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(-10 90 73)\">\u003cpath d=\"M57 25v95M58 38h22q38 0 38 34v36\" stroke=\"#fcfbf4\" stroke-width=\"11\" fill=\"none\"/>\u003ccircle cx=\"57\" cy=\"31\" r=\"15\" fill=\"#d7ef88\"/>\u003ccircle cx=\"57\" cy=\"116\" r=\"15\" fill=\"#82d5ba\"/>\u003ccircle cx=\"118\" cy=\"108\" r=\"15\" fill=\"#ff9976\"/>\u003cpath d=\"M146 28q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003c/g>\u003c/svg>","title":"Did the changes land in a week?","head":"In a historical sample of 142 non-draft pull requests with outside-association labels, 139 merged within 28 days of creation.","rule":"Pass if at least 130 merged within seven days of creation.","caption":"changes merged in 28 days","choices":["Merges after day 7 through day 28","PRs with a review within one week","PRs unmerged in the first 28 days"],"q":["How many took more than 7 and at most 28 days to merge?","How many have a formal review in the first week?","How many have not merged by day 28?"],"answers":[["None fell in that interval.","21 fell in that interval."],["137 have an approval or request for changes in week one.","137 have an approval or request for changes in week one."],["3 have not merged by day 28.","3 have not merged by day 28."]],"math":["139 − 0 = 139. The shorter window still clears the bar.","139 − 21 = 118. That is 12 short."],"results":["139 changes","118 changes"],"label":"Merged in week one","why":"A review does not establish a merge. The number left at day 28 gives no exact first-week count.","tip":"Time responses, reviews and merges separately from the same start. Check current rules before contributing.","credit":"The passing side is OpenRoute’s 12 Oct to 8 Nov 2026 creation cohort for openai/openai-agents-python. The other changes merge times. Labels do not establish identity or personal odds.","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/where-to-contribute/blob/bf8cca5791dd327b4925162dc413889ba78cdf8c/cohorts.json\">cohorts.json\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">Credits \u0026amp; changes\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003cb>All 142 changes\u003c/b>\u003cdiv class=\"segments\" aria-hidden=\"true\">\u003cspan class=\"seg s0\" style=\"flex:139\">\u003c/span>\u003cspan class=\"seg s1\" style=\"flex:0\">\u003c/span>\u003cspan class=\"seg s2\" style=\"flex:3\">\u003c/span>\u003c/div>\u003cdiv class=\"legend\">\u003cspan>\u003ci class=\"s0\">\u003c/i>Week 1 \u003cb>139\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s1\">\u003c/i>Weeks 2–4 \u003cb>0\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s2\">\u003c/i>Unmerged by day 28 \u003cb>3\u003c/b>\u003c/span>\u003c/div>\u003c/div>","\u003cdiv class=\"plot\">\u003cb>All 142 changes\u003c/b>\u003cdiv class=\"segments\" aria-hidden=\"true\">\u003cspan class=\"seg s0\" style=\"flex:118\">\u003c/span>\u003cspan class=\"seg s1\" style=\"flex:21\">\u003c/span>\u003cspan class=\"seg s2\" style=\"flex:3\">\u003c/span>\u003c/div>\u003cdiv class=\"legend\">\u003cspan>\u003ci class=\"s0\">\u003c/i>Week 1 \u003cb>118\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s1\">\u003c/i>Weeks 2–4 \u003cb>21\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s2\">\u003c/i>Unmerged by day 28 \u003cb>3\u003c/b>\u003c/span>\u003c/div>\u003c/div>"],"source":"https://tryu-ai.github.io/where-to-contribute/#en","real":0},{"id":"mix","number":"08","stat":"27 / 26","tag":"Robot policies","theme":"robot","topic":"Robotics","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(0 90 73)\">\u003crect x=\"15\" y=\"107\" width=\"57\" height=\"16\" rx=\"5\" fill=\"#82d5ba\"/>\u003cpath d=\"M32 106l18-63 15 11-12 52z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#d7ef88\"/>\u003cpath d=\"M52 31l73 18-3 18L47 52z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#fcfbf4\"/>\u003ccircle cx=\"53\" cy=\"42\" r=\"16\" fill=\"#ff9976\"/>\u003ccircle cx=\"53\" cy=\"42\" r=\"5\" fill=\"#133e39\"/>\u003cpath d=\"M108 57v18h25V57Z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#d7ef88\"/>\u003cpath d=\"M109 76l-9 8v12m32-20 9 8v12\" stroke=\"#82d5ba\" stroke-width=\"6\" fill=\"none\"/>\u003ccircle cx=\"120\" cy=\"100\" r=\"12\" fill=\"#ff9976\"/>\u003cpath d=\"M93 123h53\" stroke=\"#fcfbf4\" stroke-width=\"4\" fill=\"none\"/>\u003cpath d=\"M78 74q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003c/g>\u003c/svg>","title":"Which robot policy wins the next shift?","head":"Two tasks have 30 trials each. A gets 14 strict successes on ring and 13 on stack. B gets 18 and 8. A leads 27 to 26 in total. The next 100 orders contain only these tasks.","rule":"Use each observed task rate as given. Pass A only if its projected number of strict successes next shift exceeds B’s.","caption":"strict successes by policy","choices":["Future orders per task","Failures by each model","Successes in each task"],"q":["How many next-shift orders are ring and how many are stack?","How many trials fell short of strict success for each policy?","How many strict successes does each task have across policies?"],"answers":[["20 ring and 80 stack.","80 ring and 20 stack."],["33 for A and 34 for B.","33 for A and 34 for B."],["32 on ring and 21 on stack.","32 on ring and 21 on stack."]],"math":["A leads by (80 × 5 − 20 × 4) ÷ 30 ≈ 10.67 orders.","A trails by (80 × 4 − 20 × 5) ÷ 30 ≈ 7.33 orders."],"results":["+10.67","−7.33"],"label":"Projected A minus B","why":"Historical totals cannot tell you the next assignment. The small trial rates are inputs to this exercise.","tip":"Use the order mix to design a retest and budget for uncertainty.","credit":"Historical counts come from ArmnetBench v0.1 for π0.5 and GR00T N1.7. Both shifts are invented and do not predict deployment.","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/robot-shiftmix/blob/9da09088ea98d15a4befbede878d1d968eb10a2a/data/armnet.csv\">armnet.csv\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://arxiv.org/abs/2611.03168\">ArmnetBench\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">Credits \u0026amp; changes\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003ctable>\u003ccaption>Order mix and historical trials\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Task\u003c/th>\u003cth scope=\"col\">Orders\u003c/th>\u003cth scope=\"col\">A\u003c/th>\u003cth scope=\"col\">B\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Ring\u003c/th>\u003ctd>20\u003c/td>\u003ctd>14 / 30\u003c/td>\u003ctd>18 / 30\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Stack\u003c/th>\u003ctd>80\u003c/td>\u003ctd>13 / 30\u003c/td>\u003ctd>8 / 30\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>","\u003cdiv class=\"plot\">\u003ctable>\u003ccaption>Order mix and historical trials\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Task\u003c/th>\u003cth scope=\"col\">Orders\u003c/th>\u003cth scope=\"col\">A\u003c/th>\u003cth scope=\"col\">B\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Ring\u003c/th>\u003ctd>80\u003c/td>\u003ctd>14 / 30\u003c/td>\u003ctd>18 / 30\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Stack\u003c/th>\u003ctd>20\u003c/td>\u003ctd>13 / 30\u003c/td>\u003ctd>8 / 30\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>"],"source":"https://tryu-ai.github.io/robot-shiftmix/#en","real":null},{"id":"reach","number":"09","stat":"10,000","tag":"Campaigns","theme":"growth","topic":"Growth","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(-12 90 73)\">\u003cpath d=\"M53 78h22l10 43H62z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#ff9976\"/>\u003crect x=\"24\" y=\"52\" width=\"64\" height=\"41\" rx=\"14\" fill=\"#82d5ba\"/>\u003cpath d=\"M62 50l58-31v102L62 94Z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#d7ef88\"/>\u003crect x=\"113\" y=\"16\" width=\"12\" height=\"108\" rx=\"8\" fill=\"#fcfbf4\"/>\u003cpath d=\"M139 66h21m-21-17 11-9m-11 43 11 9\" stroke=\"#ff9976\" stroke-width=\"6\" fill=\"none\"/>\u003cpath d=\"M38 17q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003c/g>\u003c/svg>","title":"5,000 readers each. Did the buys meet the cost target?","head":"Two campaigns reach 5,000 distinct readers each at a combined cost of 900. Each campaign is deduplicated internally, but audiences can overlap. Count unique readers across both.","rule":"Pass if cost per unique reader is at most 0.12.","caption":"sum of audience counts","choices":["Readers of only the first buy","The money spent on either buy","Total page views for each buy"],"q":["How many readers of the first did not see the second?","How much did each channel cost?","How many page views did each campaign get?"],"answers":[["4,000 readers of the first miss the second.","1,000 readers of the first miss the second."],["The first cost 500 and the second cost 400.","The first cost 500 and the second cost 400."],["Each campaign has 7,000 views including repeats.","Each campaign has 7,000 views including repeats."]],"math":["Total reach is 5,000 + 4,000 = 9,000. Cost is 900 ÷ 9,000 = 0.10.","Total reach is 5,000 + 1,000 = 6,000. Cost is 900 ÷ 6,000 = 0.15."],"results":["0.10","0.15"],"label":"Cost per unique reader","why":"Channel costs and views can stay fixed. Without an appropriate aggregate overlap measure, report a range instead of summing audiences.","tip":"Before buying more reach, check which readers are additional.","credit":"Two fictional campaigns. Unique reach does not measure incremental sales. No individual tracking is required for the exercise.","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">Credits \u0026amp; changes\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003cb>Distinct readers\u003c/b>\u003cdiv class=\"segments\" aria-hidden=\"true\">\u003cspan class=\"seg s0\" style=\"flex:4000\">\u003c/span>\u003cspan class=\"seg s1\" style=\"flex:1000\">\u003c/span>\u003cspan class=\"seg s2\" style=\"flex:4000\">\u003c/span>\u003c/div>\u003cdiv class=\"legend\">\u003cspan>\u003ci class=\"s0\">\u003c/i>First only \u003cb>4,000\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s1\">\u003c/i>Both \u003cb>1,000\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s2\">\u003c/i>Second only \u003cb>4,000\u003c/b>\u003c/span>\u003c/div>\u003c/div>","\u003cdiv class=\"plot\">\u003cb>Distinct readers\u003c/b>\u003cdiv class=\"segments\" aria-hidden=\"true\">\u003cspan class=\"seg s0\" style=\"flex:1000\">\u003c/span>\u003cspan class=\"seg s1\" style=\"flex:4000\">\u003c/span>\u003cspan class=\"seg s2\" style=\"flex:1000\">\u003c/span>\u003c/div>\u003cdiv class=\"legend\">\u003cspan>\u003ci class=\"s0\">\u003c/i>First only \u003cb>1,000\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s1\">\u003c/i>Both \u003cb>4,000\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s2\">\u003c/i>Second only \u003cb>1,000\u003c/b>\u003c/span>\u003c/div>\u003c/div>"],"source":"","real":null},{"id":"clock","number":"10","stat":"190","tag":"Deadlines","theme":"robot","topic":"Robotics","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(5 90 73)\">\u003crect x=\"78\" y=\"6\" width=\"24\" height=\"18\" rx=\"4\" fill=\"#ff9976\"/>\u003cpath d=\"M123 37l9-9m-5-5 10 10\" stroke=\"#d7ef88\" stroke-width=\"7\" fill=\"none\"/>\u003ccircle cx=\"90\" cy=\"78\" r=\"56\" fill=\"#82d5ba\"/>\u003ccircle cx=\"90\" cy=\"78\" r=\"46\" fill=\"#fcfbf4\"/>\u003cpath d=\"M90 40v38l26 11\" stroke=\"#133e39\" stroke-width=\"5\" fill=\"none\"/>\u003ccircle cx=\"90\" cy=\"78\" r=\"6\" fill=\"#ff9976\"/>\u003cpath d=\"M30 55H12m24 24H9m27 23H20\" stroke=\"#d7ef88\" stroke-width=\"5\" fill=\"none\"/>\u003c/g>\u003c/svg>","title":"How much can speed after the start save?","head":"Of 1,038 jobs, 1,030 succeeded. Of those, 190 finished late. For just these 190, freeze each recorded start and imagine successful completion at that very instant.","rule":"Pass if at least 60 become on time. Finishing exactly at the deadline counts.","caption":"successful but late jobs","choices":["Late jobs starting after deadline","Jobs completed on time originally","Unsuccessful jobs across all runs"],"q":["Among the 190, how many start strictly after their deadline?","How many originally succeed on time?","How many of all jobs fail?"],"answers":[["120 start after their deadline.","144 start after their deadline."],["840 succeed on time.","840 succeed on time."],["8 do not succeed.","8 do not succeed."]],"math":["190 − 120 = 70. The bound clears the target by 10.","190 − 144 = 46. Even zero duration leaves a shortfall of 14."],"results":["70 jobs","46 jobs"],"label":"Saved by instant completion","why":"Original on-time and failure counts cannot locate the delay. A changed schedule needs a separate analysis.","tip":"Bound the benefit of speed first. If it falls short, inspect release and dispatch times.","credit":"The failing side adapts Jan-Felix Klein’s MoRoOp 1.0.1 lab records with generated jobs and deadlines. The other changes start states. Data and adaptations are CC BY 4.0.","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/robot-queue-replay/blob/d96b73677bf0ee18be1eaddc68c2110ec6d98c4f/deadline/data/kits.csv\">kits.csv\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://doi.org/10.71775/kth.vx0cq-w7h93\">MoRoOp\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">Credits \u0026amp; changes\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003cb>190 late successes\u003c/b>\u003cdiv class=\"segments\" aria-hidden=\"true\">\u003cspan class=\"seg s0\" style=\"flex:70\">\u003c/span>\u003cspan class=\"seg s1\" style=\"flex:120\">\u003c/span>\u003c/div>\u003cdiv class=\"legend\">\u003cspan>\u003ci class=\"s0\">\u003c/i>Started on time \u003cb>70\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s1\">\u003c/i>Started late \u003cb>120\u003c/b>\u003c/span>\u003c/div>\u003c/div>","\u003cdiv class=\"plot\">\u003cb>190 late successes\u003c/b>\u003cdiv class=\"segments\" aria-hidden=\"true\">\u003cspan class=\"seg s0\" style=\"flex:46\">\u003c/span>\u003cspan class=\"seg s1\" style=\"flex:144\">\u003c/span>\u003c/div>\u003cdiv class=\"legend\">\u003cspan>\u003ci class=\"s0\">\u003c/i>Started on time \u003cb>46\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s1\">\u003c/i>Started late \u003cb>144\u003c/b>\u003c/span>\u003c/div>\u003c/div>"],"source":"https://tryu-ai.github.io/robot-queue-replay/deadline/#en","real":1},{"id":"repeat","number":"11","stat":"95%","tag":"Agent retries","theme":"ai","topic":"AI systems","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(-9 90 73)\">\u003crect x=\"43\" y=\"25\" width=\"91\" height=\"91\" rx=\"14\" fill=\"#82d5ba\"/>\u003crect x=\"54\" y=\"35\" width=\"91\" height=\"91\" rx=\"14\" fill=\"#fcfbf4\"/>\u003cpath d=\"M73 67a28 28 0 0 1 50-1m-2-16 3 18-18-1M124 91a28 28 0 0 1-50 1m0 17-2-18 18 2\" stroke=\"#133e39\" stroke-width=\"5\" fill=\"none\"/>\u003cpath d=\"M26 78q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003cpath d=\"M145 12q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003c/g>\u003c/svg>","title":"95% per run. What about five in a row?","head":"An AI assistant attempts 20 workflows five times each with resets. Of 100 runs, 95 succeed. Make no assumption about dependence between outcomes.","rule":"Pass if at least 18 workflows succeeded on all five runs.","caption":"success rate per run","choices":["Unique IDs among failed attempts","Failure totals by attempt number","Workflows with some success seen"],"q":["How many distinct workflow IDs appear in the failures?","How many failures occurred in each round?","How many workflows succeeded at least once?"],"answers":[["The five failures hit two workflows, three on one and two on the other.","The five failures hit five distinct workflows."],["Grouped by attempt number, every round has one failure.","Grouped by attempt number, every round has one failure."],["All 20 succeed at least once.","All 20 succeed at least once."]],"math":["20 − 2 = 18 have no failures. All succeed sometime, but only 18 pass every time.","20 − 5 = 15 have no failures. Each of the other five misses once."],"results":["18 workflows","15 workflows"],"label":"Five out of five","why":"One failure per round can rotate among workflows. Passing once says little about passing every time.","tip":"When reliability matters on every run, track repeat success per workflow.","credit":"Both records are constructed. The calculation counts observed outcomes in the scenario without projecting a future probability.","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">Credits \u0026amp; changes\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003cb>All 20 workflows\u003c/b>\u003cdiv class=\"segments\" aria-hidden=\"true\">\u003cspan class=\"seg s0\" style=\"flex:18\">\u003c/span>\u003cspan class=\"seg s1\" style=\"flex:2\">\u003c/span>\u003c/div>\u003cdiv class=\"legend\">\u003cspan>\u003ci class=\"s0\">\u003c/i>All five \u003cb>18\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s1\">\u003c/i>At least one miss \u003cb>2\u003c/b>\u003c/span>\u003c/div>\u003c/div>","\u003cdiv class=\"plot\">\u003cb>All 20 workflows\u003c/b>\u003cdiv class=\"segments\" aria-hidden=\"true\">\u003cspan class=\"seg s0\" style=\"flex:15\">\u003c/span>\u003cspan class=\"seg s1\" style=\"flex:5\">\u003c/span>\u003c/div>\u003cdiv class=\"legend\">\u003cspan>\u003ci class=\"s0\">\u003c/i>All five \u003cb>15\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s1\">\u003c/i>At least one miss \u003cb>5\u003c/b>\u003c/span>\u003c/div>\u003c/div>"],"source":"","real":null},{"id":"rank","number":"12","stat":"0.734","tag":"Model ranking","theme":"ai","topic":"AI systems","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(-7 90 73)\">\u003crect x=\"20\" y=\"20\" width=\"137\" height=\"105\" rx=\"8\" fill=\"#fcfbf4\"/>\u003cpath d=\"M39 41v65h100\" stroke=\"#133e39\" stroke-width=\"4\" fill=\"none\"/>\u003cpath d=\"M43 92l22-20 25 9 40-39\" stroke=\"#133e39\" stroke-width=\"4\" fill=\"none\"/>\u003ccircle cx=\"43\" cy=\"92\" r=\"7\" fill=\"#ff9976\"/>\u003ccircle cx=\"65\" cy=\"72\" r=\"7\" fill=\"#d7ef88\"/>\u003ccircle cx=\"90\" cy=\"81\" r=\"7\" fill=\"#ff9976\"/>\u003ccircle cx=\"130\" cy=\"42\" r=\"7\" fill=\"#82d5ba\"/>\u003cpath d=\"M159 10q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003c/g>\u003c/svg>","title":"Does the ranking hold within a task?","head":"There are 1,844 robot trials in 51 task and policy-family groups. Rank successes against non-successes by forecast score, giving half credit for a tie. Pooled AUC across all 775,008 pairs is about 0.734.","rule":"Keep only the 12,777 same-group pairs, weighted equally by pair. Pass if the fraction ranking success higher, with half credit for ties, is at least 0.700.","caption":"AUC across all pairs","choices":["Wins plus half ties within groups","All successful trials in the data","Pooled wins plus half pooled ties"],"q":["How many wins plus half the ties do successes get within groups?","How many trials succeed overall?","What is the exact pooled number of wins plus half the ties?"],"answers":[["Within groups, wins plus half the ties total 9,433.","Within groups, wins plus half the ties total 7,482."],["648 successes and 1,196 other outcomes.","648 successes and 1,196 other outcomes."],["All pairs earn 568,613 points.","All pairs earn 568,613 points."]],"math":["9,433 ÷ 12,777 ≈ 0.738. This constructed example uses known outcomes to rearrange scores.","7,482 ÷ 12,777 ≈ 0.586. Cross-group comparisons account for about 98.35% of all pairs."],"results":["0.738","0.586"],"label":"Same-group AUC","why":"Both sides preserve all scores for each outcome. That fixes pooled AUC exactly. Changing which group receives each score can flip the verdict.","tip":"If the decision is within a task, make comparisons within that task.","credit":"The failing side uses interleaved folds from First Three on ArmnetBench. The other permutes scores within outcomes to demonstrate ambiguity. It is not a new model result.","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/first-three/blob/53cee2e60df9d98c9cb890ab8de3f0cfbfab2efb/results/forecasts.json\">forecasts.json\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/study/proof.py\">Permutation proof\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://arxiv.org/abs/2611.03168\">ArmnetBench\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">Credits \u0026amp; changes\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003ctable>\u003ccaption>One point per win, half for a tie\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Set\u003c/th>\u003cth scope=\"col\">Points\u003c/th>\u003cth scope=\"col\">Pairs\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">All\u003c/th>\u003ctd>568,613\u003c/td>\u003ctd>775,008\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Same\u003c/th>\u003ctd>9,433\u003c/td>\u003ctd>12,777\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>","\u003cdiv class=\"plot\">\u003ctable>\u003ccaption>One point per win, half for a tie\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Set\u003c/th>\u003cth scope=\"col\">Points\u003c/th>\u003cth scope=\"col\">Pairs\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">All\u003c/th>\u003ctd>568,613\u003c/td>\u003ctd>775,008\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Same\u003c/th>\u003ctd>7,482\u003c/td>\u003ctd>12,777\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>"],"source":"https://tryu-ai.github.io/first-three/#en","real":1}],"site":"https://tryu-ai.github.io/one-more-number/","title":"One More Number","lang":"en","initial":0,"up":"../../","source":"https://github.com/tryu-ai/one-more-number","hero":false}</script>
+    <script>(() => {
+  "use strict";
+  const byId = (id) => document.getElementById(id);
+  const { z, deck, lang, initial, title, site, up, hero } = JSON.parse(byId("config").textContent);
+  const base = new URL(up, location.href);
+  const file = location.protocol === "file:";
+  const text = (s) =>
+    String(s).replace(
+      /[&<>"']/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+    );
+  const all = (sel) => [...document.querySelectorAll(sel)];
+  const url = (n, locale = lang) => locale + "/" + deck[n].id + "/";
+  const remote = (p) => new URL(p, site).href;
+  const here = (p) => (file ? remote(p) : new URL(p, base).href);
+  const zones = ["step1", "step2", "step3"];
+  const params = new URL(location.href).searchParams;
+  const validSeed = (s) => s && /^[1-9]\d{5}$/.test(s);
+  function newSeed() {
+    const value =
+      typeof crypto !== "undefined" && crypto.getRandomValues
+        ? crypto.getRandomValues(new Uint32Array(1))[0]
+        : (Math.random() * 4294967296) >>> 0;
+    return String(100000 + (value % 900000));
+  }
+  let seed = validSeed(params.get("round")) ? params.get("round") : newSeed();
+  let view = initial,
+    phase = 0,
+    check = -1,
+    active = -1;
+  const scores = new Map();
+  let toastId;
+  const toast = (s) => {
+    clearTimeout(toastId);
+    byId("toast").textContent = s;
+    byId("toast").classList.add("visible");
+    toastId = setTimeout(() => byId("toast").classList.remove("visible"), 2600);
+  };
+  async function copy(s, done) {
+    try {
+      if (!navigator.clipboard?.writeText) throw Error();
+      await navigator.clipboard.writeText(s);
+      toast(done);
+    } catch (_) {
+      window.prompt(z.copy, s);
+    }
+  }
+  function order(n) {
+    let k = (Number(seed) ^ Math.imul(n + 7, 0x9e3779b1)) >>> 0;
+    const next = () => {
+      k ^= k << 13;
+      k ^= k >>> 17;
+      k ^= k << 5;
+      return k >>> 0;
+    };
+    next();
+    next();
+    let positions = [0, 1, 2];
+    for (let i = 2; i > 0; --i) {
+      const j = next() % (i + 1);
+      [positions[i], positions[j]] = [positions[j], positions[i]];
+    }
+    return { positions, world: (next() >>> 13) & 1 };
+  }
+  const current = () => deck[view];
+  const world = () => order(view).world;
+  const total = () => [...scores.values()].reduce((a, b) => a + b.ask + b.judge, 0);
+  const shared = () => remote(url(view)) + "?round=" + seed;
+  const labels = [z.yes, z.no, z.unable];
+  function syncAnchors() {
+    byId("seed").textContent = z.round + " " + seed;
+    byId("perma").href = here(url(view));
+    const card = byId("poster");
+    card.href = here(url(view) + "pair.png");
+    if (file) {
+      card.removeAttribute("download");
+      card.target = "_blank";
+      card.querySelector("span").textContent = "↗";
+    } else {
+      card.download = `one-more-${current().id}-${lang}.png`;
+    }
+    document.querySelector(".locale").href =
+      here(url(view, lang === "en" ? "zh" : "en")) + "?round=" + seed;
+    all(".casepick").forEach((a, n) => {
+      a.setAttribute("aria-current", n === view ? "true" : "false");
+      a.href = here(url(n));
+      const s = scores.get(n);
+      a.querySelector(".scorebadge").textContent = s ? s.ask + s.judge + "/2" : "↗";
+      a.classList.toggle("solved", !!s);
+    });
+    byId("tally").textContent = total();
+    byId("num").textContent = current().number;
+    byId("dots").innerHTML = deck
+      .map((_, i) => `<i class="${i === view ? "now " : ""}${scores.has(i) ? "done" : ""}"></i>`)
+      .join("");
+  }
+  function prepare() {
+    for (const a of all(".file-link")) {
+      const target = new URL(a.href);
+      const local = target.href.slice(base.href.length).replace(/index\.html$/, "");
+      a.href = file ? remote(local) : target.href;
+      if (file && a.hasAttribute("download")) {
+        a.removeAttribute("href");
+        a.removeAttribute("download");
+        a.textContent = z.offline;
+      }
+    }
+    if (file) for (const a of all(".casepick")) a.href = "#play";
+    if (!file) {
+      const state = { n: initial, seed };
+      try {
+        history.replaceState(state, "", location.href);
+      } catch (_) {}
+    }
+  }
+  function focusAt(node, scroll = true) {
+    node.setAttribute("tabindex", "-1");
+    node.focus({ preventScroll: true });
+    if (scroll) {
+      const rect = node.getBoundingClientRect();
+      if (rect.top < 0 || rect.bottom > innerHeight - 16)
+        node.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }
+  function renderIntro() {
+    const c = current();
+    byId("brief").innerHTML =
+      `<div class="tagrow"><span class="eyebrow topic ${c.theme}">${c.topic}</span><span>${c.tag}</span></div>
+    <h1 class="case-title" tabindex="-1">${text(c.title)}</h1>
+    <div class="plate"><div><div class="mass">${text(c.stat)}</div><div class="unit">${text(c.caption)}</div></div>${c.art}</div>
+    <p class="setup">${text(c.head)}</p>
+    <p class="rule"><b>${z.context}</b><span>${text(c.rule)}</span></p>`;
+  }
+  function steps() {
+    return `<div class="steps">${zones.map((q, i) => `<span class="${i === phase ? "on" : i < phase ? "was" : ""}" ${i === phase ? 'aria-current="step"' : ""}><b>${i < phase ? "✓" : i + 1}</b>${z[q]}</span>`).join("")}</div>`;
+  }
+  function menu(values) {
+    return `<div class="menu">${values.map((v, i) => `<button type="button" class="option" data-pick="${i}"><kbd>${i + 1}</kbd><span>${text(v)}</span><span class="arrow" aria-hidden="true">↗</span></button>`).join("")}</div>`;
+  }
+  function ask() {
+    const c = current();
+    const values = order(view).positions.map((n) => c.choices[n]);
+    return `<h2 id="question">${z.pick}</h2><p class="prompt">${z.hint}</p>${menu(values)}
+        <div class="asidehint"><span>${scores.has(view) ? z.firstOnly : z.logic}</span></div>`;
+  }
+  function evidence() {
+    const c = current();
+    return `<div class="sheet"><small>${z.record}</small><b>${text(c.q[check])}</b><p>${text(c.answers[check][world()])}</p></div>`;
+  }
+  function judge() {
+    return `${evidence()}<h2 id="question">${z.judge}</h2>
+        <p class="prompt">${z.limited}</p><div class="recap"><strong>${z.context} · </strong>${text(current().rule)}</div>${menu(labels)}`;
+  }
+  function grade() {
+    return { ask: Number(check === 0), judge: Number(active === (check === 0 ? world() : 2)) };
+  }
+  function nextButton() {
+    return `<button class="go" data-act="continue">${scores.size === 12 ? z.wrap : z.next} <span aria-hidden="true">→</span></button>`;
+  }
+  function explain() {
+    const g = grade();
+    const summary = g.ask ? (g.judge ? z.full : z.half) : g.judge ? z.wise : z.guess;
+    return `<div class="points"><strong>${g.ask + g.judge}</strong> / 2</div><h2 id="question">${summary}</h2>
+        <p>${z.yourChoice} · ${labels[active]}<br>${z.correct} · ${labels[check === 0 ? world() : 2]}</p>
+        ${evidence()}
+        <div class="readrow"><a class="go" href="#compare">${z.debrief} <span aria-hidden="true">↓</span></a>
+        <button class="quiet" data-act="continue">${scores.size === 12 ? z.wrap : z.next} →</button></div>`;
+  }
+  function debrief() {
+    const c = current();
+    const boxes = [world(), 1 - world()]
+      .map((v, k) => {
+        const meta = Number.isInteger(c.real) && c.real === v ? z.noted : z.invent;
+        return `<section class="world w${v}"><div class="kind"><b>${k ? z.other : z.yours}</b><small>${meta}</small></div>
+       <span class="seal">${labels[v]}</span>
+       <h3>${text(c.results[v])}</h3><p class="muted">${text(c.label)}</p>
+       <p>${text(c.answers[0][v])}</p>${c.charts[v]}<p class="arithmetic">${text(c.math[v])}</p></section>`;
+      })
+      .join("");
+    const target = c.source
+      ? `<a class="go small" href="${c.source}" target="_blank" rel="noopener noreferrer">${z.open} ↗</a>`
+      : "";
+    return `<section id="compare" class="debrief">
+      <span class="eyebrow">${z.key}</span><h2>${text(c.q[0])}</h2><div class="worlds">${boxes}</div>
+      <div class="lesson"><div><b>${z.explain}</b><p>${text(c.why)}</p>
+       <details class="otherfacts"><summary>${z.answered} · ${z.record}</summary>${[1, 2].map((i) => `<p><b>${text(c.q[i])}</b><br>${text(c.answers[i][0])}</p>`).join("")}</details></div>
+       <div><b>${z.tip}</b><p class="takeaway">${text(c.tip)}</p>${target}</div></div>
+      <div class="readrow">${nextButton()}<button class="quiet" data-act="practice">${z.try}</button></div>
+      <aside class="origin"><b>${z.credit}</b><p>${text(c.credit)}</p>${c.refs}</aside></section>`;
+  }
+  function paint(start = false) {
+    if (start) renderIntro();
+    byId("station").innerHTML =
+      `<div class="askbox" data-phase="${phase}">${steps()}${[ask, judge, explain][phase]()}</div>`;
+    byId("reveal").innerHTML = phase === 2 ? debrief() : "";
+    syncAnchors();
+  }
+  function show(n, navigate = true, force = false) {
+    view = n;
+    const score = scores.get(view);
+    phase = !force && score ? 2 : 0;
+    check = phase === 2 ? score.check : -1;
+    active = phase === 2 ? score.answer : -1;
+    if (!file && navigate) {
+      try {
+        history.pushState({ n, seed }, "", here(url(n)) + "?round=" + seed);
+      } catch (_) {}
+    }
+    document.title = current().title + " · " + title;
+    paint(true);
+    focusAt(document.querySelector(".case-title"), false);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  function choose(n) {
+    if (phase === 0) {
+      check = order(view).positions[n];
+      phase = 1;
+    } else if (phase === 1) {
+      active = n;
+      phase = 2;
+      if (!scores.has(view)) scores.set(view, { ...grade(), check, answer: n });
+    } else return;
+    paint();
+    focusAt(byId("question"), false);
+    const box = byId("station");
+    if (
+      box.getBoundingClientRect().bottom > innerHeight - 16 ||
+      box.getBoundingClientRect().top < 0
+    )
+      box.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+  function resume() {
+    const indexes = Array.from({ length: 12 }, (_, i) => (view + i + 1) % 12);
+    const j = indexes.find((i) => !scores.has(i));
+    if (j === undefined) results();
+    else show(j);
+  }
+  function results() {
+    const host = byId("results");
+    const stats = ["ask", "judge"].map((k) => [...scores.values()].filter((x) => x[k]).length);
+    host.innerHTML = `<div class="kind"><span>${z.report} · ${scores.size}/12</span><button class="close" data-act="close" aria-label="${z.close}">×</button></div>
+      <h2 id="rtitle">${z.roundDone}</h2><div class="points"><strong>${total()}</strong> / 24</div>
+      <div class="scrow"><span>${z.qtotal}</span><b>${stats[0]} / ${scores.size || "–"}</b></div>
+      <div class="scrow"><span>${z.jtotal}</span><b>${stats[1]} / ${scores.size || "–"}</b></div>
+      <p>${z.point}</p><p class="muted">${z.memory}</p>
+      <div class="readrow"><button class="go" data-act="${scores.size < 12 ? "close" : "refresh"}">${scores.size < 12 ? z.replay : z.more}</button>
+      <button class="quiet" data-act="share-score">${z.scorecopy}</button></div>
+      <p id="ack" role="status"></p>`;
+    host.showModal();
+  }
+  async function shareScore() {
+    const s =
+      title +
+      " · " +
+      z.score +
+      " " +
+      total() +
+      "/24 · " +
+      z.checkdone +
+      " " +
+      scores.size +
+      "/12\n" +
+      shared();
+    try {
+      await navigator.clipboard.writeText(s);
+      byId("ack").textContent = z.scorecopied;
+    } catch (_) {
+      byId("ack").textContent = s;
+    }
+  }
+  function handleAction(a) {
+    switch (a) {
+      case "continue":
+        resume();
+        break;
+      case "practice":
+        show(view, false, true);
+        break;
+      case "close":
+        byId("results").close();
+        break;
+      case "share-score":
+        shareScore();
+        break;
+      case "refresh":
+        if (!window.confirm(z.newConfirm)) break;
+        byId("results").close();
+        scores.clear();
+        seed = newSeed();
+        show(0);
+        break;
+    }
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button,a");
+    if (!b || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (b.dataset.pick !== undefined) choose(Number(b.dataset.pick));
+    if (b.dataset.case !== undefined) {
+      e.preventDefault();
+      show(Number(b.dataset.case));
+    }
+    if (b.dataset.act) handleAction(b.dataset.act);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (
+      !/^[1-3]$/.test(e.key) ||
+      e.repeat ||
+      e.altKey ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      document.querySelector("dialog[open]") ||
+      phase === 2
+    )
+      return;
+    const rect = byId("station").getBoundingClientRect();
+    if (rect.bottom <= 0 || rect.top > innerHeight) return;
+    e.preventDefault();
+    choose(Number(e.key) - 1);
+  });
+  byId("balance").addEventListener("click", results);
+  byId("how").addEventListener("click", () => byId("help").showModal());
+  byId("copy").addEventListener("click", () => copy(shared(), z.copied));
+  addEventListener("popstate", (e) => {
+    const state = e.state;
+    if (
+      state &&
+      Number.isInteger(state.n) &&
+      state.n >= 0 &&
+      state.n < 12 &&
+      validSeed(state.seed)
+    ) {
+      if (state.seed !== seed) {
+        seed = state.seed;
+        scores.clear();
+      }
+      show(state.n, false);
+    }
+  });
+  prepare();
+  paint();
+  document.body.classList.add("enhanced");
+})();
+</script></body></html>

@@ -1,0 +1,146 @@
+{
+  "calls": [
+    [
+      "双方共同完成的题数",
+      "乙方合计漏掉的题数",
+      "每种语言分到的题数"
+    ],
+    [
+      "Calls closed by both",
+      "Total calls B missed",
+      "Calls in each locale"
+    ]
+  ],
+  "cash": [
+    [
+      "各笔回款的起算日",
+      "六天确认的应收款",
+      "六天直接支出总额"
+    ],
+    [
+      "When settlement starts",
+      "Total approved revenue",
+      "The direct expenditure"
+    ]
+  ],
+  "click": [
+    [
+      "每种布局未命中的次数",
+      "四种布局命中数的均值",
+      "引用英文小字的总次数"
+    ],
+    [
+      "Misses for each layout",
+      "Average hits by layout",
+      "Uses of English labels"
+    ]
+  ],
+  "renew": [
+    [
+      "月底不在原名单的人数",
+      "当月首次开通付费人数",
+      "月底两种付款周期人数"
+    ],
+    [
+      "End payers missing at start",
+      "New payers during the month",
+      "Final counts by plan length"
+    ]
+  ],
+  "stock": [
+    [
+      "各场地按采集员的库存",
+      "每个场地的总库存数量",
+      "每名采集员的总录制量"
+    ],
+    [
+      "Stock by site and operator",
+      "Stock grouped by site only",
+      "Stock by operator in total"
+    ]
+  ],
+  "payout": [
+    [
+      "第二张表的交易号顺序",
+      "两表各自不同交易号数",
+      "两表各自正数金额之和"
+    ],
+    [
+      "ID order on second sheet",
+      "Unique IDs on each sheet",
+      "Sum of credits per sheet"
+    ]
+  ],
+  "merge": [
+    [
+      "第七天后至第二十八天合并数",
+      "首周内有正式审查记录的份数",
+      "二十八天内仍未完成的合并数"
+    ],
+    [
+      "Merges after day 7 through day 28",
+      "PRs with a review within one week",
+      "PRs unmerged in the first 28 days"
+    ]
+  ],
+  "mix": [
+    [
+      "下班次两项各有几单",
+      "两策略分别未过几次",
+      "两任务分别成功几次"
+    ],
+    [
+      "Future orders per task",
+      "Failures by each model",
+      "Successes in each task"
+    ]
+  ],
+  "reach": [
+    [
+      "第一场独有的读者数",
+      "两场各自花费的金额",
+      "两场各自页面浏览量"
+    ],
+    [
+      "Readers of only the first buy",
+      "The money spent on either buy",
+      "Total page views for each buy"
+    ]
+  ],
+  "clock": [
+    [
+      "超时单中开工已过期的单数",
+      "全部任务中成功且按时单数",
+      "全部任务中执行未成功单数"
+    ],
+    [
+      "Late jobs starting after deadline",
+      "Jobs completed on time originally",
+      "Unsuccessful jobs across all runs"
+    ]
+  ],
+  "repeat": [
+    [
+      "所有失败流程的去重数",
+      "按执行轮次分的失败数",
+      "至少成功过一次的项数"
+    ],
+    [
+      "Unique IDs among failed attempts",
+      "Failure totals by attempt number",
+      "Workflows with some success seen"
+    ]
+  ],
+  "rank": [
+    [
+      "同组内胜场加一半平局",
+      "所有试验中严格成功数",
+      "所有胜场加上一半平局"
+    ],
+    [
+      "Wins plus half ties within groups",
+      "All successful trials in the data",
+      "Pooled wins plus half pooled ties"
+    ]
+  ]
+}

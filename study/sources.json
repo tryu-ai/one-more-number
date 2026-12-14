@@ -1,0 +1,52 @@
+{
+  "first-three/results/forecasts.json": [
+    "53cee2e60df9d98c9cb890ab8de3f0cfbfab2efb",
+    1591650,
+    "81dbe34191df2418a33f9f699fd289dda595defff30f88c087c9009fab3e1627"
+  ],
+  "robot-data-planner/terms/example.csv": [
+    "dcc8c53a87a24ca5c7b9594deb4bb8f3e99a5d42",
+    213,
+    "aee7fa2d0452827b0b8844bf6b749086ad4a6940ab747eb2a0fcc508bd5a00c6"
+  ],
+  "robot-data-planner/tiny.csv": [
+    "dcc8c53a87a24ca5c7b9594deb4bb8f3e99a5d42",
+    57,
+    "83e0b828ac658b8cec3f360c93c449cd337ff7f897dd76eeb22aa561b307b660"
+  ],
+  "robot-queue-replay/deadline/data/kits.csv": [
+    "d96b73677bf0ee18be1eaddc68c2110ec6d98c4f",
+    59498,
+    "e6d060228ad38475874bade49eb4d67e2b89a685e0a980461a83a3157dad7f12"
+  ],
+  "robot-shiftmix/data/armnet.csv": [
+    "9da09088ea98d15a4befbede878d1d968eb10a2a",
+    2511,
+    "469f2c3bceed68bc3ae3ea8957e4f5987e3d4d225c46692595085b05b336dda7"
+  ],
+  "same-call/comparisons.csv": [
+    "b733dc4751e0f04ba3070bda15a811c954bdf120",
+    49138,
+    "d6717b60c4364034a67ea081d4c58c9d5ddb099b45dfc037d6c62a7a2ba60478"
+  ],
+  "same-total/example-a.csv": [
+    "40311d24b397967d94da91a5e233f9fb1aaf69eb",
+    220,
+    "aa0477264bde872b1331fe5bc109a6cc0d80b85b1bb66750001d36209ad81756"
+  ],
+  "same-total/example-b.csv": [
+    "40311d24b397967d94da91a5e233f9fb1aaf69eb",
+    215,
+    "d4732a3a22416f76f840e8d4cd07e0a6f3b0758cc0d1560775c3c2e9237e552d"
+  ],
+  "twinclick/results/score.json": [
+    "4db847bc137136cfa5e0d95573102e5d77e3b3cc",
+    5879,
+    "1c1ceed2079f4ea8a0e9b1adcf221ad450608a6125ef78f1b27aad5b16eaec74"
+  ],
+  "where-to-contribute/cohorts.json": [
+    "bf8cca5791dd327b4925162dc413889ba78cdf8c",
+    58630,
+    "d69190132d178799ea1af2ccbfcbb15606ddf68ca6caa5fedd92dfda06c2e425"
+  ]
+}

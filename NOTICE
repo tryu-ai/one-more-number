@@ -1,0 +1,62 @@
+One More Number / 再问一个数
+© 2026 tryu-ai contributors. Independent, AI-assisted project.
+Original software and teaching materials are offered under the Apache License 2.0
+(see LICENSE). Underlying data, names and marks retain their applicable terms.
+No listed project, author, model provider or hardware vendor sponsors this work.
+
+Cases were shortened, translated, paired with contrasting situations, and given
+teaching rules. The records do not identify users or customers. Text and
+numbers are reused across cases.json, generated pages, sharing cards, print
+layouts and evaluation prompts. See study/sources.json for exact input
+revisions, file sizes and SHA-256 hashes.
+
+Calls
+Sierra Research, τ-bench / tau2-bench, public voice-v2 simulation outcomes
+for Ava Zero and Phonic 1.1. MIT notice reproduced in LICENSE-sierra.
+https://github.com/sierra-research/tau2-bench/tree/d92229001ad574251e4696545abcae1e74c3edaf
+Counts from https://github.com/tryu-ai/same-call
+We used task success alone and changed the overlap in the alternative record.
+No audio, transcripts or simulation messages are included.
+
+Model ranking and robot policies
+ArmnetBench v0.1, by Armnet. Praveen Selvaraj, Lorenzo Uttini and Ville Kuosmanen.
+https://arxiv.org/abs/2607.24481
+https://arxiv.org/abs/2611.03168
+https://huggingface.co/datasets/armnet/armnetbench_v01_lerobot_so101/tree/1db69c82b589c7172ee31a6b8f7ef58d1fc2c663
+https://huggingface.co/datasets/armnet/armnetbench_v01_lerobot_bimanual_so101/tree/c4841758bd3fd8a7144105930c16c9aa2b4e6920
+Dataset cards declare Apache-2.0. See LICENSE.
+We used aggregates from https://github.com/tryu-ai/robot-shiftmix and
+ranking results from https://github.com/tryu-ai/first-three. Tasks are
+abbreviated, successes counted under a strict convention, two new task mixes
+proposed and dense score ranks grouped by task, policy family and outcome in
+study/ranks.json. The alternative ranking uses an outcome-aware shuffle, not
+new predictions. No image, video or model weights are bundled.
+
+Robot timing
+Klein, Jan-Felix (2026). MoRoOp: A Dataset of Autonomous Mobile Robot Operations
+in Production Logistics (version 1.0.1). KTH Data Repository.
+https://doi.org/10.71775/kth.vx0cq-w7h93
+https://datarepository.kth.se/records/vx0cq-w7h93
+Original data and the adapted observations and graphics in the clock case
+(including embedded, print, prompt, cover and card versions) are licensed
+under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+Aggregates from https://github.com/tryu-ai/robot-queue-replay/tree/main/deadline
+We counted deadline and start states, rewrote the exercise and constructed a
+second distribution. The source mixes laboratory records and generated elements.
+
+Open source
+We recount public pull request events using the open research sample at
+https://github.com/tryu-ai/where-to-contribute. The alternative changes the
+timing. No contributor profiles, pull request bodies or comments are included.
+https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies
+
+Further credits
+Click counts are our own measurements of Dexter-1 0.8B on synthetic pages,
+adapted from https://github.com/tryu-ai/twinclick. Other original examples
+draw on our synthetic files from https://github.com/tryu-ai/robot-data-planner
+and https://github.com/tryu-ai/same-total. Actual orders and clients are absent.
+Local studies used Qwen/Qwen3-0.6B-MLX-4bit, Qwen/Qwen3-4B-MLX-4bit and
+mlx-community/Qwen3.5-4B-MLX-4bit. See bench/models.json for revisions.
+Numbers in the study are our measurements under the stated evaluation rules.
+No model software or weights are redistributed.

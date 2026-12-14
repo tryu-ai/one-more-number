@@ -1,0 +1,5 @@
+# Menu length stress test
+
+Exploratory addition after inspecting the first Qwen3 0.6B aggregate and the heuristic scores, before seeing scores on either larger model or on these extra prompts. The first menu allows the rule “pick the most characters” to choose the informative check in 98 of 144 displays, ties resolved in displayed order. A confound of a short authored quiz can also affect human play.
+
+Rewrite only the question options as short phrases. Hold the character count within each triple exactly equal, including spaces and punctuation. Also hold whitespace-separated English word counts equal. Show both original frames, languages, all orders and all three models. Keep model loading, run order within each family and answer extraction identical. Collect only check selection. Do not change the original record strings or decision outputs. Report losses and gains relative to the original at identical order and frame, including the lexical baseline. This is a wording stress test. It changes syntax, specificity and other features along with length. Token counts may vary. It cannot identify the causal effect of length alone.

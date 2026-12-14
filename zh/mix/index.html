@@ -1,0 +1,1831 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2enmKeLWu/qeSTNhgnxfQVfqC+FuchJHYyOMn/BXFhE='; connect-src 'none'; frame-src 'none'; object-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>总分领先的机械臂，换个班次呢？ · 再问一个数</title>
+<meta name="description" content="套环和堆叠各试 30 次。策略甲分别严格成功 14、13 次，乙分别成功 18、8 次。合计甲 27 次，乙 26 次。下一班只做这两项，共 100 单。 直接用各项实测比例推算，甲在下一班的预计严格成功数高于乙，才算通过。">
+<meta name="theme-color" content="#f8f7ef">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://tryu-ai.github.io/one-more-number/zh/mix/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tryu-ai.github.io/one-more-number/zh/mix/">
+<link rel="alternate" hreflang="en" href="https://tryu-ai.github.io/one-more-number/en/mix/">
+<link rel="alternate" hreflang="x-default" href="https://tryu-ai.github.io/one-more-number/en/mix/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23133e39' d='M0 4h16v32H0z'/%3E%3Cpath fill='%23e66240' d='M21 4a16 16 0 0 1 0 32z'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="再问一个数">
+<meta property="og:url" content="https://tryu-ai.github.io/one-more-number/zh/mix/">
+<meta property="og:title" content="总分领先的机械臂，换个班次呢？ · 再问一个数">
+<meta property="og:description" content="套环和堆叠各试 30 次。策略甲分别严格成功 14、13 次，乙分别成功 18、8 次。合计甲 27 次，乙 26 次。下一班只做这两项，共 100 单。 直接用各项实测比例推算，甲在下一班的预计严格成功数高于乙，才算通过。">
+<meta property="og:image" content="https://tryu-ai.github.io/one-more-number/zh/mix/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="总分领先的机械臂，换个班次呢？ · 再问一个数">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tryu-ai.github.io/one-more-number/zh/mix/preview.png">
+<meta name="twitter:image:alt" content="总分领先的机械臂，换个班次呢？ · 再问一个数">
+<style>:root {
+  --paper: #f8f7ef;
+  --pale: #fffef9;
+  --ink: #143b35;
+  --black: #192e2a;
+  --muted: #4d6860;
+  --rule: #c7d1c7;
+  --accent: #df5e38;
+  --tomato: #a43b21;
+  --mint: #ddf2e9;
+  --lime: #d7ef88;
+  --blush: #fae5d9;
+  --sans:
+    "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Noto Sans CJK SC",
+    sans-serif;
+  --serif: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--sans);
+  font-synthesis: none;
+  color: var(--black);
+  background: var(--paper);
+  font-size: 16px;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+}
+* {
+  box-sizing: border-box;
+}
+::selection {
+  background: #d9ec9c;
+  color: var(--black);
+}
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+button,
+a {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #1362ce;
+  outline-offset: 5px;
+}
+[tabindex="-1"]:focus {
+  outline: none;
+}
+:where(p, h1, h2, h3, strong, small, span, li, b) {
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  font-weight: 720;
+  line-height: 1.17;
+  text-wrap: balance;
+  letter-spacing: -0.035em;
+}
+:lang(zh-Hans) :is(h1, h2, h3) {
+  line-height: 1.31;
+  letter-spacing: 0.005em;
+  line-break: strict;
+}
+h1 {
+  font-size: clamp(2.15rem, 3.4vw, 3.55rem);
+}
+h2 {
+  font-size: clamp(1.6rem, 2.3vw, 2.25rem);
+}
+h3 {
+  font-size: 1.32rem;
+}
+p + p {
+  margin-top: 0.75rem;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+:is(button, a):hover {
+  color: var(--tomato);
+}
+.muted {
+  color: var(--muted);
+}
+.bound {
+  width: min(1152px, calc(100% - 112px));
+  margin: 0 auto;
+}
+.only-js {
+  display: none;
+}
+.enhanced .only-js {
+  display: inline-flex;
+}
+.enhanced .nojs {
+  display: none;
+}
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -120px;
+  background: var(--pale);
+  padding: 10px;
+  z-index: 100;
+}
+.skip:focus {
+  top: 14px;
+}
+.top {
+  border-bottom: 1px solid var(--rule);
+}
+.topin,
+.brand,
+.top nav,
+.tagrow,
+.readrow,
+.steps,
+.steps span,
+.actions,
+.stripe,
+.kind,
+.scrow,
+.footlinks,
+.go {
+  display: flex;
+  align-items: center;
+}
+.topin {
+  height: 82px;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand,
+.top nav a {
+  text-decoration: none;
+}
+.brand {
+  color: var(--ink);
+  gap: 10px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.15;
+}
+:lang(zh-Hans) .brand {
+  letter-spacing: 0.03em;
+}
+.logo,
+.logo svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+  flex: none;
+}
+.top nav {
+  gap: clamp(15px, 2.6vw, 37px);
+  line-height: 1.3;
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+.locale {
+  border: 1px solid #afbeb3;
+  border-radius: 999px;
+  padding: 8px 15px;
+}
+.locale span {
+  color: var(--accent);
+  font-weight: 800;
+}
+.stripe {
+  margin: 26px 0 30px;
+  gap: 18px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.roundnum,
+.balance {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-weight: 500;
+  gap: 5px;
+}
+.roundnum b,
+.balance b {
+  font-weight: 750;
+  color: var(--ink);
+}
+.dots {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 5px;
+  flex: 1;
+  align-items: center;
+}
+.dots i {
+  display: block;
+  background: #d8e0d5;
+  height: 4px;
+  border-radius: 1px;
+}
+.dots i.done {
+  background: #2d755e;
+}
+.dots i.now,
+.dots i.now.done {
+  background: var(--accent);
+  height: 6px;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  gap: clamp(36px, 5.4vw, 90px);
+  align-items: start;
+}
+#brief,
+#station,
+#compare {
+  scroll-margin: 20px;
+}
+#brief {
+  min-width: 0;
+}
+.tagrow {
+  gap: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.91rem;
+}
+.eyebrow {
+  color: var(--tomato);
+  font-size: 0.8rem;
+  letter-spacing: 0.105em;
+  font-weight: 750;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+.topic {
+  background: #e4f0c2;
+  color: var(--ink);
+  padding: 6px 11px;
+  border-radius: 6px;
+}
+.robot.topic {
+  background: #d6ece7;
+}
+.money.topic {
+  background: #f8e1d0;
+}
+.growth.topic {
+  background: #e2e3f5;
+}
+.case-title {
+  margin: 18px 0 25px;
+}
+:lang(zh-Hans) .case-title {
+  font-size: clamp(2rem, 3.04vw, 2.9rem);
+}
+.plate {
+  background-color: var(--ink);
+  background-image: radial-gradient(#ffffff22 0.9px, transparent 1px);
+  background-size: 14px 14px;
+  border-radius: 17px;
+  min-height: 154px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--pale);
+  padding: 0 21px 0 30px;
+  overflow: hidden;
+  gap: 8px;
+}
+.plate svg {
+  width: 36%;
+  max-width: 181px;
+  flex: none;
+  display: block;
+}
+.mass {
+  font-size: clamp(2.3rem, 4.5vw, 4.2rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+.unit {
+  font-size: 0.96rem;
+  margin-top: 9px;
+  font-weight: 550;
+  line-height: 1.32;
+}
+.setup,
+.rule {
+  font-size: 1.11rem;
+  line-height: 1.62;
+  margin-top: 22px;
+}
+.rule {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 14px;
+  font-weight: 530;
+}
+.rule b {
+  color: var(--tomato);
+  white-space: nowrap;
+  font-size: 0.94em;
+}
+.rule span {
+  font-weight: 610;
+}
+#station {
+  min-width: 0;
+}
+.askbox {
+  padding: clamp(24px, 2.75vw, 40px);
+  background: var(--pale);
+  border-radius: 22px;
+  border: 1.25px solid #b6c7bb;
+  box-shadow: 0 6px 0 #e7ebe1;
+}
+.steps {
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 28px;
+  padding-bottom: 21px;
+  border-bottom: 1px solid var(--rule);
+}
+.steps span {
+  gap: 7px;
+  color: #52695e;
+  font-size: 0.89rem;
+  font-weight: 510;
+}
+.steps span.on {
+  color: var(--ink);
+  font-weight: 700;
+}
+.steps b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  font-size: 0.82rem;
+  line-height: 1;
+  background: #edf1e9;
+}
+.steps .on b {
+  color: var(--lime);
+  background: var(--ink);
+}
+.steps .was b {
+  color: var(--ink);
+  background: var(--lime);
+}
+.askbox h2 {
+  font-size: clamp(1.5rem, 2.3vw, 2.08rem);
+}
+.prompt {
+  margin-top: 8px;
+  color: var(--muted);
+}
+.menu {
+  display: grid;
+  gap: 12px;
+  margin-top: 23px;
+}
+.option {
+  border: 1.25px solid #bacac0;
+  min-height: 66px;
+  border-radius: 12px;
+  padding: 13px 16px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  font-size: 1.06rem;
+  line-height: 1.37;
+  font-weight: 650;
+  color: var(--ink);
+  background: var(--pale);
+  transition:
+    background-color 0.16s ease,
+    border-color 0.15s ease,
+    transform 0.16s ease;
+}
+.option kbd {
+  font-family: var(--mono);
+  border: 1px solid #ccd7cb;
+  background: var(--paper);
+  min-width: 29px;
+  line-height: 1;
+  padding: 7px;
+  text-align: center;
+  font-size: 0.84rem;
+  border-radius: 6px;
+}
+.arrow {
+  font-family: Arial, sans-serif;
+  font-size: 1.25rem;
+  color: #59736a;
+}
+@media (hover: hover) {
+  .option:hover,
+  .option:focus-visible {
+    border-color: var(--ink);
+    color: var(--ink);
+    background: #f0f7d3;
+    transform: translateY(-2px);
+  }
+  .option:hover kbd,
+  .option:focus-visible kbd {
+    background: var(--ink);
+    color: var(--lime);
+    border-color: var(--ink);
+  }
+  .casepick:hover {
+    background: #ebefdf;
+  }
+}
+.asidehint {
+  margin-top: 22px;
+  font-size: 0.89rem;
+  color: var(--muted);
+}
+.asidehint span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.52em;
+}
+.asidehint span:before {
+  content: "";
+  display: inline-block;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  flex: none;
+}
+.sheet {
+  padding: 16px 18px;
+  background: #eff3e7;
+  border-radius: 11px;
+  margin-bottom: 20px;
+}
+.sheet small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+.sheet p {
+  margin-top: 5px;
+}
+[data-phase="1"] .menu {
+  margin-top: 16px;
+  gap: 9px;
+}
+[data-phase="1"] .option {
+  min-height: 50px;
+  padding-block: 9px;
+}
+[data-phase="1"] .steps,
+[data-phase="2"] .steps {
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+}
+[data-phase="2"] .sheet {
+  margin: 20px 0;
+}
+.points {
+  color: var(--muted);
+  margin-bottom: 10px;
+  font-size: 1.4rem;
+  line-height: 1.12;
+}
+.points strong {
+  font-size: 2.6rem;
+  color: var(--ink);
+}
+[data-phase="2"] h2 + p {
+  margin-top: 12px;
+}
+.go {
+  display: inline-flex;
+  text-decoration: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ink);
+  min-height: 46px;
+  gap: 16px;
+  background: var(--ink);
+  color: var(--pale);
+  padding: 12px 20px;
+  font-weight: 650;
+  border-radius: 9px;
+  line-height: 1.28;
+}
+.go:hover {
+  background: #245c51;
+  color: #fff;
+}
+.go.small {
+  font-size: 0.95rem;
+}
+.quiet {
+  font-weight: 600;
+}
+.readrow,
+.footlinks {
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.simple-questions {
+  margin: 20px 0;
+  padding: 0 0 0 1.5rem;
+}
+.simple-questions li + li {
+  margin-top: 13px;
+}
+.plain-solution {
+  margin-top: 24px;
+  border: 1px solid #acbbae;
+  padding: 25px;
+  border-radius: 15px;
+}
+.plain-solution h2 {
+  margin: 18px 0;
+}
+.plain-solution > p {
+  margin: 14px 0;
+}
+.debrief {
+  margin-top: 40px;
+  border-top: 1px solid var(--rule);
+  padding-top: 30px;
+}
+.debrief h2 {
+  margin: 10px 0 24px;
+  max-width: 880px;
+}
+.worlds,
+.lesson,
+.promos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.world {
+  padding: 26px 28px;
+  border-radius: 17px;
+}
+.world.w0 {
+  background: var(--mint);
+}
+.world.w1 {
+  background: var(--blush);
+}
+.kind {
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ink);
+}
+.kind small {
+  font-weight: 500;
+  color: #3d5b51;
+}
+.seal {
+  display: inline-block;
+  font-size: 0.9rem;
+  background: var(--ink);
+  padding: 4px 10px;
+  border-radius: 5px;
+  color: white;
+  margin: 20px 0 8px;
+  font-weight: 650;
+}
+.w1 .seal {
+  background: #96391f;
+}
+.world h3 {
+  font-size: clamp(2rem, 3.36vw, 3.4rem);
+  line-height: 1.15;
+}
+.world.w1 h3 {
+  color: #863b22;
+}
+.world .muted {
+  font-weight: 600;
+  color: #38544d;
+  margin-top: 4px;
+}
+.world p + p {
+  margin-top: 14px;
+}
+.arithmetic {
+  padding-top: 12px;
+  border-top: 1px solid #24342930;
+}
+.lesson {
+  margin: 24px 0;
+}
+.lesson > div {
+  padding: 6px 28px 6px 2px;
+}
+.lesson p {
+  margin: 9px 0 15px;
+}
+.otherfacts {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+.otherfacts summary {
+  color: var(--ink);
+}
+.takeaway {
+  font-size: 1.16rem;
+}
+.origin {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 0.91rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+}
+.origin p {
+  margin: 8px 0;
+  max-width: 900px;
+}
+.refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 14px;
+}
+.refs a {
+  overflow-wrap: anywhere;
+}
+.enhanced .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 24px;
+  margin-top: 26px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.actions a,
+.actions button {
+  text-decoration: none;
+  font-weight: 570;
+}
+#seed {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+#catalog {
+  scroll-margin-top: 16px;
+}
+.catalog {
+  padding: 34px 0 0;
+  margin-top: 42px;
+  border-top: 1px solid var(--rule);
+}
+.sec {
+  margin-bottom: 25px;
+}
+.sec h2,
+.promos h2 {
+  margin: 8px 0;
+}
+.sec p,
+.promos p {
+  color: var(--muted);
+}
+.shelf {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 32px;
+  row-gap: 0;
+}
+.casepick {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 17px;
+  text-decoration: none;
+  border-top: 1px solid var(--rule);
+  padding: 19px 10px 19px 0;
+}
+.casepick[aria-current="true"] .smallno {
+  color: var(--tomato);
+}
+.smallno {
+  font-size: 1.45rem;
+  line-height: 1;
+  font-family: var(--mono);
+  color: #52695e;
+}
+.cname small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.cname b {
+  font-weight: 650;
+  line-height: 1.34;
+}
+.scorebadge {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.solved .scorebadge {
+  background: #deefcf;
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: var(--ink);
+}
+.promos {
+  margin: 52px 0;
+}
+.promos > div {
+  background: #e6edda;
+  padding: 32px 34px;
+  border-radius: 17px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.promos > div + div {
+  background: #e4ebe9;
+}
+.promos h2 {
+  font-size: 1.68rem;
+}
+.promos p {
+  margin-bottom: 20px;
+}
+.promos .go {
+  margin-top: auto;
+}
+.foot {
+  border-top: 1px solid var(--rule);
+  padding: 28px 0 44px;
+  font-size: 0.88rem;
+}
+.foot p {
+  color: var(--muted);
+  margin-top: 5px;
+}
+.footlinks {
+  margin-bottom: 16px;
+}
+.footlinks a {
+  color: var(--ink);
+  font-weight: 650;
+}
+dialog {
+  max-width: min(92vw, 480px);
+  background: var(--pale);
+  color: var(--black);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  padding: 30px;
+}
+dialog::backdrop {
+  background: #031d1aba;
+}
+dialog h2,
+dialog p {
+  margin-bottom: 16px;
+}
+.close {
+  font-size: 1.7rem;
+}
+.scrow {
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+  padding: 12px 0;
+}
+dialog #ack {
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+#toast {
+  opacity: 0;
+  position: fixed;
+  pointer-events: none;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 6px);
+  background: var(--ink);
+  color: white;
+  font-weight: 620;
+  padding: 12px 20px;
+  text-align: center;
+  border-radius: 10px;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+#toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (max-width: 1070px) {
+  .bound {
+    width: calc(100% - 72px);
+  }
+  .split {
+    gap: 32px;
+    grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
+  }
+  .setup,
+  .rule,
+  .option {
+    font-size: 1rem;
+  }
+  .setup,
+  .rule {
+    line-height: 1.52;
+  }
+  .plate {
+    min-height: 126px;
+    padding: 8px 16px 8px 21px;
+  }
+  .option {
+    gap: 11px;
+  }
+  .steps {
+    margin-bottom: 24px;
+  }
+}
+@media (max-width: 850px) {
+  .bound {
+    width: min(640px, calc(100% - 44px));
+  }
+  .topin {
+    height: 70px;
+  }
+  .brand {
+    font-size: 1.18rem;
+  }
+  .top nav {
+    gap: 14px;
+    font-size: 0.86rem;
+  }
+  .split {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .plate {
+    min-height: 106px;
+  }
+  .plate svg {
+    width: 120px;
+  }
+  .setup {
+    margin-top: 16px;
+  }
+  .case-title {
+    margin: 14px 0 18px;
+  }
+  .mass {
+    font-size: 2.8rem;
+  }
+  .stripe {
+    margin: 17px 0 22px;
+  }
+  .worlds,
+  .lesson,
+  .promos,
+  .shelf {
+    grid-template-columns: 1fr;
+  }
+  .worlds,
+  .lesson,
+  .promos {
+    gap: 14px;
+  }
+  .promos {
+    margin: 32px 0;
+  }
+  .steps {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+  }
+  .askbox {
+    padding: 24px;
+  }
+  .option {
+    min-height: 55px;
+  }
+  .menu {
+    margin-top: 18px;
+  }
+  .footlinks {
+    gap: 12px 19px;
+  }
+  .top nav #how {
+    display: none;
+  }
+}
+@media (max-width: 610px) {
+  .bound {
+    width: calc(100% - 36px);
+  }
+  .topin {
+    height: 60px;
+    gap: 11px;
+  }
+  .brand {
+    gap: 6px;
+    font-size: 1.05rem;
+  }
+  .logo,
+  .logo svg {
+    width: 26px;
+    height: 26px;
+  }
+  .top nav {
+    gap: 12px;
+    font-size: 0.83rem;
+  }
+  .top nav .nav-class,
+  .top nav .nav-lab {
+    display: none;
+  }
+  .top nav #how {
+    display: inline-flex;
+  }
+  .locale {
+    padding: 6px 10px;
+  }
+  .locale span {
+    display: none;
+  }
+  .stripe {
+    margin: 15px 0 16px;
+    gap: 11px;
+    font-size: 0.82rem;
+  }
+  .dots {
+    gap: 3px;
+  }
+  .dots i {
+    height: 3px;
+  }
+  .dots i.now {
+    height: 5px;
+  }
+  .topic,
+  .eyebrow {
+    font-size: 0.74rem;
+  }
+  .topic {
+    padding: 4px 9px;
+  }
+  .tagrow {
+    font-size: 0.84rem;
+  }
+  .case-title,
+  :lang(zh-Hans) .case-title {
+    font-size: clamp(1.53rem, 6.4vw, 2.04rem);
+    margin: 10px 0 13px;
+  }
+  .plate {
+    padding: 0 13px 0 18px;
+    border-radius: 12px;
+    min-height: 88px;
+  }
+  .plate svg {
+    width: 102px;
+    max-width: 35%;
+  }
+  .mass {
+    font-size: 2.25rem;
+  }
+  .unit {
+    font-size: 0.8rem;
+    margin-top: 5px;
+  }
+  .setup,
+  .rule {
+    font-size: 1rem;
+    line-height: 1.48;
+    margin-top: 13px;
+  }
+  .rule {
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .rule b {
+    font-size: 0.91rem;
+  }
+  .split {
+    gap: 17px;
+  }
+  .askbox {
+    border-radius: 16px;
+    padding: 17px;
+    box-shadow: 0 4px 0 #e7ebe1;
+  }
+  .steps {
+    margin-bottom: 13px;
+    padding-bottom: 12px;
+  }
+  .steps span {
+    font-size: 0.8rem;
+    gap: 5px;
+  }
+  .steps b {
+    height: 22px;
+    width: 22px;
+    font-size: 0.75rem;
+  }
+  .askbox h2,
+  .promos h2,
+  h2 {
+    font-size: 1.42rem;
+  }
+  .menu {
+    margin-top: 13px;
+    gap: 9px;
+  }
+  .prompt {
+    margin-top: 4px;
+    font-size: 0.93rem;
+  }
+  .option {
+    min-height: 50px;
+    padding: 10px 12px;
+    gap: 10px;
+    font-size: 0.975rem;
+    border-radius: 9px;
+  }
+  .option kbd {
+    min-width: 24px;
+    padding: 5px;
+  }
+  .asidehint {
+    margin-top: 14px;
+    font-size: 0.82rem;
+  }
+  .world {
+    padding: 19px 21px;
+  }
+  .enhanced .actions {
+    gap: 7px 13px;
+    font-size: 0.82rem;
+  }
+  .catalog {
+    margin-top: 25px;
+    padding-top: 24px;
+  }
+  .casepick {
+    padding: 15px 6px 15px 0;
+    gap: 13px;
+  }
+  .smallno {
+    font-size: 1.2rem;
+  }
+  .promos > div {
+    padding: 22px;
+  }
+  .sheet {
+    padding: 14px;
+  }
+  .foot {
+    font-size: 0.825rem;
+  }
+  .scrow {
+    gap: 6px;
+  }
+  dialog {
+    padding: 23px;
+  }
+}
+@media (max-width: 420px) {
+  .top nav #how {
+    display: none;
+  }
+  .top nav .locale {
+    padding: 6px 9px;
+  }
+  .topin {
+    gap: 7px;
+  }
+  .top nav {
+    gap: 9px;
+  }
+  .brand {
+    letter-spacing: -0.045em;
+    font-size: 0.99rem;
+  }
+  #seed {
+    margin-left: 0;
+  }
+  .unit {
+    max-width: 184px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media print {
+  .skip,
+  .actions,
+  .top nav,
+  .catalog,
+  .promos,
+  .foot,
+  .steps,
+  .asidehint,
+  .stripe,
+  .readrow,
+  dialog,
+  #toast {
+    display: none !important;
+  }
+  .bound {
+    width: 100%;
+    max-width: none;
+  }
+  .topin {
+    height: 48px;
+  }
+  .split {
+    display: block;
+  }
+  .askbox {
+    box-shadow: none;
+    margin-top: 16px;
+  }
+  .plate {
+    background: white;
+    border: 1px solid;
+    color: var(--ink);
+  }
+  .mass {
+    color: var(--ink);
+  }
+  #brief,
+  .world,
+  .askbox {
+    break-inside: avoid;
+  }
+}
+
+/* The source plus the counterexample are visible together after the choice. */
+.plot {
+  margin: 18px 0;
+  font-size: 0.93rem;
+  font-variant-numeric: tabular-nums;
+}
+.plot table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.plot caption {
+  font-weight: 650;
+  text-align: left;
+  margin-bottom: 7px;
+}
+.plot td,
+.plot th {
+  padding: 6px 4px;
+  text-align: center;
+  background: #fff9;
+  border: 1px solid #20453427;
+  overflow-wrap: anywhere;
+}
+.plot thead th,
+.plot tbody th {
+  background: #ffffff50;
+}
+.plot .units {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+.plot .units > div {
+  padding: 6px;
+  background: #fffa;
+  border: 1px solid #143b3528;
+  border-radius: 6px;
+  text-align: center;
+}
+.units small,
+.units strong {
+  display: block;
+}
+.units strong {
+  font-size: 1.2rem;
+}
+.segments {
+  display: flex;
+  width: 100%;
+  margin-top: 10px;
+  height: 17px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.legend {
+  display: flex;
+  margin-top: 8px;
+  flex-wrap: wrap;
+  gap: 4px 15px;
+  font-size: 0.86rem;
+}
+.legend i {
+  display: inline-block;
+  height: 10px;
+  width: 10px;
+  border-radius: 2px;
+  margin-right: 5px;
+}
+.s0 {
+  background: #236351;
+}
+.s1 {
+  background: repeating-linear-gradient(135deg, #b44c30 0 4px, #e37954 4px 6px);
+}
+.s2 {
+  background: #6b5cac;
+}
+.balancebars {
+  margin: 11px 0 0;
+  display: grid;
+  grid-template-columns: auto 1fr 3.6rem;
+  align-items: center;
+  gap: 4px 14px;
+  font-size: 0.87rem;
+}
+.balancebars b {
+  text-align: right;
+}
+.balancebars > div {
+  position: relative;
+  height: 14px;
+  background: #fff7;
+}
+.balancebars > div:before {
+  position: absolute;
+  content: "";
+  height: 100%;
+  left: 50%;
+  border-left: 1px solid #526e66;
+}
+.balancebars i {
+  position: absolute;
+  top: 1px;
+  height: 12px;
+  min-width: 1px;
+}
+.balancebars .pos {
+  left: 50%;
+  background: #20614a;
+}
+.balancebars .neg {
+  right: 50%;
+  background: #b34220;
+}
+.recap {
+  display: none;
+}
+@media (max-width: 850px) {
+  .recap {
+    display: block;
+    font-size: 0.935rem;
+    margin: 12px 0;
+  }
+  .recap strong {
+    color: var(--tomato);
+  }
+  .top nav #how {
+    display: inline-flex;
+  }
+  .top nav {
+    gap: 12px;
+  }
+}
+@media (max-width: 610px) {
+  .top nav #how {
+    font-size: 0;
+    display: grid;
+    width: 29px;
+    height: 29px;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid #a8b5ae;
+  }
+  .top nav #how:after {
+    content: "?";
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .plot table {
+    font-size: 0.82rem;
+  }
+  .plot td,
+  .plot th {
+    padding: 4px 2px;
+  }
+}
+@media (max-width: 420px) {
+  .top nav {
+    gap: 9px;
+  }
+}
+@media (max-width: 360px) {
+  .top nav {
+    gap: 6px;
+  }
+  .top nav .nav-cases {
+    font-size: 0.77rem;
+  }
+  .brand {
+    font-size: 0.92rem;
+  }
+  .logo,
+  .logo svg {
+    width: 23px;
+    height: 23px;
+  }
+  .locale {
+    font-size: 0.79rem;
+  }
+}</style>
+</head>
+<body class="play">
+    <a class="skip" href="#main">跳到题目</a><header class="top"><div class="bound topin"><a class="brand file-link" href="../../zh/index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><path fill="#133e39" d="M0 4h16v32H0z"/><path fill="#e66240" d="M21 4a16 16 0 0 1 0 32z"/><circle fill="#f8f7ef" cx="8" cy="13" r="3"/></svg></span><span>再问一个数</span></a><nav aria-label="题目导航"><a class="nav-cases" href="#catalog">全部题目</a><a class="nav-class file-link" href="../../zh/class/index.html">课堂版</a><a class="nav-lab file-link" href="../../zh/lab/index.html">模型实测</a><button class="only-js quiet" id="how" aria-haspopup="dialog">玩法</button><a lang="en" hreflang="en" class="locale file-link" href="../../en/mix/index.html">EN <span aria-hidden="true">↗</span></a></nav></div></header>
+    <main class="bound" id="main">
+    <section id="play" class="playzone" aria-label="开始">
+      <div class="stripe"><div class="roundnum"><b id="num">08</b> / 12</div>
+       <div id="dots" class="dots" aria-hidden="true"></div>
+       <button class="quiet only-js balance" id="balance" type="button">得分 <b id="tally">0</b> / 24</button>
+       <span class="nojs">同样的数字，相反的决定</span></div>
+      <div class="split" id="split">
+        <article id="brief"><div class="tagrow"><span class="eyebrow topic robot">机器人</span><span>策略选型</span></div>
+<h1 class="case-title" tabindex="-1">总分领先的机械臂，换个班次呢？</h1>
+<div class="plate"><div><div class="mass">27 / 26</div><div class="unit">两种策略的严格成功次数</div></div><svg viewBox="0 0 180 146" aria-hidden="true" focusable="false"><g stroke="#133e39" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="none" transform="rotate(0 90 73)"><rect x="15" y="107" width="57" height="16" rx="5" fill="#82d5ba"/><path d="M32 106l18-63 15 11-12 52z" stroke="#133e39" stroke-width="3" fill="#d7ef88"/><path d="M52 31l73 18-3 18L47 52z" stroke="#133e39" stroke-width="3" fill="#fcfbf4"/><circle cx="53" cy="42" r="16" fill="#ff9976"/><circle cx="53" cy="42" r="5" fill="#133e39"/><path d="M108 57v18h25V57Z" stroke="#133e39" stroke-width="3" fill="#d7ef88"/><path d="M109 76l-9 8v12m32-20 9 8v12" stroke="#82d5ba" stroke-width="6" fill="none"/><circle cx="120" cy="100" r="12" fill="#ff9976"/><path d="M93 123h53" stroke="#fcfbf4" stroke-width="4" fill="none"/><path d="M78 74q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10" stroke="none" fill="#d7ef88"/></g></svg></div>
+<p class="setup">套环和堆叠各试 30 次。策略甲分别严格成功 14、13 次，乙分别成功 18、8 次。合计甲 27 次，乙 26 次。下一班只做这两项，共 100 单。</p>
+<p class="rule"><b>条件</b><span>直接用各项实测比例推算，甲在下一班的预计严格成功数高于乙，才算通过。</span></p></article>
+        <section id="station" aria-label="只能再查一项"><div class="askbox"><p class="stepname">只能再查一项</p>
+<h2>你会查哪一项？</h2><ol class="simple-questions"><li>两种策略各有多少次试验未严格成功？</li><li>两项任务各有多少次严格成功，合并策略看？</li><li>下一班的套环和堆叠各有多少单？</li></ol><p class="muted">当前关闭了脚本。先在心里选一个问题，再展开解法。</p></div></section>
+      </div>
+      <div id="reveal">
+      <details class="plain-solution"><summary>看两个版本的解法</summary><h2>下一班的套环和堆叠各有多少单？</h2><div class="worlds"><section class="world w0">
+<span class="kind">通过 · 构造示例</span>
+<h3>+10.67</h3><p class="muted">甲减乙的预计成功数</p>
+<p>套环 20 单，堆叠 80 单。</p><div class="plot"><table><caption>订单组合和试验结果</caption><thead><tr><th scope="col">任务</th><th scope="col">订单</th><th scope="col">甲</th><th scope="col">乙</th></tr></thead><tbody><tr><th scope="row">套环</th><td>20</td><td>14 / 30</td><td>18 / 30</td></tr><tr><th scope="row">堆叠</th><td>80</td><td>13 / 30</td><td>8 / 30</td></tr></tbody></table></div><p>甲比乙多 (80 × 5 − 20 × 4) ÷ 30 ≈ 10.67 单。</p></section><section class="world w1">
+<span class="kind">未通过 · 构造示例</span>
+<h3>−7.33</h3><p class="muted">甲减乙的预计成功数</p>
+<p>套环 80 单，堆叠 20 单。</p><div class="plot"><table><caption>订单组合和试验结果</caption><thead><tr><th scope="col">任务</th><th scope="col">订单</th><th scope="col">甲</th><th scope="col">乙</th></tr></thead><tbody><tr><th scope="row">套环</th><td>80</td><td>14 / 30</td><td>18 / 30</td></tr><tr><th scope="row">堆叠</th><td>20</td><td>13 / 30</td><td>8 / 30</td></tr></tbody></table></div><p>甲比乙少 (80 × 4 − 20 × 5) ÷ 30 ≈ 7.33 单。</p></section></div>
+<p>过去试验的合计数不会告诉你下一班接什么。小样本比例只是本题的计算输入。</p><p><strong>把真实订单比例写进复测计划，并留出检查不确定性的预算。</strong></p><aside class="origin"><b>来源与限制</b><p>历史计数来自 ArmnetBench v0.1 的 π0.5 和 GR00T N1.7。两个班次均为假设，不能据此预测部署表现。</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://github.com/tryu-ai/robot-shiftmix/blob/9da09088ea98d15a4befbede878d1d968eb10a2a/data/armnet.csv">armnet.csv</a><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2611.03168">ArmnetBench</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/tryu-ai/one-more-number/blob/main/NOTICE">署名与改动</a></div><a class="go small" href="https://tryu-ai.github.io/robot-shiftmix/#zh" target="_blank" rel="noopener noreferrer">用原工具复算 ↗</a></aside></details>
+      </div>
+      <div id="after" class="only-js actions">
+        <a id="perma" href="../../zh/mix/index.html">固定题目链接 <span aria-hidden="true">↗</span></a>
+        <button id="copy" type="button">分享同一局 <span aria-hidden="true">⧉</span></button>
+        <a id="poster" href="../../zh/mix/pair.png" download rel="noopener noreferrer">双人题卡 <span aria-hidden="true">↓</span></a>
+        <span id="seed"></span>
+      </div>
+    </section>
+    <section id="catalog" class="catalog"><div class="sec">
+<span class="eyebrow">12 / 12</span>
+<h2>哪一个数会改变决定？</h2><p>12 个案例，每题最多 2 分。点任一题继续本局。</p></div><div class="shelf"><a href="../../zh/calls/index.html" class="casepick ai" data-case="0">
+<span class="smallno">01</span>
+<span class="cname"><small>语音替换</small><b>换掉接线员，会丢掉多少旧能力？</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../zh/cash/index.html" class="casepick money" data-case="1">
+<span class="smallno">02</span>
+<span class="cname"><small>付款先后</small><b>纸面赚 840，钱够撑到交付吗？</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../zh/click/index.html" class="casepick ai" data-case="2">
+<span class="smallno">03</span>
+<span class="cname"><small>界面测试</small><b>总命中接近九成，四种界面都合格吗？</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../zh/renew/index.html" class="casepick growth" data-case="3">
+<span class="smallno">04</span>
+<span class="cname"><small>订阅留存</small><b>付费客户涨了两成，老客户还在吗？</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../zh/stock/index.html" class="casepick robot" data-case="4">
+<span class="smallno">05</span>
+<span class="cname"><small>采集限额</small><b>80 条合格记录，交得出 50 条吗？</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../zh/payout/index.html" class="casepick money" data-case="5">
+<span class="smallno">06</span>
+<span class="cname"><small>结算明细</small><b>两张结算单，能直接销账吗？</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../zh/merge/index.html" class="casepick growth" data-case="6">
+<span class="smallno">07</span>
+<span class="cname"><small>开源协作</small><b>一个月合了 139 份，首周呢？</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../zh/mix/index.html" class="casepick robot" data-case="7">
+<span class="smallno">08</span>
+<span class="cname"><small>策略选型</small><b>总分领先的机械臂，换个班次呢？</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../zh/reach/index.html" class="casepick growth" data-case="8">
+<span class="smallno">09</span>
+<span class="cname"><small>推广效果</small><b>两场各触达 5,000 人，成本达标吗？</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../zh/clock/index.html" class="casepick robot" data-case="9">
+<span class="smallno">10</span>
+<span class="cname"><small>交付期限</small><b>开工后快到极限，还来得及吗？</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../zh/repeat/index.html" class="casepick ai" data-case="10">
+<span class="smallno">11</span>
+<span class="cname"><small>反复执行</small><b>每次九成五，连续做五次呢？</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a><a href="../../zh/rank/index.html" class="casepick ai" data-case="11">
+<span class="smallno">12</span>
+<span class="cname"><small>预测排名</small><b>总排名不错，同一任务还能分对吗？</b></span>
+<span class="scorebadge" aria-hidden="true">↗</span></a></div></section>
+    <section class="promos"><div><span class="eyebrow">课堂版</span><h2>把两个版本分给两组人</h2>
+<p>一组读通过版本，另一组读未通过版本。先隐藏答案，比较两组为什么选了同一个问题，却给出相反结论。</p><a class="go file-link" href="../../zh/class/index.html">打印练习单和答案 ↗</a></div>
+<div><span class="eyebrow">模型实测</span><h2>问到了，能判对吗？</h2>
+<p>看三款本机模型面对这 12 道题的表现。对照问题长度、选项顺序和推理预算。</p><a class="go file-link" href="../../zh/lab/index.html">查看数据和方法 ↗</a></div></section>
+    </main>
+    <footer class="bound foot">
+<div class="footlinks"><a href="https://github.com/tryu-ai/one-more-number">开源代码 ↗</a>
+<a class="file-link" href="../../zh/index.html" download="one-more-zh.html">下载离线版 ↓</a>
+<a href="https://github.com/tryu-ai/one-more-number/blob/main/CONTRIBUTING.md">提交虚构反例 ↗</a></div>
+<p>离线版保留全部 12 题和答案，外部链接需要联网。</p><p>作答只留在当前页面，无账号、广告或分析脚本。网站托管方可能记录常规访问。</p><p>练习题的判断标准均为教学设定。真实记录与构造情景在解题页分列。</p><p>由 tryu-ai 独立制作，使用了 AI 辅助。 · 2026</p>
+</footer>
+    <dialog id="help" aria-labelledby="help-title">
+      <h2 id="help-title">玩法</h2>
+      <p>同一份题面有两份底稿，结论相反。先选择查什么，再按得到的记录作答。</p><p>找到关键问题得 1 分。按已有证据判对再得 1 分。证据不足时，承认不知道也得判断分。</p><p>每局只计每题第一次作答。切换页面或刷新后成绩清空。键盘可用 1、2、3。</p>
+      <p class="muted">分享同一局的链接只带题目和出题码。双人题卡另有两个固定码，选项顺序相同，关键记录不同。</p>
+      <form method="dialog"><button class="go">明白了</button></form>
+    </dialog>
+    <dialog id="results" aria-labelledby="rtitle"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="application/json" id="config">{"z":{"all":"全部题目","play":"开始","credit":"来源与限制","lab":"模型实测","guide":"课堂版","how":"玩法","lang":"EN","skip":"跳到题目","source":"开源代码","download":"下载离线版","open":"用原工具复算","change":"更换问题","record":"补充记录","context":"条件","one":"只能再查一项","debrief":"对照两个版本","answered":"两种结论","step1":"选问题","step2":"做判断","step3":"看反例","pick":"你会查哪一项？","hint":"只能查一项。选最可能改变判断的那项。","judge":"现在能下结论吗？","limited":"只用题面和你查到的这条记录。","stuck":"关键事实还没出现","yes":"通过","no":"未通过","unable":"证据不足","full":"选到了关键问题，判断也正确。","half":"问到了关键事实，再看一遍计算。","wise":"证据确实不足。还缺哪一项？","guess":"这条记录还不能支持判断。","yours":"你遇到的版本","other":"另一种可能","correct":"正确选择","yourChoice":"你选择了","key":"关键问题","tip":"带到下一次决策","next":"下一题","wrap":"查看成绩","allDone":"已完成 12 题","try":"重做这题","score":"得分","fact":"对照","explain":"为什么还不够","proof":"验算","print":"打印或保存 PDF","paper":"同一题的课堂练习","both":"看两个版本的解法","without":"当前关闭了脚本。先在心里选一个问题，再展开解法。","perma":"固定题目链接","poster":"双人题卡","copy":"复制题目链接","copied":"题目链接已复制","share":"分享同一局","scorecopy":"复制成绩文字","scorecopied":"成绩已复制","sharehint":"分享同一局的链接只带题目和出题码。双人题卡另有两个固定码，选项顺序相同，关键记录不同。","round":"出题码","more":"换一组出题顺序","roundtext":"同一份题面有两份底稿，结论相反。先选择查什么，再按得到的记录作答。","point":"找到关键问题得 1 分。按已有证据判对再得 1 分。证据不足时，承认不知道也得判断分。","memory":"每局只计每题第一次作答。切换页面或刷新后成绩清空。键盘可用 1、2、3。","privacy":"作答只留在当前页面，无账号、广告或分析脚本。网站托管方可能记录常规访问。","close":"明白了","indexHeading":"哪一个数会改变决定？","indexText":"12 个案例，每题最多 2 分。点任一题继续本局。","team":"把两个版本分给两组人","teachText":"一组读通过版本，另一组读未通过版本。先隐藏答案，比较两组为什么选了同一个问题，却给出相反结论。","teacher":"打印练习单和答案","experiment":"问到了，能判对吗？","studyText":"看三款本机模型面对这 12 道题的表现。对照问题长度、选项顺序和推理预算。","evidence":"查看数据和方法","disclaimer":"练习题的判断标准均为教学设定。真实记录与构造情景在解题页分列。","feedback":"提交虚构反例","independent":"由 tryu-ai 独立制作，使用了 AI 辅助。","noted":"原记录","invent":"构造示例","offline":"已在离线文件中。外部链接需要联网。","network":"离线版保留全部 12 题和答案，外部链接需要联网。","checkdone":"已完成","first":"首次得分","roundDone":"你找到了几个关键问题？","qtotal":"找到关键问题","jtotal":"判断有证据","replay":"返回这题","report":"本局成绩","answerKey":"两份底稿","newConfirm":"换一局将清空本局分数。继续吗？","logic":"只查这一项，能分清两种情况吗？","browser":"旧浏览器可以展开静态解法。","stay":"同一页面里可任选下一题。","jump":"题目导航","firstOnly":"本次练习不改动初次得分。","routines":"从一张记录，到另一个结论"},"deck":[{"id":"calls","number":"01","stat":"786","tag":"语音替换","theme":"ai","topic":"智能体","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(-9 90 73)\">\u003cpath d=\"M36 87V72a52 52 0 1 1 104 0v15h-13V70a39 39 0 1 0-78 0v17Z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#fcfbf4\"/>\u003cpath d=\"M134 96q0 29-38 29\" stroke=\"#d7ef88\" stroke-width=\"5\" fill=\"none\"/>\u003crect x=\"78\" y=\"119\" width=\"24\" height=\"11\" rx=\"8\" fill=\"#ff9976\"/>\u003crect x=\"24\" y=\"66\" width=\"25\" height=\"40\" rx=\"8\" fill=\"#d7ef88\"/>\u003crect x=\"44\" y=\"60\" width=\"14\" height=\"52\" rx=\"8\" fill=\"#82d5ba\"/>\u003crect x=\"126\" y=\"66\" width=\"25\" height=\"40\" rx=\"8\" fill=\"#d7ef88\"/>\u003crect x=\"117\" y=\"60\" width=\"14\" height=\"52\" rx=\"8\" fill=\"#82d5ba\"/>\u003cpath d=\"M68 84v-4m10 13V70m10 31V60m10 32V71m10 15V77\" stroke=\"#ff9976\" stroke-width=\"5\" fill=\"none\"/>\u003cpath d=\"M148 22q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003c/g>\u003c/svg>","title":"换掉接线员，会丢掉多少旧能力？","head":"同一批 900 道模拟来电，甲和乙各完成了 786 道。每题对每个系统只有完成、没完成两种结果。","rule":"甲换成乙，原来能完成、换后没完成的题不超过 50 道，才算通过。","caption":"两套系统各完成的题数","choices":["双方共同完成的题数","乙方合计漏掉的题数","每种语言分到的题数"],"q":["两边都完成了多少道？","乙一共漏掉多少道？","按语言分，各有多少题？"],"answers":[["甲和乙都完成了 755 道相同的题。","甲和乙都完成了 719 道相同的题。"],["乙有 114 道没完成。","乙有 114 道没完成。"],["6 种语言，每种 150 道。","6 种语言，每种 150 道。"]],"math":["786 − 755 = 31。乙也补回了另外 31 道。","786 − 719 = 67。乙也补回了另外 67 道。"],"results":["31 道","67 道"],"label":"丢掉的题","why":"乙的总失误和每种语言的题量都没有标出哪些题在甲手里做成了。","tip":"换模型前，用同一组输入列出新错和新对的明细。","credit":"未通过的一侧来自 Sierra τ³-Voice 的 Ava Zero 和 Phonic 1.1 公开模拟结果。每题每套系统只试一次。另一侧只改两者重合数。","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/same-call/blob/b733dc4751e0f04ba3070bda15a811c954bdf120/comparisons.csv\">comparisons.csv\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/sierra-research/tau2-bench/tree/d92229001ad574251e4696545abcae1e74c3edaf\">Sierra\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">署名与改动\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003ctable>\u003ccaption>按同一道题配对\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">900 题\u003c/th>\u003cth scope=\"col\">乙完成\u003c/th>\u003cth scope=\"col\">乙没完成\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">甲完成\u003c/th>\u003ctd>755\u003c/td>\u003ctd>31\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">甲没完成\u003c/th>\u003ctd>31\u003c/td>\u003ctd>83\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>","\u003cdiv class=\"plot\">\u003ctable>\u003ccaption>按同一道题配对\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">900 题\u003c/th>\u003cth scope=\"col\">乙完成\u003c/th>\u003cth scope=\"col\">乙没完成\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">甲完成\u003c/th>\u003ctd>719\u003c/td>\u003ctd>67\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">甲没完成\u003c/th>\u003ctd>67\u003c/td>\u003ctd>47\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>"],"source":"https://tryu-ai.github.io/same-call/#zh","real":1},{"id":"cash","number":"02","stat":"+840","tag":"付款先后","theme":"money","topic":"现金流","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(-6 90 73)\">\u003crect x=\"20\" y=\"25\" width=\"117\" height=\"94\" rx=\"8\" fill=\"#fcfbf4\"/>\u003crect x=\"20\" y=\"22\" width=\"117\" height=\"27\" rx=\"7\" fill=\"#d7ef88\"/>\u003cpath d=\"M42 15v14m70-14v14\" stroke=\"#ff9976\" stroke-width=\"8\" fill=\"none\"/>\u003ccircle cx=\"43\" cy=\"66\" r=\"4\" fill=\"#133e39\"/>\u003ccircle cx=\"64\" cy=\"66\" r=\"4\" fill=\"#82d5ba\"/>\u003ccircle cx=\"85\" cy=\"66\" r=\"4\" fill=\"#82d5ba\"/>\u003ccircle cx=\"106\" cy=\"66\" r=\"4\" fill=\"#82d5ba\"/>\u003ccircle cx=\"43\" cy=\"84\" r=\"4\" fill=\"#82d5ba\"/>\u003ccircle cx=\"64\" cy=\"84\" r=\"4\" fill=\"#133e39\"/>\u003ccircle cx=\"85\" cy=\"84\" r=\"4\" fill=\"#82d5ba\"/>\u003ccircle cx=\"106\" cy=\"84\" r=\"4\" fill=\"#82d5ba\"/>\u003ccircle cx=\"43\" cy=\"102\" r=\"4\" fill=\"#82d5ba\"/>\u003ccircle cx=\"64\" cy=\"102\" r=\"4\" fill=\"#82d5ba\"/>\u003ccircle cx=\"85\" cy=\"102\" r=\"4\" fill=\"#133e39\"/>\u003ccircle cx=\"106\" cy=\"102\" r=\"4\" fill=\"#82d5ba\"/>\u003ccircle cx=\"123\" cy=\"97\" r=\"32\" fill=\"#ff9976\"/>\u003ccircle cx=\"123\" cy=\"97\" r=\"23\" fill=\"#d7ef88\"/>\u003cpath d=\"M123 83v28m7-21h-10a4 4 0 0 0 0 8h6a4 4 0 0 1 0 8h-10\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"none\"/>\u003c/g>\u003c/svg>","title":"纸面赚 840，钱够撑到交付吗？","head":"手头 5,000，先付 600，再连续六天每天先付 1,440。六天应收依次为 1,920、1,840、1,680、1,760、1,520、1,360，合计净赚 840。第 d 天结算，第 d + 2 天末回款。","rule":"没有其他资金，任何一次付款后都不出现负余额，才算通过。","caption":"整单账面净收益","choices":["各笔回款的起算日","六天确认的应收款","六天直接支出总额"],"q":["每笔应收从哪一天开始算回款时间？","已确认的全部应收款有多少？","六天内直接支出总计多少？"],"answers":[["每天单独结算。第一笔在第 3 天末到账，其余顺延。","最后一天整单结算。所有款项在第 8 天末到账。"],["六天合计应收 10,080。","六天合计应收 10,080。"],["开工和六次日支出共 9,240。","开工和六次日支出共 9,240。"]],"math":["首次回款前剩 5,000 − 600 − 3 × 1,440 = 80。后面三次付款后还剩 560、960、1,200。","第 4 天付款就差 1,360，全部付完时最多差 9,240 − 5,000 = 4,240。"],"results":["+80","−4,240"],"label":"最低账面余额","why":"应收和支出总额能算出最终差额，无法定位第一次缺钱的时点。","tip":"写清哪天算作结算日，把收付款按实际先后排一遍。","credit":"两种情景都改编自虚构的试采账本。只比较列出的收支，忽略其他成本。","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/robot-data-planner/blob/dcc8c53a87a24ca5c7b9594deb4bb8f3e99a5d42/terms/example.csv\">example.csv\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">署名与改动\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003cb>每天刚付完款，尚未收当日回款\u003c/b>\u003cdiv class=\"balancebars\">\u003cspan>第 1 天\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"pos\" style=\"width:34.4186%\">\u003c/i>\u003c/div>\u003cb>2,960\u003c/b>\u003cspan>第 2 天\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"pos\" style=\"width:17.6744%\">\u003c/i>\u003c/div>\u003cb>1,520\u003c/b>\u003cspan>第 3 天\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"pos\" style=\"width:0.9302%\">\u003c/i>\u003c/div>\u003cb>80\u003c/b>\u003cspan>第 4 天\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"pos\" style=\"width:6.5116%\">\u003c/i>\u003c/div>\u003cb>560\u003c/b>\u003cspan>第 5 天\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"pos\" style=\"width:11.1628%\">\u003c/i>\u003c/div>\u003cb>960\u003c/b>\u003cspan>第 6 天\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"pos\" style=\"width:13.9535%\">\u003c/i>\u003c/div>\u003cb>1,200\u003c/b>\u003c/div>\u003c/div>","\u003cdiv class=\"plot\">\u003cb>每天刚付完款，尚未收当日回款\u003c/b>\u003cdiv class=\"balancebars\">\u003cspan>第 1 天\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"pos\" style=\"width:34.4186%\">\u003c/i>\u003c/div>\u003cb>2,960\u003c/b>\u003cspan>第 2 天\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"pos\" style=\"width:17.6744%\">\u003c/i>\u003c/div>\u003cb>1,520\u003c/b>\u003cspan>第 3 天\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"pos\" style=\"width:0.9302%\">\u003c/i>\u003c/div>\u003cb>80\u003c/b>\u003cspan>第 4 天\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"neg\" style=\"width:15.8140%\">\u003c/i>\u003c/div>\u003cb>-1,360\u003c/b>\u003cspan>第 5 天\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"neg\" style=\"width:32.5581%\">\u003c/i>\u003c/div>\u003cb>-2,800\u003c/b>\u003cspan>第 6 天\u003c/span>\u003cdiv aria-hidden=\"true\">\u003ci class=\"neg\" style=\"width:49.3023%\">\u003c/i>\u003c/div>\u003cb>-4,240\u003c/b>\u003c/div>\u003c/div>"],"source":"https://tryu-ai.github.io/robot-data-planner/terms/#zh","real":null},{"id":"click","number":"03","stat":"43/48","tag":"界面测试","theme":"ai","topic":"智能体","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(3 90 73)\">\u003crect x=\"18\" y=\"17\" width=\"130\" height=\"99\" rx=\"8\" fill=\"#fcfbf4\"/>\u003cpath d=\"M18 41H148\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"none\"/>\u003ccircle cx=\"31\" cy=\"29\" r=\"4\" fill=\"#ff9976\"/>\u003ccircle cx=\"44\" cy=\"29\" r=\"4\" fill=\"#82d5ba\"/>\u003crect x=\"29\" y=\"52\" width=\"29\" height=\"20\" rx=\"4\" fill=\"#82d5ba\"/>\u003crect x=\"66\" y=\"52\" width=\"29\" height=\"20\" rx=\"4\" fill=\"#82d5ba\"/>\u003crect x=\"103\" y=\"52\" width=\"29\" height=\"20\" rx=\"4\" fill=\"#82d5ba\"/>\u003crect x=\"29\" y=\"80\" width=\"29\" height=\"20\" rx=\"4\" fill=\"#82d5ba\"/>\u003crect x=\"66\" y=\"80\" width=\"29\" height=\"20\" rx=\"4\" fill=\"#d7ef88\"/>\u003crect x=\"103\" y=\"80\" width=\"29\" height=\"20\" rx=\"4\" fill=\"#82d5ba\"/>\u003cpath d=\"M82 78l66 24-25 6 14 20-13 8-14-22-14 18Z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#ff9976\"/>\u003cpath d=\"M156 40q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003c/g>\u003c/svg>","title":"总命中接近九成，四种界面都合格吗？","head":"点按模型在 4 种双语布局上各试 12 个目标。只看第一次建议按下的位置。合计命中 43 次，共 48 次。","rule":"每种布局都至少命中 10 次，才算通过。","caption":"首次按下命中","choices":["每种布局未命中的次数","四种布局命中数的均值","引用英文小字的总次数"],"q":["逐个布局，分别漏掉多少个目标？","平均每种布局命中多少次？","指令里一共引用了多少次英文小字？"],"answers":[["四种布局依次漏掉 2、1、1、1 个目标。","四种布局依次漏掉 4、0、1、0 个目标。"],["平均命中 10.75 次。","平均命中 10.75 次。"],["48 次都引用同屏可见的英文小字。","48 次都引用同屏可见的英文小字。"]],"math":["最差一组命中 12 − 2 = 10 次。其余三组各中 11 次。","最差一组只中 12 − 4 = 8 次。其他组多中的次数补不了这个缺口。"],"results":["10 次","8 次"],"label":"最弱布局的命中数","why":"平均值和提示词写法相同，错误仍能集中在一个界面上。","tip":"把必须支持的界面单列出来，在发布前检查最差一项。","credit":"通过的一侧来自 TwinClick 的 Dexter-1 0.8B 本机测试。四个布局均为合成。另一侧重新分配五个未命中位置。","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/twinclick/blob/4db847bc137136cfa5e0d95573102e5d77e3b3cc/results/score.json\">score.json\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">署名与改动\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003cb>各布局命中数 · 每种 12 次\u003c/b>\u003cdiv class=\"units\">\u003cdiv>\u003csmall>I\u003c/small>\u003cstrong>10\u003c/strong>\u003c/div>\u003cdiv>\u003csmall>II\u003c/small>\u003cstrong>11\u003c/strong>\u003c/div>\u003cdiv>\u003csmall>III\u003c/small>\u003cstrong>11\u003c/strong>\u003c/div>\u003cdiv>\u003csmall>IV\u003c/small>\u003cstrong>11\u003c/strong>\u003c/div>\u003c/div>\u003c/div>","\u003cdiv class=\"plot\">\u003cb>各布局命中数 · 每种 12 次\u003c/b>\u003cdiv class=\"units\">\u003cdiv>\u003csmall>I\u003c/small>\u003cstrong>8\u003c/strong>\u003c/div>\u003cdiv>\u003csmall>II\u003c/small>\u003cstrong>12\u003c/strong>\u003c/div>\u003cdiv>\u003csmall>III\u003c/small>\u003cstrong>11\u003c/strong>\u003c/div>\u003cdiv>\u003csmall>IV\u003c/small>\u003cstrong>12\u003c/strong>\u003c/div>\u003c/div>\u003c/div>"],"source":"https://tryu-ai.github.io/twinclick/#zh","real":0},{"id":"renew","number":"04","stat":"+20%","tag":"订阅留存","theme":"growth","topic":"增长","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(-5 90 73)\">\u003cpath d=\"M49 76v-4a17 17 0 0 1 34 0v4z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#fcfbf4\"/>\u003ccircle cx=\"66\" cy=\"47\" r=\"12\" fill=\"#fcfbf4\"/>\u003cpath d=\"M99 77v-4a17 17 0 0 1 34 0v4z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#82d5ba\"/>\u003ccircle cx=\"116\" cy=\"48\" r=\"12\" fill=\"#82d5ba\"/>\u003cpath d=\"M74 102v-4a17 17 0 0 1 34 0v4z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#d7ef88\"/>\u003ccircle cx=\"91\" cy=\"73\" r=\"12\" fill=\"#d7ef88\"/>\u003cpath d=\"M31 84a63 55 0 0 0 116 12m-21 0 22-1-2 19M148 58a63 55 0 0 0-116-8m21 1-22 1 1-19\" stroke=\"#ff9976\" stroke-width=\"5\" fill=\"none\"/>\u003c/g>\u003c/svg>","title":"付费客户涨了两成，老客户还在吗？","head":"一个订阅产品月初有 100 位付费客户，月底有 120 位。每位客户只算一次，按两个时点的名单比较。","rule":"月初这 100 人里，月底仍在付费的至少 85 人，才算通过。","caption":"付费客户的净增幅","choices":["月底不在原名单的人数","当月首次开通付费人数","月底两种付款周期人数"],"q":["月底付费名单里，多少人不在月初付费名单上？","本月有多少人第一次开通付费？","月底月付和年付各有多少人？"],"answers":[["月底的付费客户中有 25 人不在月初名单上。","月底的付费客户中有 45 人不在月初名单上。"],["本月共有 50 人第一次开通付费。有人可以在同月取消。","本月共有 50 人第一次开通付费。有人可以在同月取消。"],["月底 90 人月付，30 人年付。","月底 90 人月付，30 人年付。"]],"math":["120 − 25 = 95。期初的 100 人中有 95 人在月底仍付费。","120 − 45 = 75。净增 20 人的同时，原名单少了 25 人。"],"results":["95%","75%"],"label":"期初客户留存率","why":"月中开通后可以取消。月付与年付的分布也没有交代哪些人原本就在。","tip":"把新增、重新开通、流失和留存按固定客户名单分开。","credit":"虚构订阅业务。按人数看两个时点，忽略中途停用，不代表收入留存或真实行业数据。","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">署名与改动\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003cb>120 位月底客户\u003c/b>\u003cdiv class=\"segments\" aria-hidden=\"true\">\u003cspan class=\"seg s0\" style=\"flex:95\">\u003c/span>\u003cspan class=\"seg s1\" style=\"flex:25\">\u003c/span>\u003c/div>\u003cdiv class=\"legend\">\u003cspan>\u003ci class=\"s0\">\u003c/i>在原名单 \u003cb>95\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s1\">\u003c/i>不在原名单 \u003cb>25\u003c/b>\u003c/span>\u003c/div>\u003c/div>","\u003cdiv class=\"plot\">\u003cb>120 位月底客户\u003c/b>\u003cdiv class=\"segments\" aria-hidden=\"true\">\u003cspan class=\"seg s0\" style=\"flex:75\">\u003c/span>\u003cspan class=\"seg s1\" style=\"flex:45\">\u003c/span>\u003c/div>\u003cdiv class=\"legend\">\u003cspan>\u003ci class=\"s0\">\u003c/i>在原名单 \u003cb>75\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s1\">\u003c/i>不在原名单 \u003cb>45\u003c/b>\u003c/span>\u003c/div>\u003c/div>"],"source":"","real":null},{"id":"stock","number":"05","stat":"80","tag":"采集限额","theme":"robot","topic":"机器人","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(-3 90 73)\">\u003cpath d=\"M62 51l25-12 25 12v29l-25 12-25-12z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#d7ef88\"/>\u003cpath d=\"M62 51l25 12 25-12m-25 12v29m-12-47 25 12v10\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"none\"/>\u003cpath d=\"M34 75l25-12 25 12v29l-25 12-25-12z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#82d5ba\"/>\u003cpath d=\"M34 75l25 12 25-12m-25 12v29m-12-47 25 12v10\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"none\"/>\u003cpath d=\"M90 75l25-12 25 12v29l-25 12-25-12z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#ff9976\"/>\u003cpath d=\"M90 75l25 12 25-12m-25 12v29m-12-47 25 12v10\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"none\"/>\u003cpath d=\"M62 27l25-12 25 12v29l-25 12-25-12z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#fcfbf4\"/>\u003cpath d=\"M62 27l25 12 25-12m-25 12v29m-12-47 25 12v10\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"none\"/>\u003cpath d=\"M31 32q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003cpath d=\"M137 23q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003c/g>\u003c/svg>","title":"80 条合格记录，交得出 50 条吗？","head":"80 条机器人轨迹已逐条过检。每条只来自一个场地，由一名采集员录制。共有 3 个场地，3 名采集员。","rule":"不补采，挑出 50 条。任何一个场地、任何一名采集员都最多占 20 条。能配齐才算通过。","caption":"逐条合格的轨迹","choices":["各场地按采集员的库存","每个场地的总库存数量","每名采集员的总录制量"],"q":["每个场地按采集员拆开，各有多少？","三个场地的库存各有多少？","三名采集员各录了多少条？"],"answers":[["按甲、乙、丙排列。场地一有 0、20、0。场地二有 20、0、0。场地三有 20、0、20。","按甲、乙、丙排列。场地一有 20、0、0。场地二有 20、0、0。场地三有 0、20、20。"],["场地一、二、三各有 20、20、40 条。","场地一、二、三各有 20、20、40 条。"],["甲、乙、丙各录了 40、20、20 条。","甲、乙、丙各录了 40、20、20 条。"]],"math":["在一取乙的 20 条，二取甲的 10 条，三取丙的 20 条。三行三列都在限额内。","全部库存都来自场地三或采集员甲。二者合计最多贡献 20 + 20 = 40 条。"],"results":["50 格","40 格"],"label":"订单能填的格数","why":"两份库存的行合计和列合计都相同。分开看的两张汇总表甚至合起来也不够。","tip":"两类限额同时存在时，先拿交叉表再承诺交期。","credit":"两个库存都是配单练习。40 条是 50 条订单按固定限额能填的数量，不能直接当成一张合规的 40 条订单。","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/robot-data-planner/blob/dcc8c53a87a24ca5c7b9594deb4bb8f3e99a5d42/tiny.csv\">tiny.csv\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">署名与改动\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003ctable>\u003ccaption>库存按场地和采集员拆开\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">场地\u003c/th>\u003cth scope=\"col\">甲\u003c/th>\u003cth scope=\"col\">乙\u003c/th>\u003cth scope=\"col\">丙\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">一\u003c/th>\u003ctd>0\u003c/td>\u003ctd>20\u003c/td>\u003ctd>0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">二\u003c/th>\u003ctd>20\u003c/td>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">三\u003c/th>\u003ctd>20\u003c/td>\u003ctd>0\u003c/td>\u003ctd>20\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>","\u003cdiv class=\"plot\">\u003ctable>\u003ccaption>库存按场地和采集员拆开\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">场地\u003c/th>\u003cth scope=\"col\">甲\u003c/th>\u003cth scope=\"col\">乙\u003c/th>\u003cth scope=\"col\">丙\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">一\u003c/th>\u003ctd>20\u003c/td>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">二\u003c/th>\u003ctd>20\u003c/td>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">三\u003c/th>\u003ctd>0\u003c/td>\u003ctd>20\u003c/td>\u003ctd>20\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>"],"source":"https://tryu-ai.github.io/robot-data-planner/#zh","real":null},{"id":"payout","number":"06","stat":"92.50","tag":"结算明细","theme":"money","topic":"现金流","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(0 90 73)\">\u003cg transform=\"rotate(-12 58 64)\">\u003crect x=\"28\" y=\"19\" width=\"65\" height=\"90\" rx=\"8\" fill=\"#d7ef88\"/>\u003ccircle cx=\"47\" cy=\"38\" r=\"7\" fill=\"#133e39\"/>\u003cpath d=\"M63 35h17m-17 7h10m-32 17h37m-37 11h37m-37 11h25m-25 12h15\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"none\"/>\u003c/g>\u003cg transform=\"rotate(9 108 73)\">\u003crect x=\"77\" y=\"28\" width=\"65\" height=\"90\" rx=\"8\" fill=\"#fcfbf4\"/>\u003ccircle cx=\"96\" cy=\"47\" r=\"7\" fill=\"#133e39\"/>\u003cpath d=\"M112 44h17m-17 7h10m-32 17h37m-37 11h37m-37 11h25m-25 12h15\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"none\"/>\u003c/g>\u003ccircle cx=\"103\" cy=\"89\" r=\"22\" fill=\"#ff9976\"/>\u003cpath d=\"M119 106l22 22\" stroke=\"#82d5ba\" stroke-width=\"9\" fill=\"none\"/>\u003cpath d=\"M93 86h19m-19 8h19\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"none\"/>\u003cpath d=\"M151 8q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003c/g>\u003c/svg>","title":"两张结算单，能直接销账吗？","head":"两张表的 P1 都有三笔，依次为 72.50、24.00、−4.00 美元，各合计 92.50。第一张的交易号依次为 T1、T2、T3。","rule":"第二张表里的每笔交易号与对应金额都和第一张一致，才算通过。","caption":"两张表各自的净额 · USD","choices":["第二张表的交易号顺序","两表各自不同交易号数","两表各自正数金额之和"],"q":["另一张表按行列了哪些交易号？","两张表各有几个不同的交易号？","两边正数金额加起来各是多少？"],"answers":[["第二张依次为 T1、T2、T3。","第二张依次为 T1、T4、T3。"],["两边各有 3 个不同的交易号。","两边各有 3 个不同的交易号。"],["两边正数小计都为 96.50 美元。","两边正数小计都为 96.50 美元。"]],"math":["三个金额都能配回原来的编号。这里只检查 P1。","中间一笔 24 美元从 T2 变成 T4。少了一笔，又多了同额的另一笔。"],"results":["3 笔","2 笔"],"label":"逐笔相符","why":"只认笔数、去重数或金额小计，都会漏掉同额替换。","tip":"先按交易号、批次和币种逐笔核对，再解释差额。","credit":"改编自 Same Total 的虚构样表，只取 P1 批次。没有真实账单或客户。","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/same-total/blob/40311d24b397967d94da91a5e233f9fb1aaf69eb/example-a.csv\">example-a.csv\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/same-total/blob/40311d24b397967d94da91a5e233f9fb1aaf69eb/example-b.csv\">example-b.csv\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">署名与改动\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003ctable>\u003ccaption>逐个金额配回交易号\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">USD\u003c/th>\u003cth scope=\"col\">72.50\u003c/th>\u003cth scope=\"col\">24.00\u003c/th>\u003cth scope=\"col\">−4.00\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">表一\u003c/th>\u003ctd>T1\u003c/td>\u003ctd>T2\u003c/td>\u003ctd>T3\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">表二\u003c/th>\u003ctd>T1\u003c/td>\u003ctd>T2\u003c/td>\u003ctd>T3\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>","\u003cdiv class=\"plot\">\u003ctable>\u003ccaption>逐个金额配回交易号\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">USD\u003c/th>\u003cth scope=\"col\">72.50\u003c/th>\u003cth scope=\"col\">24.00\u003c/th>\u003cth scope=\"col\">−4.00\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">表一\u003c/th>\u003ctd>T1\u003c/td>\u003ctd>T2\u003c/td>\u003ctd>T3\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">表二\u003c/th>\u003ctd>T1\u003c/td>\u003ctd>T4\u003c/td>\u003ctd>T3\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>"],"source":"https://tryu-ai.github.io/same-total/#zh","real":null},{"id":"merge","number":"07","stat":"139","tag":"开源协作","theme":"growth","topic":"增长","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(-10 90 73)\">\u003cpath d=\"M57 25v95M58 38h22q38 0 38 34v36\" stroke=\"#fcfbf4\" stroke-width=\"11\" fill=\"none\"/>\u003ccircle cx=\"57\" cy=\"31\" r=\"15\" fill=\"#d7ef88\"/>\u003ccircle cx=\"57\" cy=\"116\" r=\"15\" fill=\"#82d5ba\"/>\u003ccircle cx=\"118\" cy=\"108\" r=\"15\" fill=\"#ff9976\"/>\u003cpath d=\"M146 28q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003c/g>\u003c/svg>","title":"一个月合了 139 份，首周呢？","head":"一次历史观察中，142 份带外部关系标签的非草稿代码变更，有 139 份在各自提交后的 28 天内合并。","rule":"至少 130 份在各自提交后 7 天内合并，才算通过。","caption":"28 天内合并的变更","choices":["第七天后至第二十八天合并数","首周内有正式审查记录的份数","二十八天内仍未完成的合并数"],"q":["合并用时大于 7 天、至多 28 天的有多少份？","首周内有正式审查记录的有多少份？","到第 28 天还有多少份没合并？"],"answers":[["没有一份落在这个区间。","有 21 份落在这个区间。"],["137 份有首周内的批准或要求修改记录。","137 份有首周内的批准或要求修改记录。"],["有 3 份没有在 28 天内合并。","有 3 份没有在 28 天内合并。"]],"math":["139 − 0 = 139，在较短期限内仍达标。","139 − 21 = 118，离目标还差 12 份。"],"results":["139 份","118 份"],"label":"首周内合并","why":"有人审查不等于已经合并。长期未合并数也给不出首周速度。","tip":"把响应、审查、合并按相同起点分开算，投稿前另查现行规则。","credit":"通过侧取自 OpenRoute 对 openai/openai-agents-python 的 2026 年 10 月 12 日至 11 月 8 日创建队列，另一侧改动合并时间。样本标签不保证贡献者身份，更不能预测个人成功率。","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/where-to-contribute/blob/bf8cca5791dd327b4925162dc413889ba78cdf8c/cohorts.json\">cohorts.json\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">署名与改动\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003cb>142 份变更\u003c/b>\u003cdiv class=\"segments\" aria-hidden=\"true\">\u003cspan class=\"seg s0\" style=\"flex:139\">\u003c/span>\u003cspan class=\"seg s1\" style=\"flex:0\">\u003c/span>\u003cspan class=\"seg s2\" style=\"flex:3\">\u003c/span>\u003c/div>\u003cdiv class=\"legend\">\u003cspan>\u003ci class=\"s0\">\u003c/i>首周内 \u003cb>139\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s1\">\u003c/i>其后三周 \u003cb>0\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s2\">\u003c/i>截至 28 天未合并 \u003cb>3\u003c/b>\u003c/span>\u003c/div>\u003c/div>","\u003cdiv class=\"plot\">\u003cb>142 份变更\u003c/b>\u003cdiv class=\"segments\" aria-hidden=\"true\">\u003cspan class=\"seg s0\" style=\"flex:118\">\u003c/span>\u003cspan class=\"seg s1\" style=\"flex:21\">\u003c/span>\u003cspan class=\"seg s2\" style=\"flex:3\">\u003c/span>\u003c/div>\u003cdiv class=\"legend\">\u003cspan>\u003ci class=\"s0\">\u003c/i>首周内 \u003cb>118\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s1\">\u003c/i>其后三周 \u003cb>21\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s2\">\u003c/i>截至 28 天未合并 \u003cb>3\u003c/b>\u003c/span>\u003c/div>\u003c/div>"],"source":"https://tryu-ai.github.io/where-to-contribute/#zh","real":0},{"id":"mix","number":"08","stat":"27 / 26","tag":"策略选型","theme":"robot","topic":"机器人","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(0 90 73)\">\u003crect x=\"15\" y=\"107\" width=\"57\" height=\"16\" rx=\"5\" fill=\"#82d5ba\"/>\u003cpath d=\"M32 106l18-63 15 11-12 52z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#d7ef88\"/>\u003cpath d=\"M52 31l73 18-3 18L47 52z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#fcfbf4\"/>\u003ccircle cx=\"53\" cy=\"42\" r=\"16\" fill=\"#ff9976\"/>\u003ccircle cx=\"53\" cy=\"42\" r=\"5\" fill=\"#133e39\"/>\u003cpath d=\"M108 57v18h25V57Z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#d7ef88\"/>\u003cpath d=\"M109 76l-9 8v12m32-20 9 8v12\" stroke=\"#82d5ba\" stroke-width=\"6\" fill=\"none\"/>\u003ccircle cx=\"120\" cy=\"100\" r=\"12\" fill=\"#ff9976\"/>\u003cpath d=\"M93 123h53\" stroke=\"#fcfbf4\" stroke-width=\"4\" fill=\"none\"/>\u003cpath d=\"M78 74q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003c/g>\u003c/svg>","title":"总分领先的机械臂，换个班次呢？","head":"套环和堆叠各试 30 次。策略甲分别严格成功 14、13 次，乙分别成功 18、8 次。合计甲 27 次，乙 26 次。下一班只做这两项，共 100 单。","rule":"直接用各项实测比例推算，甲在下一班的预计严格成功数高于乙，才算通过。","caption":"两种策略的严格成功次数","choices":["下班次两项各有几单","两策略分别未过几次","两任务分别成功几次"],"q":["下一班的套环和堆叠各有多少单？","两种策略各有多少次试验未严格成功？","两项任务各有多少次严格成功，合并策略看？"],"answers":[["套环 20 单，堆叠 80 单。","套环 80 单，堆叠 20 单。"],["甲 33 次，乙 34 次。","甲 33 次，乙 34 次。"],["套环 32 次，堆叠 21 次。","套环 32 次，堆叠 21 次。"]],"math":["甲比乙多 (80 × 5 − 20 × 4) ÷ 30 ≈ 10.67 单。","甲比乙少 (80 × 4 − 20 × 5) ÷ 30 ≈ 7.33 单。"],"results":["+10.67","−7.33"],"label":"甲减乙的预计成功数","why":"过去试验的合计数不会告诉你下一班接什么。小样本比例只是本题的计算输入。","tip":"把真实订单比例写进复测计划，并留出检查不确定性的预算。","credit":"历史计数来自 ArmnetBench v0.1 的 π0.5 和 GR00T N1.7。两个班次均为假设，不能据此预测部署表现。","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/robot-shiftmix/blob/9da09088ea98d15a4befbede878d1d968eb10a2a/data/armnet.csv\">armnet.csv\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://arxiv.org/abs/2611.03168\">ArmnetBench\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">署名与改动\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003ctable>\u003ccaption>订单组合和试验结果\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">任务\u003c/th>\u003cth scope=\"col\">订单\u003c/th>\u003cth scope=\"col\">甲\u003c/th>\u003cth scope=\"col\">乙\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">套环\u003c/th>\u003ctd>20\u003c/td>\u003ctd>14 / 30\u003c/td>\u003ctd>18 / 30\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">堆叠\u003c/th>\u003ctd>80\u003c/td>\u003ctd>13 / 30\u003c/td>\u003ctd>8 / 30\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>","\u003cdiv class=\"plot\">\u003ctable>\u003ccaption>订单组合和试验结果\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">任务\u003c/th>\u003cth scope=\"col\">订单\u003c/th>\u003cth scope=\"col\">甲\u003c/th>\u003cth scope=\"col\">乙\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">套环\u003c/th>\u003ctd>80\u003c/td>\u003ctd>14 / 30\u003c/td>\u003ctd>18 / 30\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">堆叠\u003c/th>\u003ctd>20\u003c/td>\u003ctd>13 / 30\u003c/td>\u003ctd>8 / 30\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>"],"source":"https://tryu-ai.github.io/robot-shiftmix/#zh","real":null},{"id":"reach","number":"09","stat":"10,000","tag":"推广效果","theme":"growth","topic":"增长","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(-12 90 73)\">\u003cpath d=\"M53 78h22l10 43H62z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#ff9976\"/>\u003crect x=\"24\" y=\"52\" width=\"64\" height=\"41\" rx=\"14\" fill=\"#82d5ba\"/>\u003cpath d=\"M62 50l58-31v102L62 94Z\" stroke=\"#133e39\" stroke-width=\"3\" fill=\"#d7ef88\"/>\u003crect x=\"113\" y=\"16\" width=\"12\" height=\"108\" rx=\"8\" fill=\"#fcfbf4\"/>\u003cpath d=\"M139 66h21m-21-17 11-9m-11 43 11 9\" stroke=\"#ff9976\" stroke-width=\"6\" fill=\"none\"/>\u003cpath d=\"M38 17q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003c/g>\u003c/svg>","title":"两场各触达 5,000 人，成本达标吗？","head":"两场推广各触达 5,000 位不同读者，合计花费 900 元。渠道内部已去重，渠道之间可能重合。按两场合计的不同读者数核算。","rule":"每位不同读者的成本不超过 0.12 元，才算通过。","caption":"两场读者人数之和","choices":["第一场独有的读者数","两场各自花费的金额","两场各自页面浏览量"],"q":["只看第一场，有多少人没看第二场？","两个渠道分别花了多少钱？","两场各有多少次页面浏览？"],"answers":[["第一场有 4,000 人没有看第二场。","第一场有 1,000 人没有看第二场。"],["第一场花了 500 元，第二场 400 元。","第一场花了 500 元，第二场 400 元。"],["两场各有 7,000 次浏览，含重复访问。","两场各有 7,000 次浏览，含重复访问。"]],"math":["总人数 5,000 + 4,000 = 9,000。900 ÷ 9,000 = 0.10。","总人数 5,000 + 1,000 = 6,000。900 ÷ 6,000 = 0.15。"],"results":["0.10 元","0.15 元"],"label":"每位读者的成本","why":"渠道费用和浏览量都可能一样。若无可用的合规汇总交集，应报告范围，不能直接相加。","tip":"买第二份流量前，先看它多覆盖了多少人。","credit":"两个推广方案均为假设。只看去重触达，不能说明新增销量，也无需追踪个人。","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">署名与改动\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003cb>按读者去重\u003c/b>\u003cdiv class=\"segments\" aria-hidden=\"true\">\u003cspan class=\"seg s0\" style=\"flex:4000\">\u003c/span>\u003cspan class=\"seg s1\" style=\"flex:1000\">\u003c/span>\u003cspan class=\"seg s2\" style=\"flex:4000\">\u003c/span>\u003c/div>\u003cdiv class=\"legend\">\u003cspan>\u003ci class=\"s0\">\u003c/i>仅第一场 \u003cb>4,000\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s1\">\u003c/i>两场都看 \u003cb>1,000\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s2\">\u003c/i>仅第二场 \u003cb>4,000\u003c/b>\u003c/span>\u003c/div>\u003c/div>","\u003cdiv class=\"plot\">\u003cb>按读者去重\u003c/b>\u003cdiv class=\"segments\" aria-hidden=\"true\">\u003cspan class=\"seg s0\" style=\"flex:1000\">\u003c/span>\u003cspan class=\"seg s1\" style=\"flex:4000\">\u003c/span>\u003cspan class=\"seg s2\" style=\"flex:1000\">\u003c/span>\u003c/div>\u003cdiv class=\"legend\">\u003cspan>\u003ci class=\"s0\">\u003c/i>仅第一场 \u003cb>1,000\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s1\">\u003c/i>两场都看 \u003cb>4,000\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s2\">\u003c/i>仅第二场 \u003cb>1,000\u003c/b>\u003c/span>\u003c/div>\u003c/div>"],"source":"","real":null},{"id":"clock","number":"10","stat":"190","tag":"交付期限","theme":"robot","topic":"机器人","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(5 90 73)\">\u003crect x=\"78\" y=\"6\" width=\"24\" height=\"18\" rx=\"4\" fill=\"#ff9976\"/>\u003cpath d=\"M123 37l9-9m-5-5 10 10\" stroke=\"#d7ef88\" stroke-width=\"7\" fill=\"none\"/>\u003ccircle cx=\"90\" cy=\"78\" r=\"56\" fill=\"#82d5ba\"/>\u003ccircle cx=\"90\" cy=\"78\" r=\"46\" fill=\"#fcfbf4\"/>\u003cpath d=\"M90 40v38l26 11\" stroke=\"#133e39\" stroke-width=\"5\" fill=\"none\"/>\u003ccircle cx=\"90\" cy=\"78\" r=\"6\" fill=\"#ff9976\"/>\u003cpath d=\"M30 55H12m24 24H9m27 23H20\" stroke=\"#d7ef88\" stroke-width=\"5\" fill=\"none\"/>\u003c/g>\u003c/svg>","title":"开工后快到极限，还来得及吗？","head":"1,038 单里，1,030 单成功，成功单中 190 单超时。只看这 190 单。保持每单开工时刻不变，假设开工瞬间就能成功完成。","rule":"至少能把 60 单改成按时才算通过。刚好赶上截止时刻算按时。","caption":"成功却超时的订单","choices":["超时单中开工已过期的单数","全部任务中成功且按时单数","全部任务中执行未成功单数"],"q":["这 190 单里，开工时就已超过期限的有多少？","原来成功且按时完成的有多少单？","没有成功的任务有多少单？"],"answers":[["其中 120 单开工时已超过期限。","其中 144 单开工时已超过期限。"],["有 840 单成功且按时。","有 840 单成功且按时。"],["有 8 单没有成功。","有 8 单没有成功。"]],"math":["190 − 120 = 70。这个上限高过目标 10 单。","190 − 144 = 46。即使耗时归零，也还差 14 单。"],"results":["70 单","46 单"],"label":"瞬间完成可挽回","why":"原来的按时数和失败数都定位不了超时从哪里开始。若前单提速会改变后单开工时刻，需要另做排程分析。","tip":"承诺提速前先算上限。若还差一截，去查入队和放单时间。","credit":"未通过的一侧基于 Jan-Felix Klein 的 MoRoOp 1.0.1 实验室记录，任务与期限含生成部分。只改开工状态构造另一侧。数据与改编适用 CC BY 4.0。","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/robot-queue-replay/blob/d96b73677bf0ee18be1eaddc68c2110ec6d98c4f/deadline/data/kits.csv\">kits.csv\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://doi.org/10.71775/kth.vx0cq-w7h93\">MoRoOp\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">署名与改动\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003cb>190 单成功但超时\u003c/b>\u003cdiv class=\"segments\" aria-hidden=\"true\">\u003cspan class=\"seg s0\" style=\"flex:70\">\u003c/span>\u003cspan class=\"seg s1\" style=\"flex:120\">\u003c/span>\u003c/div>\u003cdiv class=\"legend\">\u003cspan>\u003ci class=\"s0\">\u003c/i>期限内开工 \u003cb>70\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s1\">\u003c/i>开工已过期 \u003cb>120\u003c/b>\u003c/span>\u003c/div>\u003c/div>","\u003cdiv class=\"plot\">\u003cb>190 单成功但超时\u003c/b>\u003cdiv class=\"segments\" aria-hidden=\"true\">\u003cspan class=\"seg s0\" style=\"flex:46\">\u003c/span>\u003cspan class=\"seg s1\" style=\"flex:144\">\u003c/span>\u003c/div>\u003cdiv class=\"legend\">\u003cspan>\u003ci class=\"s0\">\u003c/i>期限内开工 \u003cb>46\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s1\">\u003c/i>开工已过期 \u003cb>144\u003c/b>\u003c/span>\u003c/div>\u003c/div>"],"source":"https://tryu-ai.github.io/robot-queue-replay/deadline/#zh","real":1},{"id":"repeat","number":"11","stat":"95%","tag":"反复执行","theme":"ai","topic":"智能体","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(-9 90 73)\">\u003crect x=\"43\" y=\"25\" width=\"91\" height=\"91\" rx=\"14\" fill=\"#82d5ba\"/>\u003crect x=\"54\" y=\"35\" width=\"91\" height=\"91\" rx=\"14\" fill=\"#fcfbf4\"/>\u003cpath d=\"M73 67a28 28 0 0 1 50-1m-2-16 3 18-18-1M124 91a28 28 0 0 1-50 1m0 17-2-18 18 2\" stroke=\"#133e39\" stroke-width=\"5\" fill=\"none\"/>\u003cpath d=\"M26 78q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003cpath d=\"M145 12q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003c/g>\u003c/svg>","title":"每次九成五，连续做五次呢？","head":"一名 AI 助手执行 20 项流程，每项独立重置后重复 5 次。100 次执行中有 95 次成功。对不同执行的成败相关性不作假设。","rule":"至少 18 项流程在这 5 次里次次都成功，才算通过。","caption":"按执行次数的成功率","choices":["所有失败流程的去重数","按执行轮次分的失败数","至少成功过一次的项数"],"q":["所有失败记录里，有几个不同的流程编号？","每一轮各有多少次失败？","至少成功过一次的流程有多少？"],"answers":[["5 次失败落在 2 个流程上，分别失败 3 次和 2 次。","5 次失败落在 5 个不同的流程上。"],["按第几次执行来分，每轮都失败 1 次。","按第几次执行来分，每轮都失败 1 次。"],["20 项都至少成功过一次。","20 项都至少成功过一次。"]],"math":["20 − 2 = 18 项从未失败。其余两项各成功过，但都做不到五次全过。","20 − 5 = 15 项从未失败。另 5 项各有 1 次没过。"],"results":["18 项","15 项"],"label":"五次全过","why":"一轮一次失败，可以在不同流程间轮换。至少通过一次也没有保证次次通过。","tip":"客户要求每次可靠时，按流程记录连续通过情况。","credit":"两张成绩单均为构造。这里计数已发生的结果，没有用单次成功率推算未来概率。","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">署名与改动\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003cb>按 20 项流程计\u003c/b>\u003cdiv class=\"segments\" aria-hidden=\"true\">\u003cspan class=\"seg s0\" style=\"flex:18\">\u003c/span>\u003cspan class=\"seg s1\" style=\"flex:2\">\u003c/span>\u003c/div>\u003cdiv class=\"legend\">\u003cspan>\u003ci class=\"s0\">\u003c/i>五次全过 \u003cb>18\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s1\">\u003c/i>至少失败一次 \u003cb>2\u003c/b>\u003c/span>\u003c/div>\u003c/div>","\u003cdiv class=\"plot\">\u003cb>按 20 项流程计\u003c/b>\u003cdiv class=\"segments\" aria-hidden=\"true\">\u003cspan class=\"seg s0\" style=\"flex:15\">\u003c/span>\u003cspan class=\"seg s1\" style=\"flex:5\">\u003c/span>\u003c/div>\u003cdiv class=\"legend\">\u003cspan>\u003ci class=\"s0\">\u003c/i>五次全过 \u003cb>15\u003c/b>\u003c/span>\u003cspan>\u003ci class=\"s1\">\u003c/i>至少失败一次 \u003cb>5\u003c/b>\u003c/span>\u003c/div>\u003c/div>"],"source":"","real":null},{"id":"rank","number":"12","stat":"0.734","tag":"预测排名","theme":"ai","topic":"智能体","art":"\u003csvg viewBox=\"0 0 180 146\" aria-hidden=\"true\" focusable=\"false\">\u003cg stroke=\"#133e39\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\" fill=\"none\" transform=\"rotate(-7 90 73)\">\u003crect x=\"20\" y=\"20\" width=\"137\" height=\"105\" rx=\"8\" fill=\"#fcfbf4\"/>\u003cpath d=\"M39 41v65h100\" stroke=\"#133e39\" stroke-width=\"4\" fill=\"none\"/>\u003cpath d=\"M43 92l22-20 25 9 40-39\" stroke=\"#133e39\" stroke-width=\"4\" fill=\"none\"/>\u003ccircle cx=\"43\" cy=\"92\" r=\"7\" fill=\"#ff9976\"/>\u003ccircle cx=\"65\" cy=\"72\" r=\"7\" fill=\"#d7ef88\"/>\u003ccircle cx=\"90\" cy=\"81\" r=\"7\" fill=\"#ff9976\"/>\u003ccircle cx=\"130\" cy=\"42\" r=\"7\" fill=\"#82d5ba\"/>\u003cpath d=\"M159 10q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10\" stroke=\"none\" fill=\"#d7ef88\"/>\u003c/g>\u003c/svg>","title":"总排名不错，同一任务还能分对吗？","head":"1,844 次机械臂试验，按任务和策略家族分为 51 组。每次都有预测分。把成功和未成功的记录两两配对，分高的排前，同分各半。全部 775,008 对的总体 AUC 约为 0.734。","rule":"只保留同组内的 12,777 对，每对等权。成功排在前面的得分比例至少 0.700 才算通过。","caption":"全部配对的 AUC","choices":["同组内胜场加一半平局","所有试验中严格成功数","所有胜场加上一半平局"],"q":["同组配对里，成功胜过对方的次数加上一半平局有多少？","所有组加起来有多少次成功试验？","不区分组别时，胜场加一半平局的精确总数？"],"answers":[["同组胜场加一半平局为 9,433。","同组胜场加一半平局为 7,482。"],["648 次成功，1,196 次未严格成功。","648 次成功，1,196 次未严格成功。"],["所有配对共计 568,613 分。","所有配对共计 568,613 分。"]],"math":["9,433 ÷ 12,777 ≈ 0.738。这个反例利用已知结果来重排分数。","7,482 ÷ 12,777 ≈ 0.586。跨组比较占了全部配对的约 98.35%。"],"results":["0.738","0.586"],"label":"同组 AUC","why":"两边保留每个结果类别的全部分数，总体排名指标完全一致。改变分数落在哪个组就足以翻转判断。","tip":"实际需要在同一任务中挑选时，就让测试在同一任务中比较。","credit":"未通过侧是 First Three 在 ArmnetBench 上交错分折的复算。另一侧只在相同结果内置换分数，用来证明汇总量不够。不能当作新模型成绩。","refs":"\u003cdiv class=\"refs\">\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/first-three/blob/53cee2e60df9d98c9cb890ab8de3f0cfbfab2efb/results/forecasts.json\">forecasts.json\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/study/proof.py\">置换验算\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://arxiv.org/abs/2611.03168\">ArmnetBench\u003c/a>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/tryu-ai/one-more-number/blob/main/NOTICE\">署名与改动\u003c/a>\u003c/div>","charts":["\u003cdiv class=\"plot\">\u003ctable>\u003ccaption>成功分高得 1 分，同分得半分\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">范围\u003c/th>\u003cth scope=\"col\">计分\u003c/th>\u003cth scope=\"col\">配对数\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">全部\u003c/th>\u003ctd>568,613\u003c/td>\u003ctd>775,008\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">同组\u003c/th>\u003ctd>9,433\u003c/td>\u003ctd>12,777\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>","\u003cdiv class=\"plot\">\u003ctable>\u003ccaption>成功分高得 1 分，同分得半分\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">范围\u003c/th>\u003cth scope=\"col\">计分\u003c/th>\u003cth scope=\"col\">配对数\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">全部\u003c/th>\u003ctd>568,613\u003c/td>\u003ctd>775,008\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">同组\u003c/th>\u003ctd>7,482\u003c/td>\u003ctd>12,777\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>"],"source":"https://tryu-ai.github.io/first-three/#zh","real":1}],"site":"https://tryu-ai.github.io/one-more-number/","title":"再问一个数","lang":"zh","initial":7,"up":"../../","source":"https://github.com/tryu-ai/one-more-number","hero":false}</script>
+    <script>(() => {
+  "use strict";
+  const byId = (id) => document.getElementById(id);
+  const { z, deck, lang, initial, title, site, up, hero } = JSON.parse(byId("config").textContent);
+  const base = new URL(up, location.href);
+  const file = location.protocol === "file:";
+  const text = (s) =>
+    String(s).replace(
+      /[&<>"']/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+    );
+  const all = (sel) => [...document.querySelectorAll(sel)];
+  const url = (n, locale = lang) => locale + "/" + deck[n].id + "/";
+  const remote = (p) => new URL(p, site).href;
+  const here = (p) => (file ? remote(p) : new URL(p, base).href);
+  const zones = ["step1", "step2", "step3"];
+  const params = new URL(location.href).searchParams;
+  const validSeed = (s) => s && /^[1-9]\d{5}$/.test(s);
+  function newSeed() {
+    const value =
+      typeof crypto !== "undefined" && crypto.getRandomValues
+        ? crypto.getRandomValues(new Uint32Array(1))[0]
+        : (Math.random() * 4294967296) >>> 0;
+    return String(100000 + (value % 900000));
+  }
+  let seed = validSeed(params.get("round")) ? params.get("round") : newSeed();
+  let view = initial,
+    phase = 0,
+    check = -1,
+    active = -1;
+  const scores = new Map();
+  let toastId;
+  const toast = (s) => {
+    clearTimeout(toastId);
+    byId("toast").textContent = s;
+    byId("toast").classList.add("visible");
+    toastId = setTimeout(() => byId("toast").classList.remove("visible"), 2600);
+  };
+  async function copy(s, done) {
+    try {
+      if (!navigator.clipboard?.writeText) throw Error();
+      await navigator.clipboard.writeText(s);
+      toast(done);
+    } catch (_) {
+      window.prompt(z.copy, s);
+    }
+  }
+  function order(n) {
+    let k = (Number(seed) ^ Math.imul(n + 7, 0x9e3779b1)) >>> 0;
+    const next = () => {
+      k ^= k << 13;
+      k ^= k >>> 17;
+      k ^= k << 5;
+      return k >>> 0;
+    };
+    next();
+    next();
+    let positions = [0, 1, 2];
+    for (let i = 2; i > 0; --i) {
+      const j = next() % (i + 1);
+      [positions[i], positions[j]] = [positions[j], positions[i]];
+    }
+    return { positions, world: (next() >>> 13) & 1 };
+  }
+  const current = () => deck[view];
+  const world = () => order(view).world;
+  const total = () => [...scores.values()].reduce((a, b) => a + b.ask + b.judge, 0);
+  const shared = () => remote(url(view)) + "?round=" + seed;
+  const labels = [z.yes, z.no, z.unable];
+  function syncAnchors() {
+    byId("seed").textContent = z.round + " " + seed;
+    byId("perma").href = here(url(view));
+    const card = byId("poster");
+    card.href = here(url(view) + "pair.png");
+    if (file) {
+      card.removeAttribute("download");
+      card.target = "_blank";
+      card.querySelector("span").textContent = "↗";
+    } else {
+      card.download = `one-more-${current().id}-${lang}.png`;
+    }
+    document.querySelector(".locale").href =
+      here(url(view, lang === "en" ? "zh" : "en")) + "?round=" + seed;
+    all(".casepick").forEach((a, n) => {
+      a.setAttribute("aria-current", n === view ? "true" : "false");
+      a.href = here(url(n));
+      const s = scores.get(n);
+      a.querySelector(".scorebadge").textContent = s ? s.ask + s.judge + "/2" : "↗";
+      a.classList.toggle("solved", !!s);
+    });
+    byId("tally").textContent = total();
+    byId("num").textContent = current().number;
+    byId("dots").innerHTML = deck
+      .map((_, i) => `<i class="${i === view ? "now " : ""}${scores.has(i) ? "done" : ""}"></i>`)
+      .join("");
+  }
+  function prepare() {
+    for (const a of all(".file-link")) {
+      const target = new URL(a.href);
+      const local = target.href.slice(base.href.length).replace(/index\.html$/, "");
+      a.href = file ? remote(local) : target.href;
+      if (file && a.hasAttribute("download")) {
+        a.removeAttribute("href");
+        a.removeAttribute("download");
+        a.textContent = z.offline;
+      }
+    }
+    if (file) for (const a of all(".casepick")) a.href = "#play";
+    if (!file) {
+      const state = { n: initial, seed };
+      try {
+        history.replaceState(state, "", location.href);
+      } catch (_) {}
+    }
+  }
+  function focusAt(node, scroll = true) {
+    node.setAttribute("tabindex", "-1");
+    node.focus({ preventScroll: true });
+    if (scroll) {
+      const rect = node.getBoundingClientRect();
+      if (rect.top < 0 || rect.bottom > innerHeight - 16)
+        node.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }
+  function renderIntro() {
+    const c = current();
+    byId("brief").innerHTML =
+      `<div class="tagrow"><span class="eyebrow topic ${c.theme}">${c.topic}</span><span>${c.tag}</span></div>
+    <h1 class="case-title" tabindex="-1">${text(c.title)}</h1>
+    <div class="plate"><div><div class="mass">${text(c.stat)}</div><div class="unit">${text(c.caption)}</div></div>${c.art}</div>
+    <p class="setup">${text(c.head)}</p>
+    <p class="rule"><b>${z.context}</b><span>${text(c.rule)}</span></p>`;
+  }
+  function steps() {
+    return `<div class="steps">${zones.map((q, i) => `<span class="${i === phase ? "on" : i < phase ? "was" : ""}" ${i === phase ? 'aria-current="step"' : ""}><b>${i < phase ? "✓" : i + 1}</b>${z[q]}</span>`).join("")}</div>`;
+  }
+  function menu(values) {
+    return `<div class="menu">${values.map((v, i) => `<button type="button" class="option" data-pick="${i}"><kbd>${i + 1}</kbd><span>${text(v)}</span><span class="arrow" aria-hidden="true">↗</span></button>`).join("")}</div>`;
+  }
+  function ask() {
+    const c = current();
+    const values = order(view).positions.map((n) => c.choices[n]);
+    return `<h2 id="question">${z.pick}</h2><p class="prompt">${z.hint}</p>${menu(values)}
+        <div class="asidehint"><span>${scores.has(view) ? z.firstOnly : z.logic}</span></div>`;
+  }
+  function evidence() {
+    const c = current();
+    return `<div class="sheet"><small>${z.record}</small><b>${text(c.q[check])}</b><p>${text(c.answers[check][world()])}</p></div>`;
+  }
+  function judge() {
+    return `${evidence()}<h2 id="question">${z.judge}</h2>
+        <p class="prompt">${z.limited}</p><div class="recap"><strong>${z.context} · </strong>${text(current().rule)}</div>${menu(labels)}`;
+  }
+  function grade() {
+    return { ask: Number(check === 0), judge: Number(active === (check === 0 ? world() : 2)) };
+  }
+  function nextButton() {
+    return `<button class="go" data-act="continue">${scores.size === 12 ? z.wrap : z.next} <span aria-hidden="true">→</span></button>`;
+  }
+  function explain() {
+    const g = grade();
+    const summary = g.ask ? (g.judge ? z.full : z.half) : g.judge ? z.wise : z.guess;
+    return `<div class="points"><strong>${g.ask + g.judge}</strong> / 2</div><h2 id="question">${summary}</h2>
+        <p>${z.yourChoice} · ${labels[active]}<br>${z.correct} · ${labels[check === 0 ? world() : 2]}</p>
+        ${evidence()}
+        <div class="readrow"><a class="go" href="#compare">${z.debrief} <span aria-hidden="true">↓</span></a>
+        <button class="quiet" data-act="continue">${scores.size === 12 ? z.wrap : z.next} →</button></div>`;
+  }
+  function debrief() {
+    const c = current();
+    const boxes = [world(), 1 - world()]
+      .map((v, k) => {
+        const meta = Number.isInteger(c.real) && c.real === v ? z.noted : z.invent;
+        return `<section class="world w${v}"><div class="kind"><b>${k ? z.other : z.yours}</b><small>${meta}</small></div>
+       <span class="seal">${labels[v]}</span>
+       <h3>${text(c.results[v])}</h3><p class="muted">${text(c.label)}</p>
+       <p>${text(c.answers[0][v])}</p>${c.charts[v]}<p class="arithmetic">${text(c.math[v])}</p></section>`;
+      })
+      .join("");
+    const target = c.source
+      ? `<a class="go small" href="${c.source}" target="_blank" rel="noopener noreferrer">${z.open} ↗</a>`
+      : "";
+    return `<section id="compare" class="debrief">
+      <span class="eyebrow">${z.key}</span><h2>${text(c.q[0])}</h2><div class="worlds">${boxes}</div>
+      <div class="lesson"><div><b>${z.explain}</b><p>${text(c.why)}</p>
+       <details class="otherfacts"><summary>${z.answered} · ${z.record}</summary>${[1, 2].map((i) => `<p><b>${text(c.q[i])}</b><br>${text(c.answers[i][0])}</p>`).join("")}</details></div>
+       <div><b>${z.tip}</b><p class="takeaway">${text(c.tip)}</p>${target}</div></div>
+      <div class="readrow">${nextButton()}<button class="quiet" data-act="practice">${z.try}</button></div>
+      <aside class="origin"><b>${z.credit}</b><p>${text(c.credit)}</p>${c.refs}</aside></section>`;
+  }
+  function paint(start = false) {
+    if (start) renderIntro();
+    byId("station").innerHTML =
+      `<div class="askbox" data-phase="${phase}">${steps()}${[ask, judge, explain][phase]()}</div>`;
+    byId("reveal").innerHTML = phase === 2 ? debrief() : "";
+    syncAnchors();
+  }
+  function show(n, navigate = true, force = false) {
+    view = n;
+    const score = scores.get(view);
+    phase = !force && score ? 2 : 0;
+    check = phase === 2 ? score.check : -1;
+    active = phase === 2 ? score.answer : -1;
+    if (!file && navigate) {
+      try {
+        history.pushState({ n, seed }, "", here(url(n)) + "?round=" + seed);
+      } catch (_) {}
+    }
+    document.title = current().title + " · " + title;
+    paint(true);
+    focusAt(document.querySelector(".case-title"), false);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  function choose(n) {
+    if (phase === 0) {
+      check = order(view).positions[n];
+      phase = 1;
+    } else if (phase === 1) {
+      active = n;
+      phase = 2;
+      if (!scores.has(view)) scores.set(view, { ...grade(), check, answer: n });
+    } else return;
+    paint();
+    focusAt(byId("question"), false);
+    const box = byId("station");
+    if (
+      box.getBoundingClientRect().bottom > innerHeight - 16 ||
+      box.getBoundingClientRect().top < 0
+    )
+      box.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+  function resume() {
+    const indexes = Array.from({ length: 12 }, (_, i) => (view + i + 1) % 12);
+    const j = indexes.find((i) => !scores.has(i));
+    if (j === undefined) results();
+    else show(j);
+  }
+  function results() {
+    const host = byId("results");
+    const stats = ["ask", "judge"].map((k) => [...scores.values()].filter((x) => x[k]).length);
+    host.innerHTML = `<div class="kind"><span>${z.report} · ${scores.size}/12</span><button class="close" data-act="close" aria-label="${z.close}">×</button></div>
+      <h2 id="rtitle">${z.roundDone}</h2><div class="points"><strong>${total()}</strong> / 24</div>
+      <div class="scrow"><span>${z.qtotal}</span><b>${stats[0]} / ${scores.size || "–"}</b></div>
+      <div class="scrow"><span>${z.jtotal}</span><b>${stats[1]} / ${scores.size || "–"}</b></div>
+      <p>${z.point}</p><p class="muted">${z.memory}</p>
+      <div class="readrow"><button class="go" data-act="${scores.size < 12 ? "close" : "refresh"}">${scores.size < 12 ? z.replay : z.more}</button>
+      <button class="quiet" data-act="share-score">${z.scorecopy}</button></div>
+      <p id="ack" role="status"></p>`;
+    host.showModal();
+  }
+  async function shareScore() {
+    const s =
+      title +
+      " · " +
+      z.score +
+      " " +
+      total() +
+      "/24 · " +
+      z.checkdone +
+      " " +
+      scores.size +
+      "/12\n" +
+      shared();
+    try {
+      await navigator.clipboard.writeText(s);
+      byId("ack").textContent = z.scorecopied;
+    } catch (_) {
+      byId("ack").textContent = s;
+    }
+  }
+  function handleAction(a) {
+    switch (a) {
+      case "continue":
+        resume();
+        break;
+      case "practice":
+        show(view, false, true);
+        break;
+      case "close":
+        byId("results").close();
+        break;
+      case "share-score":
+        shareScore();
+        break;
+      case "refresh":
+        if (!window.confirm(z.newConfirm)) break;
+        byId("results").close();
+        scores.clear();
+        seed = newSeed();
+        show(0);
+        break;
+    }
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button,a");
+    if (!b || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (b.dataset.pick !== undefined) choose(Number(b.dataset.pick));
+    if (b.dataset.case !== undefined) {
+      e.preventDefault();
+      show(Number(b.dataset.case));
+    }
+    if (b.dataset.act) handleAction(b.dataset.act);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (
+      !/^[1-3]$/.test(e.key) ||
+      e.repeat ||
+      e.altKey ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      document.querySelector("dialog[open]") ||
+      phase === 2
+    )
+      return;
+    const rect = byId("station").getBoundingClientRect();
+    if (rect.bottom <= 0 || rect.top > innerHeight) return;
+    e.preventDefault();
+    choose(Number(e.key) - 1);
+  });
+  byId("balance").addEventListener("click", results);
+  byId("how").addEventListener("click", () => byId("help").showModal());
+  byId("copy").addEventListener("click", () => copy(shared(), z.copied));
+  addEventListener("popstate", (e) => {
+    const state = e.state;
+    if (
+      state &&
+      Number.isInteger(state.n) &&
+      state.n >= 0 &&
+      state.n < 12 &&
+      validSeed(state.seed)
+    ) {
+      if (state.seed !== seed) {
+        seed = state.seed;
+        scores.clear();
+      }
+      show(state.n, false);
+    }
+  });
+  prepare();
+  paint();
+  document.body.classList.add("enhanced");
+})();
+</script></body></html>
